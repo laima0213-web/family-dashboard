@@ -19,12 +19,13 @@
 <style>
 /* ============================================================
    글씨체 — 동글동글한 무료 손글씨 웹폰트 (상업용 무료 · 프로젝트 눈누)
-   1지망 그리운 몽토리체 → 2지망 KOTRA 희망체(한글 완성형 11,172자) → 기본 고딕
+   온글잎 류뚱체 120% (2026-12-03 은혜님 확정) → 2지망 KOTRA 희망체 → 기본 고딕
    ============================================================ */
 @font-face{
-  font-family:'Griun_Mongtori-Rg';
-  src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/2601-1@1.0/Griun_Mongtori-Rg.woff2') format('woff2');
+  font-family:'Ownglyph_ryuttung-Rg';
+  src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/2405-2@1.0/Ownglyph_ryuttung-Rg.woff2') format('woff2');
   font-weight:normal;font-style:normal;font-display:swap;
+  size-adjust:120%;
 }
 @font-face{
   font-family:'KOTRAHOPE';
@@ -45,7 +46,7 @@
 html{-webkit-text-size-adjust:100%;scrollbar-width:none}
 html::-webkit-scrollbar{display:none}
 body{margin:0;background:var(--bg);color:var(--ink);
-  font-family:'Griun_Mongtori-Rg','KOTRAHOPE',"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,sans-serif;
+  font-family:'Ownglyph_ryuttung-Rg','KOTRAHOPE',"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,sans-serif;
   font-size:var(--fs);line-height:1.45;letter-spacing:-.2px}
 button,input,textarea,select{font-family:inherit;letter-spacing:inherit}
 h1,h2,h3,p,ul,li{margin:0;padding:0}
@@ -1481,6 +1482,73 @@ button.st{padding:0}
 .ml-cancel{margin-top:6px;border:0;background:transparent;color:#9A8C7B;font-size:11.5px;font-weight:800;
   cursor:pointer;padding:2px 0}
 
+/* ---------- 🏫 학교 카드 3탭 — 🍚 급식 · 📝 주간계획 · 📅 월간일정 ---------- */
+.sch-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:1px 0 8px}
+.sch-tab{height:30px;border:1px solid #EFE5D5;background:#F8F3E9;border-radius:999px;font-size:12px;font-weight:900;
+  color:#9A8B76;cursor:pointer;padding:0 3px;white-space:nowrap;letter-spacing:-.5px;line-height:1}
+.sch-tab.on{background:#FBE3A6;border-color:#F2CE79;color:#8A6620;box-shadow:0 2px 6px rgba(226,183,92,.2)}
+.sch-tab:active{transform:scale(.97)}
+/* 📝 주간계획 */
+.sw-kids{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:7px}
+.sw-kid{height:27px;border:1px solid #DCE9F6;background:#F4FAFF;border-radius:999px;padding:0 10px;
+  font-size:11.5px;font-weight:900;color:#4C7FA8;cursor:pointer;white-space:nowrap}
+.sw-kid.on{background:#5EA8DE;border-color:#5EA8DE;color:#fff}
+.sw-kid:active{transform:scale(.96)}
+.sw-edit{margin-left:auto;height:25px;border:1px solid #E9D9BF;background:#FFF8EA;border-radius:999px;padding:0 9px;
+  font-size:10.5px;font-weight:900;color:#8B7A63;cursor:pointer;white-space:nowrap}
+.sw-edit:active{transform:scale(.96)}
+.sw-list{display:flex;flex-direction:column;gap:4px}
+.sw-day{display:flex;align-items:flex-start;gap:6px;background:#FBFDFF;border:1px solid #E2EEFA;
+  border-radius:11px;padding:5px 7px}
+.sw-d{flex:0 0 21px;height:21px;display:grid;place-items:center;border-radius:7px;background:#E6F1FC;
+  color:#4C7FA8;font-size:11.5px;font-weight:900;line-height:1}
+.sw-c{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:3px;padding-top:1px}
+.sw-item{font-size:11.5px;font-weight:800;color:#4E4136;background:#F2F8FF;border:1px solid #E4EFFB;
+  border-radius:8px;padding:2px 6px;line-height:1.35;letter-spacing:-.35px}
+.sw-item b{color:#3E7CB1;font-weight:900;margin-right:3px}
+.sw-none{font-size:11.5px;color:#C6B7A4;font-weight:800}
+.sw-etc{margin-top:6px;font-size:11px;font-weight:800;color:#7E7263;background:#FFF8EA;border:1px solid #F2E7D3;
+  border-radius:9px;padding:5px 7px;line-height:1.4}
+.sw-up{margin-top:5px;font-size:9.5px;font-weight:800;color:#C0B3A2;text-align:right}
+.sw-ed-tip{font-size:10.5px;font-weight:800;color:#9A8C7B;background:#FFFCF4;border:1px dashed #EEE2D0;
+  border-radius:10px;padding:6px 8px;line-height:1.45;margin-bottom:7px}
+.sw-ed-tip b{color:#5FA97A}
+.sw-ed-tip span{color:#BCAE9B}
+.sw-ed-row{display:flex;align-items:center;gap:6px;margin-bottom:5px}
+.sw-ed-row b{flex:0 0 22px;text-align:center;font-size:12px;color:#4C7FA8}
+.sw-ed-row input{flex:1;min-width:0;height:32px;border:1px solid #E7DCCB;background:#fff;border-radius:10px;
+  padding:0 8px;font-size:12.5px;font-family:inherit;color:var(--ink)}
+.sw-ed-row input::placeholder{color:#C6B7A4}
+.sw-ed-btns{display:flex;gap:6px;margin-top:9px}
+.sw-ed-btns button{flex:1;height:36px;border-radius:12px;font-size:13px;font-weight:900;cursor:pointer;border:1px solid transparent}
+.sw-b-cancel{border-color:#E9DFCF!important;background:#F8F3E9;color:#8B7A63}
+.sw-b-save{background:#5FA97A;border-color:#5FA97A;color:#fff}
+/* 📅 월간일정 */
+.mo-nav{display:flex;align-items:center;gap:4px;margin-bottom:5px}
+.mo-arw{width:26px;height:28px;flex:0 0 26px;border:1px solid #E7DCCB;background:#fff;border-radius:9px;
+  font-size:11px;font-weight:900;color:#8B7A63;cursor:pointer;padding:0;line-height:1}
+.mo-arw:active{transform:scale(.94)}
+.mo-title{flex:1 1 auto;min-width:0;text-align:center;font-size:13.5px;font-weight:900;color:#5C5044;
+  letter-spacing:-.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mo-now{flex:0 0 auto;height:28px;border:1px solid #CFE4D5;background:#EFF9F1;border-radius:9px;padding:0 7px;
+  font-size:11px;font-weight:900;color:#4E8F65;cursor:pointer;white-space:nowrap}
+.mo-bar{display:flex;align-items:center;gap:5px;margin-bottom:6px}
+.mo-src{font-size:9.5px;font-weight:800;color:#BCAE9B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mo-sat{margin-left:auto;border:1px solid #EFE5D5;background:#FFFDF8;border-radius:999px;padding:2px 7px;
+  font-size:9.5px;font-weight:900;color:#A2937F;cursor:pointer;white-space:nowrap}
+.mo-sat.on{background:#EEF7F1;border-color:#CFE4D5;color:#4E8F65}
+.mo-list{display:flex;flex-direction:column;gap:4px;max-height:262px;overflow:auto}
+.mo-row{display:flex;align-items:center;gap:6px;background:#FFFDF8;border:1px solid #F1E8D9;border-radius:11px;padding:6px 8px}
+.mo-row.hol{background:#FFFBF2;border-color:#F3E7CD}
+.mo-date{flex:0 0 auto;font-size:11.5px;font-weight:900;color:#5C5044;letter-spacing:-.3px;font-variant-numeric:tabular-nums}
+.mo-name{flex:1 1 auto;min-width:0;font-size:12.5px;font-weight:900;color:#4E4136;letter-spacing:-.4px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mo-badge{flex:0 0 auto;font-size:9px;font-weight:900;border-radius:999px;padding:1px 6px;white-space:nowrap;line-height:1.6}
+.mo-badge.b-both{background:#E7F0FE;color:#3E6FB1;border:1px solid #D3E2F9}
+.mo-badge.b-k1{background:#FDE8EE;color:#B4566F;border:1px solid #F8D6E0}
+.mo-badge.b-k2{background:#E6F5E9;color:#3F8F5A;border:1px solid #CFE9D6}
+.mo-badge.b-none{background:#F4F0E8;color:#A2937F;border:1px solid #EAE1D2}
+
 /* ---------- 🛍️ 꾸미기 상점 ---------- */
 .av-ptbar{display:flex;align-items:center;gap:5px;flex-wrap:wrap;background:linear-gradient(100deg,#F4F1FE,#FFF2F7);
   border:1px solid #E7DEF8;border-radius:13px;padding:6px 9px;margin:1px 0 4px}
@@ -2666,6 +2734,15 @@ body.myr-open{overflow:hidden}
   </div>
 </div>
 
+<!-- 📝 주간학습계획 입력 — 부모 PIN을 통과한 뒤 열린다 -->
+<div class="sheet" id="swSheet" hidden>
+  <div class="sheet-bd" data-act="sw-cancel"></div>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-label="주간학습계획 입력">
+    <div class="sheet-h"><b id="swTitle">📝 주간학습계획</b><button type="button" data-act="sw-cancel" aria-label="닫기">✕</button></div>
+    <div id="swBody"></div>
+  </div>
+</div>
+
 <!-- ============================================================
      📅 월간 공부 기록 — 아이별 날짜별 공부 기록 (누구나 열람)
      ============================================================ -->
@@ -3512,6 +3589,7 @@ function defaultState(){
     avatars: {},
     brush: {},                                   /* 🏆 오늘도 치카 100원! — [YYYY-MM][아이] = { "1":"O", "2":"X" } */
     mealSchool: { atpt:'S10', code:'9151118', name:'석산초등학교', addr:'경상남도 양산시 동면 금오16길 105' },
+    schoolWeekly: {},                            /* 📝 주간학습계획 — 아이별 월~금 + 준비물 */
     shop: { bonus:{}, spent:{}, unlocked:{}, pendingGift:{}, claimedSets:{}, claimedStreaks:{} },
     playground: {},                              /* 🌳 자연 놀이터 — 아이별 배치 캐릭터 */
     myRoom: {},                                  /* 🏡 마이홈 — 아이별 가구·사람 배치 */
@@ -3790,6 +3868,19 @@ function normalizeState(raw){
   out.mealSchool = (ms && typeof ms.atpt === 'string' && ms.atpt && typeof ms.code === 'string' && ms.code && typeof ms.name === 'string' && ms.name)
     ? { atpt: ms.atpt, code: ms.code, name: ms.name, addr: typeof ms.addr === 'string' ? ms.addr : '' }
     : { atpt:'S10', code:'9151118', name:'석산초등학교', addr:'경상남도 양산시 동면 금오16길 105' };
+  /* 📝 주간학습계획 — 아이별 월~금 + 준비물. 빈 칸은 키를 만들지 않는다 */
+  var swRaw2 = (r.schoolWeekly && typeof r.schoolWeekly === 'object') ? r.schoolWeekly : {};
+  var swOut = {};
+  KIDS.forEach(function(id){
+    var src = (swRaw2[id] && typeof swRaw2[id] === 'object') ? swRaw2[id] : {};
+    var one = {};
+    ['mon','tue','wed','thu','fri','etc'].forEach(function(d){
+      if (typeof src[d] === 'string' && src[d].trim()) one[d] = src[d].trim().slice(0, 400);
+    });
+    if (typeof src.updatedAt === 'number' && src.updatedAt > 0) one.updatedAt = src.updatedAt;
+    if (Object.keys(one).length) swOut[id] = one;
+  });
+  out.schoolWeekly = swOut;
   /* 🌳 자연 놀이터 — 아이별 배치 캐릭터 [{ id, preset, x, z, ride }] */
   var pgRaw2 = (r.playground && typeof r.playground === 'object') ? r.playground : {};
   var pgMig = !(Number(r.pgGeo) >= 2);          /* 2026-11-26 부지 확대 전에 저장된 좌표를 새 부지로 옮긴다 */
@@ -4385,11 +4476,11 @@ function mealCacheGet(sch, monKey){
       if (!prev || (r.MMEAL_SC_CODE === '2' && prev.MMEAL_SC_CODE !== '2')) c.days[k] = r;
     });
     c.loading = false;
-    if (!mealSearchOpen) renderMeal();
+    if (!mealSearchOpen && schoolTab === 'meal') renderMeal();
   }).catch(function(e){
     c.loading = false;
     c.err = (e && e.message) || 'fetch';
-    if (!mealSearchOpen) renderMeal();
+    if (!mealSearchOpen && schoolTab === 'meal') renderMeal();
   });
   return c;
 }
@@ -4446,15 +4537,35 @@ function mealSearchHtml(){
     + '<button class="ml-cancel" type="button" data-act="meal-school">취소</button>'
     + '</div>';
 }
-function renderMeal(){
-  var el = $('#meal'); if (!el || !state) return;
+/* ---------- 🏫 학교 카드 — 🍚 급식 · 📝 주간계획 · 📅 월간일정 세 탭 (2026-12-03) ---------- */
+var schoolTab = 'meal';                        /* 'meal' | 'weekly' | 'monthly' */
+var SCH_TABS = [['meal','🍚 급식'],['weekly','📝 주간계획'],['monthly','📅 월간일정']];
+function schoolHeadHtml(){
   var sch = mealSchool();
-  var sel = mealSelKey(), d = ymdParse(sel), isToday = (sel === todayKey());
-  var head = '<div class="ml-top"><div class="h2">🍱 학교 급식</div>'
-    + '<span class="ml-school" title="' + esc(sch.addr || '') + '">🏫 ' + esc(sch.name) + '</span>'
+  return '<div class="ml-top"><div class="h2">🏫 ' + esc(sch.name) + ' 우리 학교</div>'
     + '<button class="ml-chg" type="button" data-act="meal-school">' + (mealSearchOpen ? '닫기' : '학교 변경') + '</button>'
     + '</div>';
-  if (mealSearchOpen){ el.innerHTML = head + mealSearchHtml(); return; }
+}
+function schoolTabsHtml(){
+  return '<div class="sch-tabs" role="tablist">' + SCH_TABS.map(function(t){
+    var on = (schoolTab === t[0]);
+    return '<button class="sch-tab' + (on ? ' on' : '') + '" type="button" role="tab" aria-selected="' + (on ? 'true' : 'false')
+      + '" data-act="school-tab" data-t="' + t[0] + '">' + t[1] + '</button>';
+  }).join('') + '</div>';
+}
+function renderMeal(){
+  var el = $('#meal'); if (!el || !state) return;
+  var body;
+  if (schoolTab === 'weekly') body = schoolWeeklyHtml();
+  else if (schoolTab === 'monthly') body = schoolMonthlyHtml();
+  else body = mealSearchOpen ? mealSearchHtml() : mealPaneHtml();
+  el.innerHTML = schoolHeadHtml() + schoolTabsHtml() + '<div class="sch-body">' + body + '</div>';
+  if (schoolTab === 'monthly') schoolMonGet();
+}
+/* 🍚 급식 — 하루씩 보는 기존 화면 그대로 */
+function mealPaneHtml(){
+  var sch = mealSchool();
+  var sel = mealSelKey(), d = ymdParse(sel), isToday = (sel === todayKey());
   var nav = '<div class="ml-nav">'
     + '<button class="ml-arw" type="button" data-act="meal-prev" aria-label="하루 전">◀</button>'
     + '<span class="ml-date">' + (d.getMonth()+1) + '월 ' + d.getDate() + '일 (' + WD_KO[d.getDay()] + ')' + (isToday ? ' <i>· 오늘</i>' : '') + '</span>'
@@ -4477,8 +4588,235 @@ function renderMeal(){
       + (dishes.length ? '<ul class="ml-menu">' + dishes.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'
                        : '<div class="ml-msg">메뉴가 비어 있어요</div>');
   }
-  el.innerHTML = head + nav + body;
+  return nav + body;
 }
+
+/* ---------- 📝 주간계획 — 윤(k1) · 봄(k2) 월~금 (수정은 엄마·아빠 PIN) ---------- */
+var SW_DAYS = [['mon','월'],['tue','화'],['wed','수'],['thu','목'],['fri','금']];
+var swKid = 'k1';
+var swSheetKid = '';
+function swData(id){
+  return (state && state.schoolWeekly && typeof state.schoolWeekly[id] === 'object') ? state.schoolWeekly[id] : {};
+}
+function swItems(txt){
+  return String(txt || '').split('|').map(function(s){ return s.trim(); }).filter(Boolean).map(function(s){
+    var i = s.indexOf(':');
+    if (i < 0) i = s.indexOf('：');
+    if (i > 0) return '<span class="sw-item"><b>' + esc(s.slice(0, i).trim()) + '</b>' + esc(s.slice(i + 1).trim()) + '</span>';
+    return '<span class="sw-item">' + esc(s) + '</span>';
+  }).join('');
+}
+function swUpdLabel(ts){
+  var d = new Date(ts);
+  return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+}
+function schoolWeeklyHtml(){
+  var w = swData(swKid);
+  var has = SW_DAYS.some(function(x){ return String(w[x[0]] || '').trim(); });
+  var chips = KIDS.map(function(id){
+    return '<button class="sw-kid' + (id === swKid ? ' on' : '') + '" type="button" data-act="sw-kid" data-m="' + id + '">'
+      + esc((FAMILY[id] || {}).name || id) + ' · ' + esc(gradeTag(id)) + '</button>';
+  }).join('');
+  var head = '<div class="sw-kids">' + chips
+    + '<button class="sw-edit" type="button" data-act="sw-edit" data-m="' + swKid + '">✏️ 부모 수정</button></div>';
+  if (!has){
+    return head + '<div class="ml-msg">아직 등록된 주간계획이 없어요! 주간학습안내 사진이나 PDF를 하핑이에게 보내 주시면 정리해 드릴게요 😊</div>';
+  }
+  var rows = SW_DAYS.map(function(x){
+    var v = String(w[x[0]] || '').trim();
+    return '<div class="sw-day"><b class="sw-d">' + x[1] + '</b><div class="sw-c">'
+      + (v ? swItems(v) : '<span class="sw-none">—</span>') + '</div></div>';
+  }).join('');
+  var etc = String(w.etc || '').trim();
+  return head + '<div class="sw-list">' + rows + '</div>'
+    + (etc ? '<div class="sw-etc">📌 ' + esc(etc) + '</div>' : '')
+    + '<div class="sw-up">' + (w.updatedAt ? '마지막 수정 ' + swUpdLabel(Number(w.updatedAt)) : '✏️ 부모 수정에서 적을 수 있어요') + '</div>';
+}
+function swOpenEditor(id){
+  if (!state) return;
+  swSheetKid = id || swKid;
+  renderSwSheet();
+  var sh = $('#swSheet'); if (sh) sh.hidden = false;
+}
+function renderSwSheet(){
+  var el = $('#swBody'); if (!el) return;
+  var id = swSheetKid, w = swData(id);
+  var nm = (FAMILY[id] || {}).name || id;
+  var tt = $('#swTitle');
+  if (tt) tt.textContent = '📝 주간학습계획 · ' + nm + ' (' + gradeTag(id) + ')';
+  el.innerHTML = '<div class="sw-ed-tip">과목과 내용은 <b>|</b> 로 나눠 적어 주세요<br>'
+    + '<span>예) 국어: 의견 나누기 | 수학: 다각형 돌려 · 준비물: 자</span></div>'
+    + SW_DAYS.map(function(x){
+        return '<label class="sw-ed-row"><b>' + x[1] + '</b><input type="text" id="swIn-' + x[0] + '" maxlength="300"'
+          + ' placeholder="' + x[1] + '요일 계획" value="' + esc(w[x[0]] || '') + '"></label>';
+      }).join('')
+    + '<label class="sw-ed-row"><b>📌</b><input type="text" id="swIn-etc" maxlength="200"'
+    + ' placeholder="준비물·알림 (선택)" value="' + esc(w.etc || '') + '"></label>'
+    + '<div class="sw-ed-btns"><button class="sw-b-cancel" type="button" data-act="sw-cancel">취소</button>'
+    + '<button class="sw-b-save" type="button" data-act="sw-save">저장</button></div>';
+}
+function swCloseEditor(){
+  swSheetKid = '';
+  var sh = $('#swSheet'); if (sh) sh.hidden = true;
+}
+function swSave(){
+  if (!state || !swSheetKid) return;
+  var id = swSheetKid;
+  var next = { updatedAt: Date.now() };
+  SW_DAYS.forEach(function(x){
+    var inp = document.getElementById('swIn-' + x[0]);
+    var v = String((inp && inp.value) || '').replace(/\s+/g, ' ').trim().slice(0, 300);
+    if (v) next[x[0]] = v;
+  });
+  var ei = document.getElementById('swIn-etc');
+  var ev = String((ei && ei.value) || '').replace(/\s+/g, ' ').trim().slice(0, 200);
+  if (ev) next.etc = ev;
+  /* 잎 경로(state/schoolWeekly/<아이>/<요일>)만 저장 — /state 전체를 덮어쓰지 않는다 */
+  mutate(function(s){
+    s.schoolWeekly = s.schoolWeekly || {};
+    s.schoolWeekly[id] = next;
+  });
+  swCloseEditor();
+  renderMeal();
+  toast('📝 ' + ((FAMILY[id] || {}).name || '') + ' 주간계획을 저장했어요', 2200);
+}
+
+/* ---------- 📅 월간일정 — 나이스 학사일정(SchoolSchedule) 자동 연동 ---------- */
+var schMon = '';                              /* 보고 있는 달 'YYYY-MM' ('' = 이번 달) */
+var schHideSat = true;                        /* 토요휴업일 기본 제외 */
+var schCache = {};                            /* 'ATPT/CODE/YYYY-MM' → { loading, rows, err } */
+function schMonKey(){
+  if (schMon) return schMon;
+  var t = new Date();
+  return t.getFullYear() + '-' + pad2(t.getMonth() + 1);
+}
+function schMonShift(n){
+  var m = ymdParse(schMonKey() + '-01');
+  var d = new Date(m.getFullYear(), m.getMonth() + n, 1);
+  schMon = d.getFullYear() + '-' + pad2(d.getMonth() + 1);
+  renderMeal();
+}
+/* 나이스는 한 번에 5행까지만 돌려준다 → 넘치면 범위를 반으로 나눠 다시 받는다 */
+function schFetchRange(sch, fromKey, toKey){
+  var from = fromKey.replace(/-/g, ''), to = toKey.replace(/-/g, '');
+  var url = 'https://open.neis.go.kr/hub/SchoolSchedule?Type=json&pIndex=1&pSize=100'
+    + '&ATPT_OFCDC_SC_CODE=' + encodeURIComponent(sch.atpt)
+    + '&SD_SCHUL_CODE=' + encodeURIComponent(sch.code)
+    + '&AA_FROM_YMD=' + from + '&AA_TO_YMD=' + to;
+  return fetch(url, { cache:'no-store' }).then(function(r){ return r.json(); }).then(function(js){
+    var body = js && js.SchoolSchedule;
+    if (!body || !body.length) return [];                       /* INFO-200: 이 기간에 일정 없음 */
+    var head = body[0] && body[0].head;
+    var rc = head && head[1] && head[1].RESULT && head[1].RESULT.CODE;
+    if (rc && rc !== 'INFO-000' && rc !== 'INFO-200') throw new Error(rc);
+    var total = head && head[0] && head[0].list_total_count;
+    var rows = (body[1] && body[1].row) || [];
+    if (rows && !Array.isArray(rows)) rows = [rows];
+    if (typeof total === 'number' && total > rows.length && fromKey !== toKey){
+      var a = ymdParse(fromKey), b = ymdParse(toKey);
+      var midKey = ymd(addDays(a, Math.floor((b - a) / 86400000 / 2)));
+      var nextKey = ymd(addDays(ymdParse(midKey), 1));
+      return Promise.all([ schFetchRange(sch, fromKey, midKey), schFetchRange(sch, nextKey, toKey) ])
+        .then(function(parts){ return parts[0].concat(parts[1]); });
+    }
+    return rows;
+  });
+}
+function schoolMonGet(){
+  var sch = mealSchool(), monKey = schMonKey();
+  var key = sch.atpt + '/' + sch.code + '/' + monKey;
+  var c = schCache[key];
+  if (!c){
+    c = schCache[key] = { loading:true, rows:[], err:'' };
+    var first = ymdParse(monKey + '-01');
+    var last = new Date(first.getFullYear(), first.getMonth() + 1, 0);
+    schFetchRange(sch, ymd(first), ymd(last)).then(function(rows){
+      c.rows = rows; c.loading = false;
+      if (schoolTab === 'monthly') renderMeal();
+    }).catch(function(e){
+      c.loading = false; c.err = (e && e.message) || 'fetch';
+      if (schoolTab === 'monthly') renderMeal();
+    });
+  }
+  return c;
+}
+function schDayGap(a, b){ return Math.round((ymdParse(b) - ymdParse(a)) / 86400000); }
+/* 같은 이름이 이어지는 날은 한 줄로 묶고, 토요휴업일은 기본으로 뺀다 */
+function schEvents(rows){
+  var list = [];
+  (rows || []).forEach(function(r){
+    var k = String(r.AA_YMD || '').replace(/^(\d{4})(\d{2})(\d{2})$/, '$1-$2-$3');
+    var name = String(r.EVENT_NM || '').trim();
+    if (!k || !name) return;
+    if (schHideSat && name === '토요휴업일') return;
+    list.push({ d:k, name:name, k5:(r.FIV_GRADE_EVENT_YN === 'Y'), k2:(r.TW_GRADE_EVENT_YN === 'Y'),
+                hol:(r.SBTR_DD_SC_NM === '공휴일' || r.SBTR_DD_SC_NM === '휴업일') });
+  });
+  list.sort(function(a, b){ return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; });
+  /* 이름·학년이 같은 일정은 날짜가 이어지면 한 줄로 묶는다 (다른 일정이 사이에 끼어도 OK) */
+  var groups = {}, order = [];
+  list.forEach(function(x){
+    var gk = x.name + '|' + (x.k5 ? 1 : 0) + (x.k2 ? 1 : 0);
+    if (!groups[gk]){ groups[gk] = { name:x.name, k5:x.k5, k2:x.k2, days:[], hol:false }; order.push(gk); }
+    var g = groups[gk];
+    if (g.days.indexOf(x.d) < 0) g.days.push(x.d);
+    g.hol = g.hol || x.hol;
+  });
+  var out = [];
+  order.forEach(function(gk){
+    var g = groups[gk];
+    g.days.sort();
+    var from = g.days[0], to = g.days[0];
+    for (var i = 1; i < g.days.length; i++){
+      if (schDayGap(to, g.days[i]) === 1){ to = g.days[i]; continue; }
+      out.push({ name:g.name, from:from, to:to, k5:g.k5, k2:g.k2, hol:g.hol });
+      from = to = g.days[i];
+    }
+    out.push({ name:g.name, from:from, to:to, k5:g.k5, k2:g.k2, hol:g.hol });
+  });
+  out.sort(function(a, b){ return a.from < b.from ? -1 : a.from > b.from ? 1 : (a.name < b.name ? -1 : 1); });
+  out.forEach(function(e){
+    var f = ymdParse(e.from), t = ymdParse(e.to);
+    e.label = (f.getMonth() + 1) + '/' + f.getDate()
+      + (e.from === e.to ? ' (' + WD_KO[f.getDay()] + ')' : '~' + (t.getMonth() + 1) + '/' + t.getDate());
+  });
+  return out;
+}
+function schGradeBadge(e){
+  var n1 = (FAMILY['k1'] || {}).name || '첫째', n2 = (FAMILY['k2'] || {}).name || '둘째';
+  if (e.k5 && e.k2) return '<span class="mo-badge b-both">' + esc(gradeTag('k1')) + ' ' + esc(n1) + ' · ' + esc(gradeTag('k2')) + ' ' + esc(n2) + '</span>';
+  if (e.k5) return '<span class="mo-badge b-k1">' + esc(gradeTag('k1')) + ' ' + esc(n1) + '</span>';
+  if (e.k2) return '<span class="mo-badge b-k2">' + esc(gradeTag('k2')) + ' ' + esc(n2) + '</span>';
+  return '<span class="mo-badge b-none">우리 학년 아님</span>';
+}
+function schoolMonthlyHtml(){
+  var monKey = schMonKey(), d0 = ymdParse(monKey + '-01');
+  var c = schoolMonGet();
+  var nav = '<div class="mo-nav">'
+    + '<button class="mo-arw" type="button" data-act="mo-prev" aria-label="이전 달">◀</button>'
+    + '<span class="mo-title">' + d0.getFullYear() + '년 ' + (d0.getMonth() + 1) + '월</span>'
+    + '<button class="mo-arw" type="button" data-act="mo-next" aria-label="다음 달">▶</button>'
+    + '<button class="mo-now" type="button" data-act="mo-now">이번 달</button>'
+    + '</div>';
+  var bar = '<div class="mo-bar"><span class="mo-src">📡 나이스 학사일정 자동</span>'
+    + '<button class="mo-sat' + (schHideSat ? ' on' : '') + '" type="button" data-act="mo-sat">'
+    + (schHideSat ? '토요휴업일 숨김' : '토요휴업일 보기') + '</button></div>';
+  var body;
+  if (c.loading) body = '<div class="ml-msg">학사일정을 불러오는 중…</div>';
+  else if (c.err) body = '<div class="ml-msg">학사일정을 불러오지 못했어요<small>인터넷 연결을 확인해 주세요</small></div>';
+  else {
+    var ev = schEvents(c.rows);
+    body = ev.length
+      ? '<div class="mo-list">' + ev.map(function(e){
+          return '<div class="mo-row' + (e.hol ? ' hol' : '') + '">'
+            + '<span class="mo-date">' + esc(e.label) + '</span>'
+            + '<span class="mo-name">' + esc(e.name) + '</span>' + schGradeBadge(e) + '</div>';
+        }).join('') + '</div>'
+      : '<div class="ml-msg">이 달에는 등록된 학사일정이 없어요</div>';
+  }
+  return nav + bar + body;
+}
+
 function mealSearchRun(){
   var inp = $('#mealSchoolIn');
   var q = String((inp && inp.value) || mealSearchQ || '').trim();
@@ -8822,6 +9160,24 @@ document.addEventListener('click', function(ev){
     return;
   }
   /* 학교 급식 */
+  if (act === 'school-tab'){
+    schoolTab = (el.dataset.t === 'weekly' || el.dataset.t === 'monthly') ? el.dataset.t : 'meal';
+    if (schoolTab !== 'meal'){ mealSearchOpen = false; mealSearchQ = ''; mealSearchRes = null; mealSearchErr = ''; }
+    renderMeal();
+    return;
+  }
+  if (act === 'sw-kid'){ swKid = (el.dataset.m === 'k2') ? 'k2' : 'k1'; renderMeal(); return; }
+  if (act === 'sw-edit'){
+    var swk = (el.dataset.m === 'k2') ? 'k2' : 'k1';
+    requireParentPin(function(){ swOpenEditor(swk); });      /* 주간계획 수정은 엄마·아빠 PIN */
+    return;
+  }
+  if (act === 'sw-cancel'){ swCloseEditor(); return; }
+  if (act === 'sw-save'){ swSave(); return; }
+  if (act === 'mo-prev'){ schMonShift(-1); return; }
+  if (act === 'mo-next'){ schMonShift(1); return; }
+  if (act === 'mo-now'){ schMon = ''; renderMeal(); return; }
+  if (act === 'mo-sat'){ schHideSat = !schHideSat; renderMeal(); return; }
   if (act === 'meal-prev'){ mealShift(-1); return; }
   if (act === 'meal-next'){ mealShift(1); return; }
   if (act === 'meal-today'){ mealSel = ''; renderMeal(); return; }
@@ -8831,6 +9187,7 @@ document.addEventListener('click', function(ev){
     mealSel = ymd(addDays(md, ddlt)); renderMeal(); return;
   }
   if (act === 'meal-school'){
+    if (schoolTab !== 'meal'){ schoolTab = 'meal'; }
     mealSearchOpen = !mealSearchOpen;
     if (!mealSearchOpen){ mealSearchQ = ''; mealSearchRes = null; mealSearchErr = ''; }
     renderMeal();
