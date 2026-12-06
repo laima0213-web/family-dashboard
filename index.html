@@ -2480,6 +2480,205 @@ body.myr-open{overflow:hidden}
 .prof-meta{flex:1 1 100%}
 
 /* /MYR-CSS */
+/* ============================================================
+   🃏 포켓몬 카드 뽑기 & 도감 (2026-12-06)
+   · 기존 상점·집꾸미기 버튼 자리를 대신한다 (그 데이터는 그대로 보존)
+   · 저장은 오직 잎 경로: state/pkmn/{아이}/cards/{카드} · state/pkmn/{아이}/partner
+     · 1P 차감은 기존 포인트 계산식이 쓰는 state/shop/spent/{아이} 그대로
+   ============================================================ */
+.prof-pk{background:linear-gradient(150deg,#FFE6C9,#FFC48B);border-color:#F3C49C;color:#8A4A12;font-weight:900}
+.prof-pk b,.prof-dex b{font-weight:900}
+.prof-dex{background:linear-gradient(150deg,#E6F0FF,#C9DDFA);border-color:#BED6F4;color:#2E5C93;font-weight:900}
+.prof-btns .prof-pk,.prof-btns .prof-dex{font-size:10.4px}
+.pk-pbadge{display:inline-flex;align-items:center;gap:2px;max-width:104px;overflow:hidden;white-space:nowrap;
+  text-overflow:ellipsis;font-size:9.5px;font-weight:900;color:#8A4A12;background:linear-gradient(120deg,#FFF0D2,#FFDC9E);
+  border:1px solid #F2CF9A;border-radius:999px;padding:0 6px;line-height:1.7;letter-spacing:-.4px;vertical-align:2px}
+
+.pk{position:fixed;inset:0;z-index:12400;display:flex;flex-direction:column;overflow:hidden;
+  background:radial-gradient(120% 85% at 50% 0%,#2E2A74 0%,#1A1748 55%,#0D0B26 100%);
+  color:#fff;overscroll-behavior:contain;-webkit-tap-highlight-color:transparent}
+.pk[hidden]{display:none!important}
+body.pk-open{overflow:hidden}
+.pk *{box-sizing:border-box}
+
+.pk-hd{display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 14px 8px;position:relative;z-index:3}
+.pk-tt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.pk-tt b{font-size:16px;letter-spacing:-.4px}
+.pk-tt span{font-size:11.5px;opacity:.82;letter-spacing:-.3px}
+.pk-tt span b{font-size:12.5px;color:#FFD25A}
+.pk-x{width:30px;height:30px;flex:0 0 auto;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;
+  font-size:14px;font-weight:900;line-height:1;cursor:pointer}
+.pk-x:active{transform:scale(.92)}
+
+/* ---------- 1단계 · 팩 고르기 ---------- */
+.pk-packs{display:flex;align-items:flex-end;justify-content:center;gap:8px;padding:0 10px;margin-top:auto}
+.pk-pk{flex:0 0 30%;min-width:0;max-width:118px;display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;
+  padding:0 0 6px;color:#fff;cursor:pointer;transition:transform .18s}
+.pk-pk:nth-child(2){transform:translateY(-10px)}
+.pk-pk:active{transform:scale(.96)}
+.pk-pk:nth-child(2):active{transform:translateY(-10px) scale(.96)}
+.pk-pk-imgwrap{position:relative;width:100%;display:block;filter:drop-shadow(0 14px 16px rgba(0,0,0,.5))}
+.pk-pk-imgwrap::after{content:'';position:absolute;inset:8% 4% 6%;z-index:-1;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,214,102,.55),rgba(255,214,102,0) 70%);animation:pkGlow 2.6s ease-in-out infinite}
+.pk-pk:nth-child(2) .pk-pk-imgwrap::after{animation-delay:.5s}
+@keyframes pkGlow{0%,100%{opacity:.35}50%{opacity:.95}}
+.pk-pk img{width:100%;height:auto;display:block;border-radius:6px}
+.pk-pk-n{font-size:11.5px;font-weight:900;letter-spacing:-.5px;line-height:1.25;text-align:center}
+.pk-pk-s{font-size:9.5px;opacity:.7;letter-spacing:-.4px;text-align:center}
+.pk-pk-cost{margin-top:2px;font-size:11px;font-weight:900;color:#3A2600;background:linear-gradient(180deg,#FFE58C,#FFC93C);
+  border-radius:999px;padding:2px 11px;box-shadow:0 3px 9px rgba(255,190,40,.4)}
+.pk-pk.tired{opacity:.55}
+.pk-note{padding:8px 16px calc(14px + env(safe-area-inset-bottom));text-align:center;font-size:11px;opacity:.72;letter-spacing:-.3px;line-height:1.5;margin-bottom:auto}
+.pk-note b{color:#FFD25A}
+
+.pk-lead{text-align:center;font-size:12.5px;letter-spacing:-.3px;color:#FFE9AF;padding:14px 18px 18px;line-height:1.5;margin-top:auto}
+.pk-lead b{color:#FFD25A}
+
+/* ---------- 2단계 · 쓱~ 뜯기 ---------- */
+.pk-ripstage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:0 16px calc(18px + env(safe-area-inset-bottom));min-height:0}
+.pk-bag{position:relative;width:min(70vw,286px);max-height:62vh;aspect-ratio:410/805;margin:0 auto;touch-action:none;cursor:grab;
+  filter:drop-shadow(0 26px 34px rgba(0,0,0,.55));transition:transform .2s}
+.pk-bag:active{cursor:grabbing}
+.pk-bag-in{position:absolute;inset:0}
+.pk-half{position:absolute;inset:0;overflow:hidden;transition:transform .6s cubic-bezier(.2,.9,.3,1.1),opacity .55s ease}
+.pk-half img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+.pk-half.top{clip-path:inset(0 0 89% 0)}
+.pk-half.bot{clip-path:inset(11% 0 0 0)}
+.pk-bag.drag .half-anchor{transition:none}
+.pk-bag.drag .top{transform:translateY(calc(var(--dy,0) * -0.55px)) rotate(calc(var(--dy,0) * -0.045deg));transition:none}
+.pk-bag.drag .bot{transform:translateY(calc(var(--dy,0) * 0.04px));transition:none}
+.pk-bag.rip .top{transform:translateY(-30%) rotate(-11deg);opacity:0}
+.pk-bag.rip .bot{transform:translateY(4%)}
+.pk-tear{position:absolute;left:0;right:0;top:11%;height:0;border-top:3px dashed rgba(255,255,255,.95);
+  filter:drop-shadow(0 0 7px rgba(255,255,255,.85));pointer-events:none}
+.pk-tear i{position:absolute;right:-4px;top:-15px;font-size:19px;font-style:normal;transform:rotate(-12deg)}
+.pk-tear i::after{content:'';position:absolute;inset:-4px -6px;border-radius:50%;background:rgba(255,255,255,.28);animation:pkTearPulse 1.5s ease-in-out infinite;z-index:-1}
+@keyframes pkTearPulse{0%,100%{transform:scale(.85);opacity:.5}50%{transform:scale(1.15);opacity:.95}}
+.pk-rip-hint{font-size:12.5px;letter-spacing:-.4px;text-align:center;line-height:1.55;color:#FFE9AF}
+.pk-rip-hint b{display:block;font-size:14px;color:#FFD25A;margin-bottom:2px}
+.pk-rip-hint .arr{display:block;margin-top:6px;font-size:19px;animation:pkDown 1.15s ease-in-out infinite}
+@keyframes pkDown{0%,100%{transform:translateY(0);opacity:.55}50%{transform:translateY(7px);opacity:1}}
+.pk-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;border-radius:12px}
+.pk-bag.rip .pk-flash{animation:pkFlash .5s ease-out}
+@keyframes pkFlash{0%{opacity:.9}100%{opacity:0}}
+
+/* ---------- 3단계 · 카드 공개 ---------- */
+.pk-revwrap{flex:1;display:flex;align-items:center;justify-content:center;padding:4px 12px 0;min-height:0}
+.pk-revcards{display:flex;align-items:center;justify-content:center;gap:10px;width:100%}
+.pk-cd{position:relative;flex:0 1 auto;width:calc((100% - 20px) / var(--n,1));max-width:calc((100% - 20px) / var(--n,1));
+  aspect-ratio:63/88;background:none;border:0;padding:0;perspective:900px;cursor:pointer}
+.pk-cd-in{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;
+  transition:transform .66s cubic-bezier(.2,.9,.3,1.05)}
+.pk-cd.on .pk-cd-in{transform:rotateY(180deg)}
+.pk-face{position:absolute;inset:0;display:block;border-radius:10px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.pk-face.back{background:linear-gradient(160deg,#2C3E96,#151F58);border:3px solid #F7F3E8;box-shadow:0 10px 22px rgba(0,0,0,.45);
+  display:flex;align-items:center;justify-content:center}
+.pk-face.back::before{content:'';width:56%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,#FBFBF6 0 17%,#E5453E 18% 47%,#202020 48% 100%);
+  box-shadow:0 0 0 5px rgba(255,255,255,.92)}
+.pk-face.back::after{content:'?';position:absolute;bottom:9%;font-size:15px;font-weight:900;color:rgba(255,255,255,.8);letter-spacing:1px}
+.pk-face.front{transform:rotateY(180deg);background:#12122E;border:3px solid #F7F3E8;box-shadow:0 12px 26px rgba(0,0,0,.5)}
+.pk-face.front img{width:100%;height:100%;object-fit:cover;display:block}
+.pk-new{position:absolute;left:-1px;bottom:11%;background:linear-gradient(180deg,#FF6A6A,#E02B2B);color:#fff;font-size:9px;
+  font-weight:900;padding:2px 7px 2px 5px;border-radius:0 999px 999px 0;letter-spacing:.3px;box-shadow:0 3px 8px rgba(0,0,0,.35);
+  animation:pkNewPop .5s cubic-bezier(.2,1.6,.4,1) .18s both}
+@keyframes pkNewPop{from{transform:translateX(-16px);opacity:0}to{transform:none;opacity:1}}
+.pk-shine{position:absolute;inset:0;pointer-events:none;opacity:0}
+.pk-cd.st3 .pk-shine,.pk-cd.st4 .pk-shine,.pk-bigimg.st3 .pk-shine,.pk-bigimg.st4 .pk-shine{
+  opacity:.5;background:linear-gradient(115deg,rgba(255,255,255,0) 34%,rgba(255,255,255,.75) 47%,rgba(190,255,255,.5) 52%,rgba(255,255,255,0) 64%);
+  background-size:250% 250%;animation:pkShine 2.8s linear infinite;mix-blend-mode:screen}
+@keyframes pkShine{0%{background-position:120% 0}100%{background-position:-40% 100%}}
+.pk-cd.st4 .pk-face.front{box-shadow:0 0 0 2px #FFD25A,0 0 26px rgba(255,208,80,.65),0 12px 26px rgba(0,0,0,.5)}
+.pk-cd.st3 .pk-face.front{box-shadow:0 0 0 1.5px #8FE3FF,0 0 20px rgba(120,220,255,.5),0 12px 26px rgba(0,0,0,.5)}
+.pk-cd-nm{margin-top:7px;font-size:11px;font-weight:900;letter-spacing:-.4px;text-align:center;line-height:1.3;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pk-cd-nm .pks{color:#FFD25A;letter-spacing:0}
+.pk-revfoot{flex:0 0 auto;padding:10px 16px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;align-items:center}
+.pk-revfoot .pk-hintline{font-size:12px;letter-spacing:-.3px;color:#FFE9AF;text-align:center;line-height:1.5}
+.pk-btns2{display:flex;gap:8px;width:100%;max-width:340px}
+.pk-b{flex:1;border:0;border-radius:14px;padding:12px 8px;font-size:13px;font-weight:900;letter-spacing:-.4px;cursor:pointer;
+  font-family:inherit;line-height:1.2}
+.pk-b:active{transform:scale(.97)}
+.pk-b.gold{background:linear-gradient(180deg,#FFE58C,#FFC22E);color:#4A2E00;box-shadow:0 6px 16px rgba(255,190,40,.32)}
+.pk-b.ghost{background:rgba(255,255,255,.14);color:#fff}
+.pk-b.blue{background:linear-gradient(180deg,#CFE6FF,#8FC4F5);color:#123A66}
+
+/* ---------- 도감 ---------- */
+.pk.pk-dex{background:linear-gradient(180deg,#FFFCF4 0%,#FBF3E4 100%);color:#3B2E22}
+.pk-dex .pk-hd{padding-bottom:4px}
+.pk-dex .pk-tt b{color:#2C2118}
+.pk-dex .pk-tt span{opacity:.7}
+.pk-dex .pk-x{background:#EFE3D0;color:#7A6349}
+.pk-prog{height:9px;margin:2px 14px 8px;background:#EFE2CC;border-radius:999px;overflow:hidden}
+.pk-prog i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#FFC93C,#FF8A3C);transition:width .5s}
+.pk-filters{display:flex;flex-direction:column;gap:5px;padding:0 12px 7px}
+.pk-frow{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.pk-frow::-webkit-scrollbar{display:none}
+.pk-chip{flex:0 0 auto;border:1.5px solid #EADBC4;background:#FFFDF7;color:#8A7357;border-radius:999px;padding:5px 11px;
+  font-size:11.5px;font-weight:900;letter-spacing:-.4px;cursor:pointer;font-family:inherit;white-space:nowrap}
+.pk-chip.on{background:linear-gradient(180deg,#3A2F6B,#241C4C);color:#FFE6A8;border-color:#241C4C;box-shadow:0 3px 9px rgba(50,38,110,.25)}
+.pk-chip .c{opacity:.66;font-weight:900}
+.pk-gridwrap{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:2px 12px calc(18px + env(safe-area-inset-bottom))}
+.pk-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media (min-width:520px){ .pk-grid{grid-template-columns:repeat(4,minmax(0,1fr));max-width:620px;margin:0 auto} }
+.pk-tile{position:relative;display:block;width:100%;aspect-ratio:63/88;border-radius:8px;overflow:hidden;border:0;padding:0;
+  background:linear-gradient(150deg,#26306E,#151A46);cursor:pointer;box-shadow:0 3px 9px rgba(90,70,40,.18)}
+.pk-tile img{width:100%;height:100%;object-fit:cover;display:block;background:linear-gradient(160deg,#2A2F63,#191C40);font-size:0;color:transparent}
+.pk-tile.lock{background:linear-gradient(158deg,#343A73 0%,#1F2350 60%,#181B3C 100%);border:1px solid rgba(255,255,255,.14);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 2px 6px rgba(90,70,40,.10);cursor:default}
+.pk-tile.lock::before{content:'';position:absolute;top:26%;width:34%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.20) 0 17%,rgba(255,255,255,.07) 18% 47%,rgba(255,255,255,.02) 48% 100%)}
+.pk-tile.lock .q{position:relative;font-size:15px;font-weight:900;color:rgba(255,255,255,.42);margin-top:22%}
+.pk-tile.lock .no{position:absolute;bottom:6%;font-size:8px;font-weight:900;color:rgba(255,255,255,.34);letter-spacing:-.2px}
+.pk-tile.st3{box-shadow:0 0 0 1.5px #7FD8F5,0 4px 12px rgba(120,200,255,.28)}
+.pk-tile.st4{box-shadow:0 0 0 2px #FFD25A,0 4px 14px rgba(255,190,60,.34)}
+.pk-tile .cnt{position:absolute;right:3px;bottom:3px;background:rgba(28,20,50,.82);color:#FFE6A8;font-size:9px;font-weight:900;
+  border-radius:999px;padding:1px 6px;letter-spacing:-.3px}
+.pk-tile .st{position:absolute;left:0;right:0;bottom:0;padding:8px 3px 2px;font-size:8.5px;color:#FFD25A;font-weight:900;
+  background:linear-gradient(0deg,rgba(14,10,32,.86),rgba(14,10,32,0));text-align:center;letter-spacing:.2px;
+  white-space:nowrap;overflow:hidden}
+.pk-tile.partner{box-shadow:0 0 0 2px #FFC93C,0 4px 12px rgba(255,180,40,.4)}
+.pk-empty{padding:34px 18px;text-align:center;font-size:12.5px;color:#9A886C;line-height:1.7}
+
+/* ---------- 카드 크게 보기 ---------- */
+.pk.pk-cdmod{background:rgba(12,9,30,.9);align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(3px)}
+.pk-cdbox{width:100%;max-width:360px;max-height:calc(100dvh - 32px);overflow-y:auto;background:linear-gradient(180deg,#FFFCF4,#FBF2E1);
+  border-radius:20px;padding:14px 14px calc(12px + env(safe-area-inset-bottom));position:relative;color:#3B2E22;
+  box-shadow:0 24px 60px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:9px}
+.pk-cdbox .pk-x{position:absolute;right:10px;top:10px;background:#EFE3D0;color:#7A6349;z-index:2}
+.pk-bigimg{position:relative;width:min(74%,232px);margin:0 auto;aspect-ratio:63/88;border-radius:12px;overflow:hidden;
+  background:#12122E;box-shadow:0 10px 26px rgba(60,40,20,.28)}
+.pk-bigimg img{width:100%;height:100%;object-fit:cover;display:block}
+.pk-bigimg.st4{box-shadow:0 0 0 2px #FFD25A,0 0 30px rgba(255,200,70,.55),0 10px 26px rgba(60,40,20,.3)}
+.pk-bigimg.st3{box-shadow:0 0 0 1.5px #8FE3FF,0 0 24px rgba(120,220,255,.5),0 10px 26px rgba(60,40,20,.3)}
+.pk-biginfo{text-align:center;display:flex;flex-direction:column;gap:2px}
+.pk-bigna{font-size:18px;font-weight:900;letter-spacing:-.5px}
+.pk-bigen{font-size:10.5px;color:#A08A6C;letter-spacing:.2px}
+.pk-bigst{font-size:12px;color:#E0A21B;font-weight:900;letter-spacing:1px}
+.pk-bigst .t{font-size:10px;color:#9A8365;letter-spacing:-.2px;margin-left:4px}
+.pk-bigmeta{font-size:11px;color:#8A7358;line-height:1.6;letter-spacing:-.2px;text-align:center;margin-top:1px}
+.pk-bigbtns{display:flex;flex-direction:column;gap:6px}
+.pk-bigbtns .pk-b{color:#3B2E22}
+.pk-b.line{background:#FFF6E4;border:1.5px solid #EFD9B4;color:#8A5A12}
+.pk-b.line.on{background:linear-gradient(180deg,#FFF0C2,#FFD870);border-color:#F0BE4A;color:#5A3A00}
+.pk-b.pink{background:linear-gradient(180deg,#FFE1EA,#FFC0D2);border:1.5px solid #FFC9D8;color:#9A3552}
+.pk-b:disabled{opacity:.45}
+.pk-giftask{background:#FFF4E2;border:1.5px solid #F0D7AE;border-radius:14px;padding:9px 11px;font-size:12px;line-height:1.6;color:#6B4E22;text-align:center}
+.pk-giftask b{color:#A05A12}
+@media (max-width:360px){
+  .pk-tt b{font-size:15px}
+  .pk-packs{gap:6px;padding-left:8px;padding-right:8px}
+  .pk-pk{max-width:104px}
+  .pk-pk-n{font-size:10.5px}
+  .pk-b{font-size:12px;padding:11px 6px}
+}
+
+/* 레이어·여백 보정 */
+.pk-half{z-index:1}
+.pk-tear{z-index:5}
+.pk-flash{z-index:6}
+.pk-revwrap{padding-bottom:26px}
+
 </style>
 </head>
 <body>
@@ -2752,6 +2951,67 @@ body.myr-open{overflow:hidden}
     <div id="smBody"></div>
   </div>
 </div>
+<!-- ============================================================
+     🃏 포켓몬 카드 뽑기 & 도감
+     · 팩 고르기 → 쓱~ 뜯기 → 카드 뒤집기 → 도감 → 선물
+     ============================================================ -->
+<div class="pk" id="pkPack" hidden aria-label="포켓몬 카드 팩 고르기">
+  <div class="pk-hd">
+    <button class="pk-x" type="button" data-pk="close" aria-label="닫기">✕</button>
+    <div class="pk-tt"><b>🃏 포켓몬 카드 뽑기</b><span id="pkWho">보유 P</span></div>
+  </div>
+  <div class="pk-lead">오늘은 어떤 팩을 열어 볼까요?<br><b>1P = 카드 팩 1개</b> · 팩마다 카드 1~3장이 들어 있어요</div>
+  <div class="pk-packs" id="pkPacks"></div>
+  <div class="pk-note">카드를 모아 <b>도감</b>을 채우고, 서로 <b>선물</b>도 해 보세요</div>
+</div>
+
+<div class="pk" id="pkRip" hidden aria-label="카드 팩 뜯기">
+  <div class="pk-hd">
+    <button class="pk-x" type="button" data-pk="rip-close" aria-label="닫기">✕</button>
+    <div class="pk-tt"><b>쓱~ 뜯어 볼까요?</b><span id="pkRipSub">팩 윗부분을 손가락으로 밀어요</span></div>
+  </div>
+  <div class="pk-ripstage">
+    <div class="pk-bag" id="pkBag" role="button" tabindex="0" aria-label="카드 팩 · 손가락으로 아래로 밀어서 뜯기">
+      <span class="pk-flash"></span>
+      <div class="pk-half top"><img id="pkBagTop" alt="카드 팩 봉지" draggable="false"></div>
+      <div class="pk-half bot"><img id="pkBagBot" alt="카드 팩 봉지" draggable="false"></div>
+      <div class="pk-tear"><i>✂️</i></div>
+    </div>
+    <div class="pk-rip-hint" id="pkRipHint"></div>
+  </div>
+</div>
+
+<div class="pk" id="pkReveal" hidden aria-label="나온 카드">
+  <div class="pk-hd">
+    <div class="pk-tt"><b id="pkRevTitle">짜잔! 카드가 나왔어요</b><span id="pkRevSub">카드를 눌러 뒤집어 보세요</span></div>
+    <button class="pk-x" type="button" data-pk="reveal-close" aria-label="닫기">✕</button>
+  </div>
+  <div class="pk-revwrap"><div class="pk-revcards" id="pkRevCards"></div></div>
+  <div class="pk-revfoot" id="pkRevFoot"></div>
+</div>
+
+<div class="pk pk-dex" id="pkDex" hidden aria-label="내 카드 도감">
+  <div class="pk-hd">
+    <button class="pk-x" type="button" data-pk="dex-close" aria-label="닫기">✕</button>
+    <div class="pk-tt"><b id="pkDexTtl">📖 내 카드 도감</b><span id="pkDexSub">보유 0 / 0종</span></div>
+  </div>
+  <div class="pk-prog"><i id="pkProgBar"></i></div>
+  <div class="pk-filters">
+    <div class="pk-frow" id="pkFpack"></div>
+    <div class="pk-frow" id="pkFown"></div>
+  </div>
+  <div class="pk-gridwrap" id="pkGridWrap"><div class="pk-grid" id="pkGrid"></div></div>
+</div>
+
+<div class="pk pk-cdmod" id="pkCard" hidden aria-label="카드 크게 보기">
+  <div class="pk-cdbox">
+    <button class="pk-x" type="button" data-pk="card-close" aria-label="닫기">✕</button>
+    <div class="pk-bigimg" id="pkBig"><img id="pkBigImg" alt="" draggable="false"><span class="pk-shine"></span></div>
+    <div class="pk-biginfo" id="pkBigInfo"></div>
+    <div class="pk-bigbtns" id="pkBigBtns"></div>
+  </div>
+</div>
+
 <div id="toast"></div>
 <div id="confetti"></div>
 
@@ -3593,6 +3853,7 @@ function defaultState(){
     shop: { bonus:{}, spent:{}, unlocked:{}, pendingGift:{}, claimedSets:{}, claimedStreaks:{} },
     playground: {},                              /* 🌳 자연 놀이터 — 아이별 배치 캐릭터 */
     myRoom: {},                                  /* 🏡 마이홈 — 아이별 가구·사람 배치 */
+    pkmn: {},                                    /* 🃏 포켓몬 카드 — 아이별 { cards:{키:장수}, partner, opened } */
     pgBuilds: {},                                /* 🏡 놀이터에 직접 지은 집·건물 */
     pgRides: {},                                 /* 🎡 옮겨 둔 놀이기구 */
     pgProps: {},                                 /* 🌳 옮겨 둔 마을 소품 */
@@ -4109,6 +4370,29 @@ function normalizeState(raw){
   out.timer = Object.assign({}, base.timer, r.timer || {});
   out.alarm = Object.assign({}, base.alarm, r.alarm || {});
   out.hf = Object.assign({}, base.hf, r.hf || {});
+  /* 🃏 포켓몬 카드 — 아이별 보유 장수·대표 파트너·연 팩 수
+     · 이 복원이 빠지면 실시간 스냅샷마다 카드가 화면에서 사라진다
+     · 카드키는 'sv03p5-006' 처럼 점(.) 없는 키만 남긴다 (RTDB 키 규칙) */
+  var pkmnRaw = (r.pkmn && typeof r.pkmn === 'object') ? r.pkmn : {};
+  var pkmnOut = {};
+  KIDS.forEach(function(id){
+    var pr = (pkmnRaw[id] && typeof pkmnRaw[id] === 'object') ? pkmnRaw[id] : {};
+    var cards = {};
+    if (pr.cards && typeof pr.cards === 'object'){
+      Object.keys(pr.cards).forEach(function(ck){
+        if (!/^[A-Za-z0-9_-]+$/.test(ck)) return;
+        var n = Math.floor(Number(pr.cards[ck]));
+        if (isFinite(n) && n > 0) cards[ck] = n;
+      });
+    }
+    var opened = Math.floor(Number(pr.opened));
+    if (!isFinite(opened) || opened < 0) opened = 0;
+    var partner = (typeof pr.partner === 'string' && cards[pr.partner]) ? pr.partner : '';
+    if (Object.keys(cards).length || partner || opened){
+      pkmnOut[id] = { cards: cards, partner: partner, opened: opened };
+    }
+  });
+  out.pkmn = pkmnOut;
   return out;
 }
 
@@ -7320,7 +7604,8 @@ function kidProfileHtml(id){
     + '</div>'
     + '<div class="prof-id">'
     +   '<div class="prof-name">' + esc(fam.name || id) + gradeBadge(id)
-    +     '<span class="pt-badge" title="꾸미기 상점 포인트 · 아이템 1개 = 💎 1P">💎 ' + pointsOf(id) + 'P</span>'
+    +     '<span class="pt-badge" title="공부·루틴으로 모은 포인트 · 카드 팩 1개 = 💎 1P">💎 ' + pointsOf(id) + 'P</span>'
+    +     pkPartnerBadge(id)
     +     (tabDone(id, currentTab(id)) ? '<span class="hfi">🙌</span>' : '') + '</div>'
     +   '<div class="prof-sub"><span class="pms' + (mD ? ' on' : '') + '">☀️ ' + mc.done + '/' + mc.total + (mD ? '🙌' : '') + '</span>'
     +     '<span class="pms' + (eD ? ' on' : '') + '">🌙 ' + ec.done + '/' + ec.total + (eD ? '🙌' : '') + '</span></div>'
@@ -7331,8 +7616,8 @@ function kidProfileHtml(id){
     +   '<span class="prof-meta" title="문제집 풀기를 며칠 연속으로 했는지 · 이번 주 7일 중 며칠 했는지">📘 연속 ' + st + '일 · 주 ' + wk + '/7</span>'
     +   '<span class="prof-btns">'
     +     (giftN > 0 ? '<button class="prof-edit prof-shop gift prof-gift" type="button" data-act="prof-gift" data-m="' + id + '" title="🎁 선물이 도착했어요 · 눌러서 선물상자를 열어요">🎁 선물 도착!' + (giftN > 1 ? ' +' + giftN + 'P' : '') + '</button>' : '')
-    +     '<button class="prof-edit prof-shop" type="button" data-act="shop-open" data-m="' + id + '" title="캐릭터·배경·꾸미기 상점">🛍️ 상점</button>'
-    +     '<button class="prof-edit prof-home" type="button" data-act="myhome-open" data-m="' + id + '" title="넓은 집에서 가구를 놓고 캐릭터와 함께 꾸며요">🏡 집꾸미기</button>'
+    +     '<button class="prof-edit prof-pk" type="button" data-act="pkmn-open" data-m="' + id + '" title="💎 1P로 포켓몬 카드 팩을 뽑아요">🃏 카드 뽑기 <b>' + pointsOf(id) + 'P</b></button>'
+    +     '<button class="prof-edit prof-dex" type="button" data-act="pkmn-dex" data-m="' + id + '" title="모은 포켓몬 카드를 봐요">📖 카드 도감 <b>' + pkOwnCount(id) + '종</b></button>'
     +   '</span>'
     + '</div>';
 }
@@ -9068,6 +9353,8 @@ document.addEventListener('click', function(ev){
   if (act === 'avatar-open'){ openAvatarSheet(el.dataset.m); return; }
   if (act === 'shop-open'){ openAvatarSheet(el.dataset.m, true); return; }   /* 카드의 🛍️ 상점 — 선물상자는 🎁 버튼에서 */
   if (act === 'prof-gift'){ p3Open(el.dataset.m); return; }                   /* 카드의 🎁 선물 도착! — 바로 3상자 뽑기 */
+  if (act === 'pkmn-open'){ pkOpenPicker(el.dataset.m); return; }              /* 🃏 포켓몬 카드 뽑기 */
+  if (act === 'pkmn-dex'){ pkOpenDex(el.dataset.m); return; }                  /* 📖 내 카드 도감 */
   /* 독서리스트 */
   if (act === 'read-add'){ readingAdd(); return; }
   if (act === 'read-edit'){ readingEditId = el.dataset.id; renderReading(); focusEditInput('.rd.editing [data-rdin="t"]'); return; }
@@ -10394,6 +10681,594 @@ async function finishBoot(){
   if (lockSyncEl) lockSyncEl.textContent = (DB.isRemote() ? '가족 DB 연결됨 · ' : '이 기기에 저장 · ')
     + '처음 한 번만 PIN을 만들면 가족 모두 같은 PIN을 써요';
 }
+
+/* ============================================================
+   🃏 포켓몬 카드 뽑기 & 도감 (2026-12-06)
+   · 카탈로그: TCGdex 실제 카드(sv03.5 151 · sv03 흑염의 지배자 · sv10.5b 블랙볼트)
+     이미지는 https://assets.tcgdex.net/en/sv/{세트}/{번호}/low|high.png
+   · 저장은 오직 잎 경로
+       state/pkmn/{아이}/cards/{카드키}  (보유 장수, 숫자)
+       state/pkmn/{아이}/partner         (대표 파트너 카드키)
+       state/pkmn/{아이}/opened          (연 팩 수)
+     1P 차감은 기존 포인트 계산식(pointsDays + bonus - spent)이 쓰는
+       state/shop/spent/{아이} 를 그대로 올린다 → 잔여 P 가 바로 맞는다.
+   · 절대 state 를 통째로 쓰지 않는다 (mutate → diffPaths 잎 경로만)
+   ============================================================ */
+var PK_CATALOG = {"packs":[{"id":"p151","name":"포켓몬 카드 151","set":"sv03.5","sub":"관동 151마리","img":"assets/packs/pack-151.webp","cards":[["001","이상해씨","Bulbasaur",1],["002","이상해풀","Ivysaur",1],["003","이상해꽃 ex","Venusaur ex",3],["004","파이리","Charmander",1],["005","리자드","Charmeleon",1],["006","리자몽 ex","Charizard ex",3],["007","꼬부기","Squirtle",1],["008","어니부기","Wartortle",1],["009","거북왕 ex","Blastoise ex",3],["010","캐터피","Caterpie",1],["011","단데기","Metapod",1],["012","버터플","Butterfree",1],["013","뿔충이","Weedle",1],["014","딱충이","Kakuna",1],["015","독침붕","Beedrill",2],["016","구구","Pidgey",1],["017","피죤","Pidgeotto",1],["018","피죤투","Pidgeot",1],["019","꼬렛","Rattata",1],["020","레트라","Raticate",1],["021","깨비참","Spearow",1],["022","깨비드릴조","Fearow",1],["023","아보","Ekans",1],["024","아보크 ex","Arbok ex",3],["025","피카츄","Pikachu",1],["026","라이츄","Raichu",2],["027","모래두지","Sandshrew",1],["028","고지","Sandslash",1],["029","니드런♀","Nidoran♀",1],["030","니드리나","Nidorina",1],["031","니드퀸","Nidoqueen",1],["032","니드런♂","Nidoran♂",1],["033","니드리노","Nidorino",1],["034","니드킹","Nidoking",2],["035","삐삐","Clefairy",1],["036","픽시","Clefable",1],["037","식스테일","Vulpix",1],["038","나인테일 ex","Ninetales ex",3],["039","푸린","Jigglypuff",1],["040","푸크린 ex","Wigglytuff ex",3],["041","주뱃","Zubat",1],["042","골뱃","Golbat",1],["043","뚜벅쵸","Oddish",1],["044","냄새꼬","Gloom",1],["045","라플레시아","Vileplume",2],["046","파라스","Paras",1],["047","파라섹트","Parasect",1],["048","콘팡","Venonat",1],["049","도나리","Venomoth",1],["050","디그다","Diglett",1],["051","닥트리오","Dugtrio",1],["052","나옹","Meowth",1],["053","페르시온","Persian",1],["054","고라파덕","Psyduck",1],["055","골덕","Golduck",1],["056","망키","Mankey",1],["057","성원숭","Primeape",1],["058","가디","Growlithe",1],["059","윈디","Arcanine",1],["060","발챙이","Poliwag",1],["061","슈륙챙이","Poliwhirl",1],["062","강챙이","Poliwrath",1],["063","캐이시","Abra",1],["064","윤겔라","Kadabra",1],["065","후딘 ex","Alakazam ex",3],["066","알통몬","Machop",1],["067","근육몬","Machoke",1],["068","괴력몬","Machamp",2],["069","모다피","Bellsprout",1],["070","우츠동","Weepinbell",1],["071","우츠보트","Victreebel",1],["072","왕눈해","Tentacool",1],["073","독파리","Tentacruel",1],["074","꼬마돌","Geodude",1],["075","데구리","Graveler",1],["076","딱구리 ex","Golem ex",3],["077","포니타","Ponyta",1],["078","날쌩마","Rapidash",1],["079","야돈","Slowpoke",1],["080","야도란","Slowbro",1],["081","코일","Magnemite",1],["082","레어코일","Magneton",1],["083","파오리","Farfetch'd",1],["084","두두","Doduo",1],["085","두트리오","Dodrio",2],["086","쥬쥬","Seel",1],["087","쥬레곤","Dewgong",1],["088","질퍽이","Grimer",1],["089","질뻐기","Muk",1],["090","셀러","Shellder",1],["091","파르셀","Cloyster",1],["092","고오스","Gastly",1],["093","고우스트","Haunter",1],["094","팬텀","Gengar",2],["095","롱스톤","Onix",1],["096","슬리프","Drowzee",1],["097","슬리퍼","Hypno",1],["098","크랩","Krabby",1],["099","킹크랩","Kingler",1],["100","찌리리공","Voltorb",1],["101","붐볼","Electrode",2],["102","아라리","Exeggcute",1],["103","나시","Exeggutor",1],["104","탕구리","Cubone",1],["105","텅구리","Marowak",2],["106","시라소몬","Hitmonlee",1],["107","홍수몬","Hitmonchan",1],["108","내루미","Lickitung",1],["109","또가스","Koffing",1],["110","또도가스","Weezing",2],["111","뿔카노","Rhyhorn",1],["112","코뿌리","Rhydon",1],["113","럭키","Chansey",2],["114","덩쿠리","Tangela",1],["115","캥카 ex","Kangaskhan ex",3],["116","쏘드라","Horsea",1],["117","시드라","Seadra",1],["118","콘치","Goldeen",1],["119","왕콘치","Seaking",1],["120","별가사리","Staryu",1],["121","아쿠스타","Starmie",2],["122","마임맨","Mr. Mime",2],["123","스라크","Scyther",1],["124","루주라 ex","Jynx ex",3],["125","에레브","Electabuzz",1],["126","마그마","Magmar",1],["127","쁘사이저","Pinsir",1],["128","켄타로스","Tauros",1],["129","잉어킹","Magikarp",1],["130","갸라도스","Gyarados",2],["131","라프라스","Lapras",1],["132","메타몽","Ditto",2],["133","이브이","Eevee",1],["134","샤미드","Vaporeon",2],["135","쥬피썬더","Jolteon",2],["136","부스터","Flareon",2],["137","폴리곤","Porygon",1],["138","암나이트","Omanyte",1],["139","암스타","Omastar",2],["140","투구","Kabuto",1],["141","투구푸스","Kabutops",2],["142","프테라","Aerodactyl",2],["143","잠만보","Snorlax",1],["144","프리져","Articuno",2],["145","썬더 ex","Zapdos ex",3],["146","파이어","Moltres",2],["147","미뇽","Dratini",1],["148","신뇽","Dragonair",1],["149","망나뇽","Dragonite",2],["150","뮤츠","Mewtwo",2],["151","뮤 ex","Mew ex",3],["152","고대의 투구 화석","Antique Dome Fossil",1],["153","고대의 나선 화석","Antique Helix Fossil",1],["154","고대의 비밀호박","Antique Old Amber",1],["155","큰 풍선","Big Air Balloon",1],["156","빌의 전송","Bill's Transfer",1],["157","사이클링 로드","Cycling Road",1],["158","데이지의 도움","Daisy's Help",1],["159","에너지 스티커","Energy Sticker",1],["160","에리카의 초대","Erika's Invitation",1],["161","비주기의 카리스마","Giovanni's Charisma",1],["162","그래버","Grabber",1],["163","먹다 남은 음식","Leftovers",1],["164","보호 고글","Protective Goggles",1],["165","단단한 띠","Rigid Band",1],["166","이상해씨","Bulbasaur",3],["167","이상해풀","Ivysaur",3],["168","파이리","Charmander",3],["169","리자드","Charmeleon",3],["170","꼬부기","Squirtle",3],["171","어니부기","Wartortle",3],["172","캐터피","Caterpie",3],["173","피카츄","Pikachu",3],["174","니드킹","Nidoking",3],["175","고라파덕","Psyduck",3],["176","슈륙챙이","Poliwhirl",3],["177","근육몬","Machoke",3],["178","덩쿠리","Tangela",3],["179","마임맨","Mr. Mime",3],["180","암나이트","Omanyte",3],["181","신뇽","Dragonair",3],["182","이상해꽃 ex","Venusaur ex",4],["183","리자몽 ex","Charizard ex",4],["184","거북왕 ex","Blastoise ex",4],["185","아보크 ex","Arbok ex",4],["186","나인테일 ex","Ninetales ex",4],["187","푸크린 ex","Wigglytuff ex",4],["188","후딘 ex","Alakazam ex",4],["189","딱구리 ex","Golem ex",4],["190","캥카 ex","Kangaskhan ex",4],["191","루주라 ex","Jynx ex",4],["192","썬더 ex","Zapdos ex",4],["193","뮤 ex","Mew ex",4],["194","빌의 전송","Bill's Transfer",4],["195","데이지의 도움","Daisy's Help",4],["196","에리카의 초대","Erika's Invitation",4],["197","비주기의 카리스마","Giovanni's Charisma",4],["198","이상해꽃 ex","Venusaur ex",4],["199","리자몽 ex","Charizard ex",4],["200","거북왕 ex","Blastoise ex",4],["201","후딘 ex","Alakazam ex",4],["202","썬더 ex","Zapdos ex",4],["203","에리카의 초대","Erika's Invitation",4],["204","비주기의 카리스마","Giovanni's Charisma",4],["205","뮤 ex","Mew ex",4],["206","교체","Switch",4],["207","기본 초에너지","Basic Psychic Energy",4]]},{"id":"pobs","name":"흑염의 지배자","set":"sv03","sub":"리자몽 ex","img":"assets/packs/pack-obsidian.webp","cards":[["001","뚜벅쵸","Oddish",1],["002","냄새꼬","Gloom",1],["003","아르코","Bellossom",1],["004","스라크","Scyther",1],["005","단단지","Shuckle",1],["006","비구술","Surskit",1],["007","비나방","Masquerain",1],["008","세꿀버리","Combee",1],["009","깜놀버슬","Foongus",1],["010","뽀록나","Amoonguss",1],["011","나목령","Phantump",1],["012","대로트","Trevenant",1],["013","나몰빼미","Rowlet",1],["014","빼미스로우","Dartrix",1],["015","모크나이퍼 ex","Decidueye ex",3],["016","달콤아","Bounsweet",1],["017","달무리나","Steenee",1],["018","달코퀸","Tsareena",1],["019","미니브","Smoliv",1],["020","올리뇨","Dolliv",1],["021","올리르바","Arboliva",1],["022","육파리 ex","Toedscruel ex",3],["023","캡싸이","Capsakid",1],["024","캡싸이","Capsakid",1],["025","스코빌런","Scovillain",2],["026","파이리","Charmander",1],["027","리자드","Charmeleon",1],["028","식스테일","Vulpix",1],["029","나인테일","Ninetales",1],["030","앤테이","Entei",2],["031","둔타","Numel",1],["032","폭타","Camerupt",1],["033","비크티니 ex","Victini ex",3],["034","달막화","Darumaka",1],["035","불비달마","Darmanitan",1],["036","불켜미","Litwick",1],["037","램프라","Lampent",1],["038","샹델라","Chandelure",1],["039","앤티골","Heatmor",1],["040","활화르바","Larvesta",1],["041","불카모스","Volcarona",1],["042","빙큐보 ex","Eiscue ex",3],["043","카르본","Charcadet",1],["044","카디나르마","Armarouge",1],["045","라프라스","Lapras",1],["046","샤프니아","Carvanha",1],["047","샤크니아","Sharpedo",1],["048","브이젤","Buizel",1],["049","플로젤","Floatzel",1],["050","동챙이","Tympole",1],["051","두까비","Palpitoad",1],["052","두빅굴","Seismitoad",1],["053","코고미","Cubchoo",1],["054","툰베어","Beartic",1],["055","프리지오","Cryogonal",1],["056","개구마르","Froakie",1],["057","개굴반장","Frogadier",1],["058","바다그다","Wiglett",1],["059","바닥트리오","Wugtrio",1],["060","맨돌핀","Finizen",1],["061","맨돌핀","Finizen",1],["062","돌핀맨","Palafin",2],["063","코일","Magnemite",1],["064","레어코일","Magneton",1],["065","자포코일","Magnezone",1],["066","마기라스 ex","Tyranitar ex",3],["067","저리어","Tynamo",1],["068","저리릴","Eelektrik",1],["069","저리더프","Eelektross",1],["070","볼트로스","Thundurus",2],["071","일레즌","Toxel",1],["072","스트린더","Toxtricity",2],["073","빠르모트 ex","Pawmot ex",3],["074","빈나두","Tadbulb",1],["075","빈나두","Tadbulb",1],["076","빈나두","Tadbulb",1],["077","찌리배리","Bellibolt",1],["078","찌리배리","Bellibolt",1],["079","미라이돈 ex","Miraidon ex",3],["080","삐","Cleffa",1],["081","삐삐","Clefairy",1],["082","픽시 ex","Clefable ex",3],["083","토게피","Togepi",1],["084","토게틱","Togetic",1],["085","토게키스","Togekiss",2],["086","에브이","Espeon",1],["087","블루","Snubbull",1],["088","그랑블루","Granbull",1],["089","입치트","Mawile",1],["090","피그점프","Spoink",1],["091","피그킹","Grumpig",1],["092","루나톤","Lunatone",1],["093","솔록","Solrock",1],["094","오뚝군","Baltoy",1],["095","점토도리","Claydol",2],["096","비퀸 ex","Vespiquen ex",3],["097","데인차","Sinistea",1],["098","포트데스","Polteageist",1],["099","망망이","Greavard",1],["100","망망이","Greavard",1],["101","묘두기","Houndstone",1],["102","묘두기 ex","Houndstone ex",3],["103","디그다","Diglett",1],["104","닥트리오","Dugtrio",1],["105","애버라스","Larvitar",1],["106","데기라스","Pupitar",1],["107","코코파스","Nosepass",1],["108","미꾸리","Barboach",1],["109","메깅","Whiscash",1],["110","꼬지지","Bonsly",1],["111","두더류","Drilbur",1],["112","메더","Stunfisk",1],["113","파르토","Diggersby",1],["114","오기지게","Crabrawler",1],["115","모단단게","Crabominable",1],["116","암멍이","Rockruff",1],["117","루가루암","Lycanroc",1],["118","들눈해","Toedscool",1],["119","육파리","Toedscruel",1],["120","절벼게 ex","Klawf ex",3],["121","초롱순","Glimmet",1],["122","초롱순","Glimmet",1],["123","킬라플로르 ex","Glimmora ex",3],["124","코라이돈 ex","Koraidon ex",3],["125","리자몽 ex","Charizard ex",3],["126","팔데아 우파","Paldean Wooper",1],["127","팔데아 우파","Paldean Wooper",1],["128","팔데아 토오","Paldean Clodsire",1],["129","팔데아 토오","Paldean Clodsire",1],["130","블래키","Umbreon",1],["131","델빌","Houndour",1],["132","델빌","Houndour",1],["133","헬가","Houndoom",1],["134","헬가 ex","Houndoom ex",3],["135","앱솔 ex","Absol ex",3],["136","다크라이","Darkrai",2],["137","오케이징","Inkay",1],["138","칼라마네로","Malamar",1],["139","야도뇽","Salandit",1],["140","염뉴트","Salazzle",1],["141","핫삼","Scizor",2],["142","무장조","Skarmory",1],["143","입치트","Mawile",1],["144","동미러","Bronzor",1],["145","동탁군","Bronzong",1],["146","대코파스","Probopass",1],["147","몰드류","Excadrill",1],["148","자망칼","Pawniard",1],["149","절각참","Bisharp",1],["150","대도각참","Kingambit",1],["151","토게데마루","Togedemaru",1],["152","멜탄","Meltan",1],["153","멜메탈 ex","Melmetal ex",3],["154","부르롱","Varoom",1],["155","부르롱","Varoom",1],["156","부르르룸 ex","Revavroom ex",3],["157","미뇽","Dratini",1],["158","신뇽","Dragonair",1],["159","망나뇽 ex","Dragonite ex",3],["160","파비코리","Altaria",1],["161","할비롱","Drampa",1],["162","구구","Pidgey",1],["163","피죤","Pidgeotto",1],["164","피죤투 ex","Pidgeot ex",3],["165","캥카","Kangaskhan",1],["166","이브이","Eevee",1],["167","지그제구리","Zigzagoon",1],["168","직구리","Linoone",1],["169","파비코","Swablu",1],["170","요테리","Lillipup",1],["171","하데리어","Herdier",1],["172","바랜드","Stoutland",1],["173","다부니","Audino",1],["174","버프론","Bouffalant",1],["175","파르빗","Bunnelby",1],["176","영구스","Yungoos",1],["177","형사구스","Gumshoos",1],["178","탐리스","Skwovet",1],["179","요씽리스 ex","Greedent ex",3],["180","맛보돈","Lechonk",1],["181","맛보돈","Lechonk",1],["182","맛보돈","Lechonk",1],["183","퍼퓨돈","Oinkologne",1],["184","퍼퓨돈","Oinkologne",1],["185","꼬이밍고","Flamigo",1],["186","아르벤","Arven",1],["187","브래시우스","Brassius",1],["188","게헤나","Geeta",2],["189","격려의 편지","Letter of Encouragement",1],["190","오르테가","Ortega",1],["191","순찰 모자","Patrol Cap",1],["192","포켓몬 리그 본부","Pokémon League Headquarters",1],["193","포피","Poppy",1],["194","라임","Ryme",1],["195","스타단 조무래기","Team Star Grunt",1],["196","마을 상점","Town Store",1],["197","앙갚음 펀치","Vengeful Punch",1],["198","냄새꼬","Gloom",3],["199","나인테일","Ninetales",3],["200","돌핀맨","Palafin",3],["201","찌리배리","Bellibolt",3],["202","삐","Cleffa",3],["203","애버라스","Larvitar",3],["204","델빌","Houndour",3],["205","핫삼","Scizor",3],["206","부르롱","Varoom",3],["207","구구","Pidgey",3],["208","피죤","Pidgeotto",3],["209","맛보돈","Lechonk",3],["210","빙큐보 ex","Eiscue ex",4],["211","마기라스 ex","Tyranitar ex",4],["212","비퀸 ex","Vespiquen ex",4],["213","킬라플로르 ex","Glimmora ex",4],["214","앱솔 ex","Absol ex",4],["215","리자몽 ex","Charizard ex",4],["216","부르르룸 ex","Revavroom ex",4],["217","피죤투 ex","Pidgeot ex",4],["218","게헤나","Geeta",4],["219","오르테가","Ortega",4],["220","포피","Poppy",4],["221","라임","Ryme",4],["222","빙큐보 ex","Eiscue ex",4],["223","리자몽 ex","Charizard ex",4],["224","부르르룸 ex","Revavroom ex",4],["225","피죤투 ex","Pidgeot ex",4],["226","게헤나","Geeta",4],["227","포피","Poppy",4],["228","리자몽 ex","Charizard ex",4],["229","아르토존","Artazon",4],["230","기본 불꽃에너지","Basic Fire Energy",4]]},{"id":"pbb","name":"블랙볼트","set":"sv10.5b","sub":"제크로무 ex","img":"assets/packs/pack-black.webp","cards":[["001","주리비얀","Snivy",1],["002","샤비","Servine",1],["003","샤로다 ex","Serperior ex",3],["004","야나프","Pansage",1],["005","야나키","Simisage",1],["006","치릴리","Petilil",1],["007","드레디어","Lilligant",1],["008","마라카치","Maractus",1],["009","딱정곤","Karrablast",1],["010","깜놀버슬","Foongus",1],["011","뽀록나","Amoonguss",1],["012","비크티니","Victini",2],["013","달막화","Darumaka",1],["014","불비달마","Darmanitan",1],["015","활화르바","Larvesta",1],["016","불카모스","Volcarona",2],["017","앗차프","Panpour",1],["018","앗차키","Simipour",1],["019","동챙이","Tympole",1],["020","두까비","Palpitoad",1],["021","두빅굴","Seismitoad",1],["022","프로토가","Tirtouga",1],["023","늑골라","Carracosta",2],["024","맘복치","Alomomola",1],["025","코고미","Cubchoo",1],["026","툰베어","Beartic",2],["027","프리지오","Cryogonal",1],["028","큐레무 ex","Kyurem ex",3],["029","에몽가","Emolga",1],["030","저리어","Tynamo",1],["031","저리릴","Eelektrik",1],["032","저리더프","Eelektross",1],["033","볼트로스","Thundurus",2],["034","제크로무 ex","Zekrom ex",3],["035","몽나","Munna",1],["036","몽얌나","Musharna",1],["037","유니란","Solosis",1],["038","듀란","Duosion",1],["039","란쿨루스","Reuniclus",1],["040","리그레","Elgyem",1],["041","벰크","Beheeyem",1],["042","골비람","Golett",1],["043","골루그","Golurk",1],["044","메로엣타 ex","Meloetta ex",3],["045","두더류","Drilbur",1],["046","몰드류 ex","Excadrill ex",3],["047","으랏차","Timburr",1],["048","토쇠골","Gurdurr",1],["049","노보청","Conkeldurr",2],["050","던지미","Throh",1],["051","돌살이","Dwebble",1],["052","암팰리스","Crustle",1],["053","랜드로스","Landorus",2],["054","마디네","Venipede",1],["055","휠구","Whirlipede",1],["056","펜드라","Scolipede",1],["057","깜눈크","Sandile",1],["058","악비르","Krokorok",1],["059","악비아르","Krookodile",1],["060","슈바르고","Escavalier",1],["061","기어르","Klink",1],["062","기기어르","Klang",1],["063","기기기어르","Klinklang",2],["064","자망칼","Pawniard",1],["065","절각참","Bisharp",1],["066","코바르온","Cobalion",2],["067","게노세크트 ex","Genesect ex",3],["068","터검니","Axew",1],["069","액슨도","Fraxure",1],["070","액스라이즈","Haxorus",2],["071","콩둘기","Pidove",1],["072","유토브","Tranquill",1],["073","켄호로우","Unfezant",1],["074","다부니","Audino",1],["075","치라미","Minccino",1],["076","치라치노","Cinccino",1],["077","수리둥보","Rufflet",1],["078","워글","Braviary",1],["079","풍선","Air Balloon",1],["080","고대의 덮개 화석","Antique Cover Fossil",1],["081","에너지 코인","Energy Coin",1],["082","푸우","Fennel",1],["083","N의 계획","N's Plan",1],["084","포켓기어 3.0","Pokégear 3.0",1],["085","박사의 연구","Professor's Research",1],["086","프리즘 에너지","Prism Energy",1],["087","주리비얀","Snivy",3],["088","샤비","Servine",3],["089","야나프","Pansage",3],["090","야나키","Simisage",3],["091","치릴리","Petilil",3],["092","드레디어","Lilligant",3],["093","마라카치","Maractus",3],["094","딱정곤","Karrablast",3],["095","깜놀버슬","Foongus",3],["096","뽀록나","Amoonguss",3],["097","달막화","Darumaka",3],["098","불비달마","Darmanitan",3],["099","활화르바","Larvesta",3],["100","불카모스","Volcarona",3],["101","앗차프","Panpour",3],["102","앗차키","Simipour",3],["103","동챙이","Tympole",3],["104","두까비","Palpitoad",3],["105","두빅굴","Seismitoad",3],["106","프로토가","Tirtouga",3],["107","늑골라","Carracosta",3],["108","맘복치","Alomomola",3],["109","코고미","Cubchoo",3],["110","툰베어","Beartic",3],["111","프리지오","Cryogonal",3],["112","에몽가","Emolga",3],["113","저리어","Tynamo",3],["114","저리릴","Eelektrik",3],["115","저리더프","Eelektross",3],["116","몽나","Munna",3],["117","몽얌나","Musharna",3],["118","유니란","Solosis",3],["119","듀란","Duosion",3],["120","리그레","Elgyem",3],["121","벰크","Beheeyem",3],["122","골비람","Golett",3],["123","골루그","Golurk",3],["124","두더류","Drilbur",3],["125","으랏차","Timburr",3],["126","토쇠골","Gurdurr",3],["127","노보청","Conkeldurr",3],["128","던지미","Throh",3],["129","돌살이","Dwebble",3],["130","암팰리스","Crustle",3],["131","랜드로스","Landorus",3],["132","마디네","Venipede",3],["133","휠구","Whirlipede",3],["134","펜드라","Scolipede",3],["135","깜눈크","Sandile",3],["136","악비르","Krokorok",3],["137","악비아르","Krookodile",3],["138","슈바르고","Escavalier",3],["139","기어르","Klink",3],["140","기기어르","Klang",3],["141","기기기어르","Klinklang",3],["142","자망칼","Pawniard",3],["143","절각참","Bisharp",3],["144","코바르온","Cobalion",3],["145","터검니","Axew",3],["146","액슨도","Fraxure",3],["147","액스라이즈","Haxorus",3],["148","콩둘기","Pidove",3],["149","유토브","Tranquill",3],["150","켄호로우","Unfezant",3],["151","다부니","Audino",3],["152","치라미","Minccino",3],["153","치라치노","Cinccino",3],["154","수리둥보","Rufflet",3],["155","워글","Braviary",3],["156","샤로다 ex","Serperior ex",4],["157","큐레무 ex","Kyurem ex",4],["158","제크로무 ex","Zekrom ex",4],["159","메로엣타 ex","Meloetta ex",4],["160","몰드류 ex","Excadrill ex",4],["161","게노세크트 ex","Genesect ex",4],["162","푸우","Fennel",4],["163","N의 계획","N's Plan",4],["164","샤로다 ex","Serperior ex",4],["165","큐레무 ex","Kyurem ex",4],["166","제크로무 ex","Zekrom ex",4],["167","메로엣타 ex","Meloetta ex",4],["168","몰드류 ex","Excadrill ex",4],["169","게노세크트 ex","Genesect ex",4],["170","N의 계획","N's Plan",4],["171","비크티니","Victini",4],["172","제크로무 ex","Zekrom ex",4]]}]};
+var PK_SETS = { 'sv03.5': 'sv03p5', 'sv03': 'sv03', 'sv10.5b': 'sv10p5b' };
+var PK_PACK_BY = {}, PK_INDEX = [];
+(function(){
+  (PK_CATALOG.packs || []).forEach(function(p){
+    PK_PACK_BY[p.id] = p;
+    (p.cards || []).forEach(function(c){
+      var key = PK_SETS[p.set] + '-' + c[0];
+      PK_INDEX[key] = { key: key, set: p.set, lid: c[0], ko: c[1], en: c[2], star: c[3], pack: p.id, packName: p.name };
+    });
+  });
+})();
+var PK_STAR_TXT = { 1: '일반', 2: '레어', 3: '슈퍼레어', 4: '전설' };
+var PK_SHORT = { p151: '151', pobs: '흑염', pbb: '블랙볼트' };
+var PK = { kid: null, stage: '', pack: '', drawn: [], newly: [], revealed: {}, tearing: false,
+           f: { pack: 'all', own: 'all', star: 0 }, cur: '', giftAsk: false };
+
+function pkKey(set, lid){ return (PK_SETS[set] || set) + '-' + lid; }
+function pkImg(set, lid, size){ return 'https://assets.tcgdex.net/en/sv/' + set + '/' + lid + '/' + (size || 'low') + '.png'; }
+function pkInfo(key){ return PK_INDEX[key] || null; }
+function pkRec(kid){
+  var p = (state && state.pkmn) || {};
+  var r = p[kid];
+  return (r && typeof r === 'object') ? r : {};
+}
+function pkCards(kid){
+  var r = pkRec(kid);
+  return (r.cards && typeof r.cards === 'object') ? r.cards : {};
+}
+function pkOwnCount(kid){
+  var c = pkCards(kid), n = 0;
+  Object.keys(c).forEach(function(k){ if (PK_INDEX[k]) n++; });
+  return n;
+}
+function pkPackOwn(kid, pid){
+  var p = PK_PACK_BY[pid]; if (!p) return 0;
+  var c = pkCards(kid), n = 0;
+  (p.cards || []).forEach(function(x){ if (Number(c[PK_SETS[p.set] + '-' + x[0]]) > 0) n++; });
+  return n;
+}
+function pkPackTotal(pid){ var p = PK_PACK_BY[pid]; return p ? (p.cards || []).length : 0; }
+function pkTotalAll(){
+  var n = 0;
+  (PK_CATALOG.packs || []).forEach(function(p){ n += (p.cards || []).length; });
+  return n;
+}
+function pkPartner(kid){
+  var k = pkRec(kid).partner;
+  return (typeof k === 'string' && Number(pkCards(kid)[k]) > 0 && PK_INDEX[k]) ? k : '';
+}
+function pkStarStr(n){
+  var s = '';
+  for (var i = 0; i < n; i++) s += '★';
+  return s;
+}
+/* 홈 프로필 이름 옆 작은 대표 파트너 배지 */
+function pkPartnerBadge(kid){
+  try {
+    var k = pkPartner(kid);
+    if (!k || !PK_INDEX[k]) return '';
+    return '<span class="pk-pbadge" title="내 대표 파트너 카드">⭐ ' + esc(PK_INDEX[k].ko) + '</span>';
+  } catch(e){ return ''; }
+}
+function pkKidName(kid){ return ((typeof FAMILY !== 'undefined' && FAMILY[kid]) || {}).name || '우리 아이'; }
+function pkOtherKid(kid){
+  var kids = (typeof KIDS !== 'undefined' && KIDS) ? KIDS : [];
+  for (var i = 0; i < kids.length; i++) if (kids[i] !== kid) return kids[i];
+  return '';
+}
+function pkIsOpen(){ return !!(document.getElementById('pkPack') && !document.getElementById('pkPack').hidden); }
+
+/* ---------- 화면 열고 닫기 ---------- */
+function pkShow(id){
+  ['pkPack', 'pkRip', 'pkReveal'].forEach(function(x){
+    var el = document.getElementById(x); if (el) el.hidden = (x !== id);
+  });
+  var dex = document.getElementById('pkDex'), card = document.getElementById('pkCard');
+  if (id === 'pkCard'){ if (card) card.hidden = false; }      /* 도감 위에 겹쳐서 뜨다 */
+  else {
+    if (card) card.hidden = true;
+    if (dex) dex.hidden = (id !== 'pkDex');
+  }
+  document.body.classList.add('pk-open');
+}
+function pkHideAll(){
+  ['pkPack', 'pkRip', 'pkReveal', 'pkDex', 'pkCard'].forEach(function(x){
+    var el = document.getElementById(x); if (el) el.hidden = true;
+  });
+  document.body.classList.remove('pk-open');
+  PK.stage = '';
+  PK.tearing = false;
+}
+function pkOpenPicker(kid){
+  if (!state) return;
+  kid = kid || activeKid();
+  if (!kid) return;
+  PK.kid = kid;
+  PK.stage = 'pick';
+  pkRenderPicker();
+  pkShow('pkPack');
+}
+function pkRenderPicker(){
+  var kid = PK.kid; if (!kid) return;
+  var pts = pointsOf(kid);
+  var who = document.getElementById('pkWho');
+  if (who) who.innerHTML = esc(pkKidName(kid)) + ' · 보유 <b>' + pts + 'P</b>';
+  var wrap = document.getElementById('pkPacks');
+  if (!wrap) return;
+  wrap.innerHTML = (PK_CATALOG.packs || []).map(function(p){
+    var short = pts < 1;
+    return '<button class="pk-pk' + (short ? ' tired' : '') + '" type="button" data-pk="pick" data-pack="' + p.id + '"'
+      + ' aria-label="' + esc(p.name) + ' 팩 · 1P로 뽑기">'
+      + '<span class="pk-pk-imgwrap"><img src="' + p.img + '" alt="' + esc(p.name) + ' 팩 봉지" draggable="false"></span>'
+      + '<b class="pk-pk-n">' + esc(p.name) + '</b>'
+      + '<span class="pk-pk-s">' + esc(p.sub || '') + '</span>'
+      + '<span class="pk-pk-cost">1P로 뽑기</span>'
+      + '</button>';
+  }).join('');
+}
+
+/* ---------- 1P 쓰고 카드 뽑기 ---------- */
+function pkPickPack(pid){
+  var kid = PK.kid, pack = PK_PACK_BY[pid];
+  if (!kid || !pack) return;
+  if (pointsOf(kid) < 1){
+    if (typeof toast === 'function') toast('💎 P가 모자라요 · 공부를 하면 1P씩 쌓여요', 2600);
+    return;
+  }
+  /* 1) 1P 차감 — 기존 포인트가 쓰는 잎 경로 그대로 */
+  mutate(function(s){
+    s.shop = s.shop || {};
+    s.shop.spent = s.shop.spent || {};
+    s.shop.spent[kid] = (Number(s.shop.spent[kid]) || 0) + 1;
+  });
+  /* 2) 카드 뽑기 + 바로 도감에 저장(잎 경로) */
+  PK.pack = pid;
+  PK.drawn = pkDraw(pack);
+  PK.newly = pkSaveDraw(kid, PK.drawn);
+  PK.stage = 'rip';
+  pkShowRip();
+  if (typeof renderKids === 'function') renderKids();
+}
+function pkRollStar(){
+  var r = Math.random();
+  if (r < 0.04) return 4;
+  if (r < 0.15) return 3;
+  if (r < 0.40) return 2;
+  return 1;
+}
+function pkDraw(pack){
+  var pool = (pack.cards || []);
+  var r = Math.random();
+  var n = (r < 0.14) ? 3 : (r < 0.40 ? 2 : 1);
+  var out = [], used = {};
+  for (var i = 0; i < n; i++){
+    var star = pkRollStar();
+    var cands = pool.filter(function(c){ return c[3] === star && !used[c[0]]; });
+    if (!cands.length) cands = pool.filter(function(c){ return !used[c[0]]; });
+    if (!cands.length) break;
+    var pick = cands[Math.floor(Math.random() * cands.length)];
+    used[pick[0]] = 1;
+    out.push({ key: pkKey(pack.set, pick[0]), set: pack.set, lid: pick[0], ko: pick[1], en: pick[2], star: pick[3] });
+  }
+  out.sort(function(a, b){ return b.star - a.star; });
+  return out;
+}
+/* 카드를 도감에 담는다 — 새 카드 키만 잎 경로로 쓴다 */
+function pkSaveDraw(kid, cards){
+  var newly = [];
+  if (!cards || !cards.length) return newly;
+  mutate(function(s){
+    if (!s.pkmn || typeof s.pkmn !== 'object') s.pkmn = {};
+    if (!s.pkmn[kid] || typeof s.pkmn[kid] !== 'object') s.pkmn[kid] = { cards: {} };
+    var rec = s.pkmn[kid];
+    if (!rec.cards || typeof rec.cards !== 'object') rec.cards = {};
+    cards.forEach(function(c){
+      var had = Number(rec.cards[c.key]) || 0;
+      rec.cards[c.key] = had + 1;
+      if (!had) newly.push(c.key);
+    });
+    rec.opened = (Number(rec.opened) || 0) + 1;
+  });
+  return newly;
+}
+
+/* ---------- 2단계 · 쓱~ 뜯기 ---------- */
+function pkShowRip(){
+  var pack = PK_PACK_BY[PK.pack]; if (!pack) return;
+  var top = document.getElementById('pkBagTop'), bot = document.getElementById('pkBagBot');
+  if (top) top.src = pack.img;
+  if (bot) bot.src = pack.img;
+  var sub = document.getElementById('pkRipSub');
+  if (sub) sub.textContent = esc(pack.name) + ' · 1P 사용했어요';
+  var bag = document.getElementById('pkBag');
+  if (bag){ bag.classList.remove('rip', 'drag'); bag.style.setProperty('--dy', 0); }
+  var hint = document.getElementById('pkRipHint');
+  if (hint) hint.innerHTML = '<b>✂️ 팩 윗부분을 손가락으로 쓱~</b>점선을 아래로 밀면 팡! 하고 열려요';
+  PK.tearing = false;
+  pkShow('pkRip');
+  pkBindRip();
+}
+function pkBindRip(){
+  var bag = document.getElementById('pkBag');
+  if (!bag || bag.getAttribute('data-bound')) return;
+  bag.setAttribute('data-bound', '1');
+  var drag = null;
+  bag.addEventListener('pointerdown', function(ev){
+    if (PK.stage !== 'rip' || PK.tearing) return;
+    drag = { y: ev.clientY, dy: 0 };
+    bag.classList.add('drag');
+    try { bag.setPointerCapture(ev.pointerId); } catch(e){}
+    ev.preventDefault();
+  });
+  bag.addEventListener('pointermove', function(ev){
+    if (!drag) return;
+    var dy = Math.max(0, ev.clientY - drag.y);
+    drag.dy = dy;
+    bag.style.setProperty('--dy', Math.min(dy, 200).toFixed(0));
+  });
+  function end(unused){
+    if (!drag) return;
+    var dy = drag.dy; drag = null;
+    bag.classList.remove('drag');
+    bag.style.setProperty('--dy', 0);
+    if (dy > 54) pkTear();
+  }
+  bag.addEventListener('pointerup', function(){ end(true); });
+  bag.addEventListener('pointercancel', function(){ end(false); });
+  bag.addEventListener('click', function(){ if (PK.stage === 'rip' && !PK.tearing) pkTear(); });
+}
+function pkTear(){
+  if (PK.tearing || PK.stage !== 'rip') return;
+  PK.tearing = true;
+  var bag = document.getElementById('pkBag');
+  if (bag) bag.classList.add('rip');
+  pkSound('rip');
+  try { if (typeof confetti === 'function') confetti(40); } catch(e){}
+  setTimeout(function(){ pkShowReveal(); }, 620);
+}
+
+/* ---------- 3단계 · 카드 공개 ---------- */
+function pkShowReveal(){
+  var cards = PK.drawn || [];
+  var wrap = document.getElementById('pkRevCards');
+  var foot = document.getElementById('pkRevFoot');
+  var title = document.getElementById('pkRevTitle'), sub = document.getElementById('pkRevSub');
+  PK.stage = 'reveal';
+  PK.revealed = {};
+  if (title) title.textContent = cards.length > 1 ? ('짜잔! 카드 ' + cards.length + '장이 나왔어요') : '짜잔! 카드가 나왔어요';
+  if (sub) sub.textContent = '카드를 톡 눌러 뒤집어 보세요';
+  var w = (cards.length >= 3) ? 'calc((100% - 22px) / 3)' : (cards.length === 2 ? 'calc((100% - 18px) / 2)' : 'min(62vw, 226px)');
+  if (wrap){
+    wrap.style.setProperty('--n', cards.length || 1);
+    wrap.innerHTML = cards.map(function(c, i){
+      var isNew = PK.newly.indexOf(c.key) >= 0;
+      return '<button class="pk-cd st' + c.star + '" type="button" data-pk="flip" data-i="' + i + '"'
+        + ' style="flex:0 0 auto;width:' + w + ';max-width:' + w + '" aria-label="카드 ' + (i + 1) + ' 뒤집기">'
+        + '<span class="pk-cd-in">'
+        +   '<span class="pk-face back"></span>'
+        +   '<span class="pk-face front">'
+        +     '<img src="' + pkImg(c.set, c.lid, 'low') + '" alt="' + esc(c.ko) + ' 카드" draggable="false">'
+        +     '<span class="pk-shine"></span>'
+        +     (isNew ? '<span class="pk-new">NEW!</span>' : '')
+        +   '</span>'
+        + '</span>'
+        + '</button>';
+    }).join('');
+  }
+  if (foot) foot.innerHTML = '<div class="pk-hintline" id="pkRevCount">카드를 눌러 뒤집어 보세요 · 0 / ' + cards.length + '</div>'
+    + '<div class="pk-btns2"><button class="pk-b ghost" type="button" data-pk="reveal-close">닫기</button></div>';
+  pkShow('pkReveal');
+  pkSound('pop');
+  try { if (cards.some(function(c){ return c.star >= 3; }) && typeof confetti === 'function') confetti(30); } catch(e){}
+  /* 이름줄은 카드 아래에 붙인다 */
+  if (wrap){
+    Array.prototype.forEach.call(wrap.children, function(el, i){
+      var c = cards[i]; if (!c) return;
+      var nm = document.createElement('span');
+      nm.className = 'pk-cd-nm';
+      nm.innerHTML = '???';
+      nm.style.position = 'absolute';
+      nm.style.left = '0'; nm.style.right = '0'; nm.style.top = 'calc(100% + 6px)';
+      el.appendChild(nm);
+      el._pkName = nm; el._pkCard = c;
+    });
+  }
+}
+function pkFlip(i){
+  var wrap = document.getElementById('pkRevCards');
+  if (!wrap) return;
+  var el = wrap.querySelector('[data-pk="flip"][data-i="' + i + '"]');
+  if (!el || el.classList.contains('on')) return;
+  el.classList.add('on');
+  PK.revealed[i] = 1;
+  var c = (PK.drawn || [])[i];
+  if (c && el._pkName){
+    el._pkName.innerHTML = '<span class="pks">' + pkStarStr(c.star) + '</span> ' + esc(c.ko)
+      + (PK.newly.indexOf(c.key) >= 0 ? ' <span style="color:#FF6A6A;font-size:9px">NEW</span>' : '');
+    el._pkName.style.whiteSpace = 'normal';
+  }
+  pkSound(c && c.star >= 3 ? 'pop' : 'tap');
+  var total = (PK.drawn || []).length;
+  var done = Object.keys(PK.revealed).length;
+  var cnt = document.getElementById('pkRevCount');
+  if (cnt) cnt.textContent = '카드를 눌러 뒤집어 보세요 · ' + done + ' / ' + total;
+  if (done >= total) pkRevealDone();
+}
+function pkRevealDone(){
+  var foot = document.getElementById('pkRevFoot');
+  if (!foot) return;
+  var kid = PK.kid, pts = pointsOf(kid);
+  var best = (PK.drawn || []).reduce(function(a, c){ return (c.star > a) ? c.star : a; }, 0);
+  if (best >= 3){ try { if (typeof confetti === 'function') confetti(46); } catch(e){} pkSound('win'); }
+  foot.innerHTML =
+      '<div class="pk-hintline">' + (best >= 4 ? '🎉 전설 카드!! 도감에 담았어요'
+        : best >= 3 ? '✨ 반짝이는 카드! 도감에 담았어요' : '📖 도감에 담았어요 · 보유 ' + pts + 'P') + '</div>'
+    + '<div class="pk-btns2">'
+    +   '<button class="pk-b gold" type="button" data-pk="dex">📖 도감에서 보기</button>'
+    +   '<button class="pk-b blue" type="button" data-pk="again" data-pack="' + PK.pack + '"' + (pts < 1 ? ' disabled' : '') + '>1P로 한 팩 더</button>'
+    + '</div>';
+}
+
+/* ---------- 도감 ---------- */
+function pkOpenDex(kid){
+  if (!state) return;
+  kid = kid || activeKid();
+  if (!kid) return;
+  PK.kid = kid;
+  PK.stage = 'dex';
+  PK.f = { pack: 'all', own: 'all', star: 0 };
+  pkRenderDex();
+  pkShow('pkDex');
+}
+function pkDexFilter(kind, val){
+  if (kind === 'pack') PK.f.pack = val || 'all';
+  else if (kind === 'own') PK.f.own = val || 'all';
+  else if (kind === 'star') PK.f.star = Number(val) || 0;
+  pkRenderDex();
+}
+function pkRenderDex(){
+  var kid = PK.kid; if (!kid) return;
+  var mine = pkCards(kid);
+  var ttl = document.getElementById('pkDexTtl'), sub = document.getElementById('pkDexSub');
+  if (ttl) ttl.textContent = '📖 ' + pkKidName(kid) + '의 카드 도감';
+  /* 필터별 전체·보유 수 */
+  var totIn = 0, ownIn = 0;
+  (PK_CATALOG.packs || []).forEach(function(p){
+    if (PK.f.pack !== 'all' && PK.f.pack !== p.id) return;
+    (p.cards || []).forEach(function(c){
+      if (PK.f.star && c[3] !== PK.f.star) return;
+      totIn++;
+      if (Number(mine[pkKey(p.set, c[0])]) > 0) ownIn++;
+    });
+  });
+  var pct = totIn ? Math.round(ownIn / totIn * 1000) / 10 : 0;
+  if (sub) sub.innerHTML = '보유 <b>' + ownIn + '</b> / ' + totIn + '종 · ' + pct + '%';
+  var bar = document.getElementById('pkProgBar');
+  if (bar) bar.style.width = (totIn ? (ownIn / totIn * 100) : 0).toFixed(1) + '%';
+
+  /* 필터 칩 */
+  var fp = document.getElementById('pkFpack');
+  if (fp){
+    var chips = [{ v: 'all', n: '전체', c: pkTotalAll() }].concat((PK_CATALOG.packs || []).map(function(p){
+      return { v: p.id, n: PK_SHORT[p.id] || p.name, c: pkPackOwn(kid, p.id) + '/' + pkPackTotal(p.id) };
+    }));
+    fp.innerHTML = chips.map(function(x){
+      return '<button class="pk-chip' + (PK.f.pack === x.v ? ' on' : '') + '" type="button" data-pk="fpack" data-v="' + x.v + '">'
+        + esc(x.n) + ' <span class="c">' + x.c + '</span></button>';
+    }).join('');
+  }
+  var fo = document.getElementById('pkFown');
+  if (fo){
+    fo.innerHTML = [
+      '<button class="pk-chip' + (PK.f.own === 'all' ? ' on' : '') + '" type="button" data-pk="fown" data-v="all">전체</button>',
+      '<button class="pk-chip' + (PK.f.own === 'own' ? ' on' : '') + '" type="button" data-pk="fown" data-v="own">보유만</button>',
+      '<button class="pk-chip' + (!PK.f.star ? ' on' : '') + '" type="button" data-pk="fstar" data-v="0">등급 전체</button>',
+      '<button class="pk-chip' + (PK.f.star === 1 ? ' on' : '') + '" type="button" data-pk="fstar" data-v="1">★1</button>',
+      '<button class="pk-chip' + (PK.f.star === 2 ? ' on' : '') + '" type="button" data-pk="fstar" data-v="2">★2</button>',
+      '<button class="pk-chip' + (PK.f.star === 3 ? ' on' : '') + '" type="button" data-pk="fstar" data-v="3">★3</button>',
+      '<button class="pk-chip' + (PK.f.star === 4 ? ' on' : '') + '" type="button" data-pk="fstar" data-v="4">★4</button>'
+    ].join('');
+  }
+
+  /* 카드 그리드 */
+  var grid = document.getElementById('pkGrid');
+  if (!grid) return;
+  var partner = pkPartner(kid);
+  var html = [];
+  (PK_CATALOG.packs || []).forEach(function(p){
+    if (PK.f.pack !== 'all' && PK.f.pack !== p.id) return;
+    (p.cards || []).forEach(function(c){
+      if (PK.f.star && c[3] !== PK.f.star) return;
+      var key = pkKey(p.set, c[0]);
+      var have = Number(mine[key]) || 0;
+      if (PK.f.own === 'own' && !have) return;
+      if (have){
+        html.push('<button class="pk-tile st' + c[3] + (partner === key ? ' partner' : '') + '" type="button" data-pk="card" data-key="' + key + '"'
+          + ' aria-label="' + esc(c[1]) + ' ' + have + '장">'
+          + '<img loading="lazy" src="' + pkImg(p.set, c[0], 'low') + '" alt="' + esc(c[1]) + '">'
+          + '<span class="st">' + pkStarStr(c[3]) + '</span>'
+          + (have > 1 ? '<span class="cnt">×' + have + '</span>' : '')
+          + '</button>');
+      } else {
+        html.push('<div class="pk-tile lock"><span class="q">?</span><span class="no">No.' + esc(c[0]) + '</span></div>');
+      }
+    });
+  });
+  grid.innerHTML = html.length ? html.join('') : '<div class="pk-empty">아직 모은 카드가 없어요<br>🃏 카드 뽑기에서 1P로 한 팩 열어 보세요!</div>';
+  var gw = document.getElementById('pkGridWrap');
+  if (gw) gw.scrollTop = 0;
+}
+
+/* ---------- 카드 크게 보기 · 대표 파트너 · 선물 ---------- */
+/* 카드 크게 보기는 도감 위에 겹친다 — 닫으면 도감으로 돌아간다 */
+function pkCloseCard(){
+  var c = document.getElementById('pkCard');
+  if (c) c.hidden = true;
+  var dex = document.getElementById('pkDex');
+  if (!dex || dex.hidden) pkHideAll();
+}
+function pkOpenCard(key){
+  var info = pkInfo(key); if (!info) return;
+  PK.cur = key;
+  PK.giftAsk = false;
+  pkRenderCard();
+  pkShow('pkCard');
+}
+function pkRenderCard(){
+  var key = PK.cur, info = pkInfo(key), kid = PK.kid;
+  if (!info || !kid) return;
+  var have = Number(pkCards(kid)[key]) || 0;
+  var img = document.getElementById('pkBigImg');
+  if (img){ img.src = pkImg(info.set, info.lid, 'high'); img.alt = info.ko + ' 카드'; }
+  var big = document.getElementById('pkBig');
+  if (big) big.className = 'pk-bigimg st' + info.star;
+  var inf = document.getElementById('pkBigInfo');
+  if (inf){
+    inf.innerHTML = '<div class="pk-bigna">' + esc(info.ko) + '</div>'
+      + '<div class="pk-bigen">' + esc(info.en) + '</div>'
+      + '<div class="pk-bigst">' + pkStarStr(info.star) + ' <span class="t">' + (PK_STAR_TXT[info.star] || '') + '</span></div>'
+      + '<div class="pk-bigmeta">' + esc(info.packName) + ' · No.' + esc(info.lid) + '</div>'
+      + '<div class="pk-bigmeta">보유 <b>' + have + '장</b>' + (pkPartner(kid) === key ? ' · ⭐ 내 대표 파트너' : '') + '</div>';
+  }
+  var btns = document.getElementById('pkBigBtns');
+  if (!btns) return;
+  var other = pkOtherKid(kid);
+  var isP = pkPartner(kid) === key;
+  if (PK.giftAsk && other){
+    btns.innerHTML = '<div class="pk-giftask">🎁 <b>' + esc(pkKidName(other)) + '</b>에게<br><b>' + esc(info.ko) + '</b> 카드를 선물할까요?<br>'
+      + '<span style="font-size:11px">내 보유 ' + have + '장 → ' + (have - 1) + '장</span></div>'
+      + '<div class="pk-btns2">'
+      +   '<button class="pk-b pink" type="button" data-pk="gift-yes">🎁 선물하기</button>'
+      +   '<button class="pk-b line" type="button" data-pk="gift-no">그만두기</button>'
+      + '</div>';
+    return;
+  }
+  btns.innerHTML =
+      '<button class="pk-b line' + (isP ? ' on' : '') + '" type="button" data-pk="partner">'
+    +   (isP ? '⭐ 대표 파트너예요 (해제)' : '⭐ 내 대표 파트너로 정하기') + '</button>'
+    + (other && have >= 2
+        ? '<button class="pk-b pink" type="button" data-pk="gift">🎁 1장을 ' + esc(pkKidName(other)) + '에게 선물하기</button>'
+        : (other ? '<button class="pk-b line" type="button" disabled>🎁 선물은 2장부터 (지금 ' + have + '장)</button>' : ''))
+    + '<button class="pk-b line" type="button" data-pk="card-close">닫기</button>';
+}
+function pkSetPartner(key){
+  var kid = PK.kid; if (!kid || !pkInfo(key)) return;
+  var cur = pkPartner(kid);
+  var next = (cur === key) ? '' : key;
+  mutate(function(s){
+    if (!s.pkmn || typeof s.pkmn !== 'object') s.pkmn = {};
+    if (!s.pkmn[kid] || typeof s.pkmn[kid] !== 'object') s.pkmn[kid] = { cards: {} };
+    s.pkmn[kid].partner = next;
+  });
+  if (typeof renderKids === 'function') renderKids();
+  pkRenderCard();
+  pkRenderDex();
+  if (typeof toast === 'function') toast(next ? '⭐ ' + pkInfo(key).ko + '를 대표 파트너로 정했어요!' : '대표 파트너를 해제했어요', 2200);
+}
+function pkGiftYes(){
+  var kid = PK.kid, key = PK.cur, other = pkOtherKid(kid);
+  var info = pkInfo(key);
+  if (!kid || !other || !info) return;
+  var have = Number(pkCards(kid)[key]) || 0;
+  if (have < 2){ PK.giftAsk = false; pkRenderCard(); return; }
+  mutate(function(s){
+    if (!s.pkmn || typeof s.pkmn !== 'object') s.pkmn = {};
+    if (!s.pkmn[kid]) s.pkmn[kid] = { cards: {} };
+    var mine = s.pkmn[kid].cards = s.pkmn[kid].cards || {};
+    var left = (Number(mine[key]) || 0) - 1;
+    if (left > 0) mine[key] = left; else delete mine[key];
+    if (s.pkmn[kid].partner === key && left <= 0) s.pkmn[kid].partner = '';
+    if (!s.pkmn[other] || typeof s.pkmn[other] !== 'object') s.pkmn[other] = { cards: {} };
+    var oc = s.pkmn[other].cards = s.pkmn[other].cards || {};
+    oc[key] = (Number(oc[key]) || 0) + 1;
+  });
+  PK.giftAsk = false;
+  if (typeof renderKids === 'function') renderKids();
+  pkRenderDex();
+  pkRenderCard();
+  pkSound('win');
+  try { if (typeof confetti === 'function') confetti(26); } catch(e){}
+  if (typeof toast === 'function') toast('🎁 ' + pkKidName(other) + '에게 ' + info.ko + ' 카드를 선물했어요!', 2800);
+}
+
+/* ---------- 소리 ---------- */
+function pkSound(kind){
+  try {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    var ctx = window.__ac || (window.__ac = new AC());
+    if (ctx.state === 'suspended' && ctx.resume) ctx.resume();
+    var t = ctx.currentTime;
+    if (kind === 'rip'){
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sawtooth';
+      o.frequency.setValueAtTime(1400, t);
+      o.frequency.exponentialRampToValueAtTime(200, t + 0.26);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.15, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.3);
+      o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.32);
+    } else if (kind === 'win'){
+      [784, 988, 1175, 1568].forEach(function(f, i){
+        var o2 = ctx.createOscillator(), g2 = ctx.createGain();
+        o2.type = 'triangle'; o2.frequency.value = f;
+        g2.gain.setValueAtTime(0.0001, t + i * 0.08);
+        g2.gain.exponentialRampToValueAtTime(0.12, t + i * 0.08 + 0.02);
+        g2.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.08 + 0.26);
+        o2.connect(g2); g2.connect(ctx.destination); o2.start(t + i * 0.08); o2.stop(t + i * 0.08 + 0.28);
+      });
+    } else {
+      var o3 = ctx.createOscillator(), g3 = ctx.createGain();
+      o3.type = 'sine';
+      o3.frequency.setValueAtTime(kind === 'tap' ? 660 : 880, t);
+      o3.frequency.exponentialRampToValueAtTime(kind === 'tap' ? 520 : 1180, t + 0.09);
+      g3.gain.setValueAtTime(0.0001, t);
+      g3.gain.exponentialRampToValueAtTime(0.1, t + 0.015);
+      g3.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+      o3.connect(g3); g3.connect(ctx.destination); o3.start(t); o3.stop(t + 0.18);
+    }
+  } catch(e){}
+}
+
+/* ---------- 클릭 연결 ---------- */
+document.addEventListener('click', function(ev){
+  var t = ev.target && ev.target.closest ? ev.target.closest('[data-pk]') : null;
+  if (!t) return;
+  var act = t.getAttribute('data-pk');
+  if (act === 'close' || act === 'reveal-close' || act === 'dex-close'){
+    pkHideAll();
+    if (typeof renderKids === 'function') renderKids();
+    return;
+  }
+  if (act === 'rip-close'){
+    /* 1P는 이미 썼고 카드도 도감에 담겼다 — 그냥 닫으면 안내 */
+    pkHideAll();
+    if (typeof renderKids === 'function') renderKids();
+    if (typeof toast === 'function') toast('🃏 뽑은 카드는 이미 도감에 담겼어요!', 2600);
+    return;
+  }
+  if (act === 'card-close'){ pkCloseCard(); return; }
+  if (act === 'pick'){ ev.preventDefault(); pkPickPack(t.getAttribute('data-pack')); return; }
+  if (act === 'flip'){ pkFlip(Number(t.getAttribute('data-i')) || 0); return; }
+  if (act === 'dex'){ pkOpenDex(PK.kid); return; }
+  if (act === 'again'){ pkPickPack(t.getAttribute('data-pack')); return; }
+  if (act === 'fpack'){ pkDexFilter('pack', t.getAttribute('data-v')); return; }
+  if (act === 'fown'){ pkDexFilter('own', t.getAttribute('data-v')); return; }
+  if (act === 'fstar'){ pkDexFilter('star', t.getAttribute('data-v')); return; }
+  if (act === 'card'){ pkOpenCard(t.getAttribute('data-key')); return; }
+  if (act === 'partner'){ pkSetPartner(PK.cur); return; }
+  if (act === 'gift'){ PK.giftAsk = true; pkRenderCard(); return; }
+  if (act === 'gift-no'){ PK.giftAsk = false; pkRenderCard(); return; }
+  if (act === 'gift-yes'){ pkGiftYes(); return; }
+});
+
 
 (function boot(){
   setLockMode('loading');
