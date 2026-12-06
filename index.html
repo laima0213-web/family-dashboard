@@ -10786,6 +10786,41 @@ function pkHideAll(){
   PK.stage = '';
   PK.tearing = false;
 }
+
+/* ---------- 폰 뒤로가기 → 윤봄패밀리 홈 (popstate, 2026-12-06) ----------
+   연 모달마다 history 기록을 한 칸씩 쌓고, 뒤로가기를 누르면 모달만 닫아
+   홈 화면으로 돌아온다. X 버튼으로 닫을 때는 쌓은 기록을 스스로 되돌린다. */
+var PK_HIST = { n: 0, guard: 0 };
+function pkModalOpen(){
+  return ['pkPack', 'pkRip', 'pkReveal', 'pkDex', 'pkCard'].some(function(x){
+    var el = document.getElementById(x); return el && !el.hidden;
+  });
+}
+function pkHistPush(name){
+  try { history.pushState({ pkmnModal: name }, ''); PK_HIST.n++; } catch(e){}
+}
+function pkHistBack(){
+  if (PK_HIST.n <= 0) return;
+  PK_HIST.n--;
+  PK_HIST.guard++;
+  try { history.back(); }
+  catch(e){ PK_HIST.guard = Math.max(0, PK_HIST.guard - 1); }
+}
+window.addEventListener('popstate', function(){
+  if (PK_HIST.guard > 0){ PK_HIST.guard--; return; }   /* X 로 직접 닫은 기록은 건너뛴다 */
+  if (!pkModalOpen()) return;
+  var card = document.getElementById('pkCard');
+  if (card && !card.hidden){                            /* 카드 크게 보기 → 도감 */
+    PK_HIST.n = Math.max(0, PK_HIST.n - 1);
+    pkCloseCard();
+    return;
+  }
+  PK_HIST.n = Math.max(0, PK_HIST.n - 1);
+  var drew = (PK.stage === 'rip' || PK.stage === 'reveal');
+  pkHideAll();                                           /* → 윤봄패밀리 홈 */
+  if (typeof renderKids === 'function') renderKids();
+  if (drew && typeof toast === 'function') toast('🃏 뽑은 카드는 이미 도감에 담겼어요!', 2600);
+});
 function pkOpenPicker(kid){
   if (!state) return;
   kid = kid || activeKid();
@@ -10794,6 +10829,7 @@ function pkOpenPicker(kid){
   PK.stage = 'pick';
   pkRenderPicker();
   pkShow('pkPack');
+  if (PK_HIST.n === 0) pkHistPush('pack');   /* 뒤로가기 = 홈 */
 }
 function pkRenderPicker(){
   var kid = PK.kid; if (!kid) return;
@@ -11025,7 +11061,9 @@ function pkOpenDex(kid){
   PK.stage = 'dex';
   PK.f = { pack: 'all', own: 'all', star: 0 };
   pkRenderDex();
+  var wasOpen = pkModalOpen();
   pkShow('pkDex');
+  if (!wasOpen) pkHistPush('dex');            /* 홈 → 도감. 뜯기 화면에서 넘어왔으면 같은 기록을 쓴다 */
 }
 function pkDexFilter(kind, val){
   if (kind === 'pack') PK.f.pack = val || 'all';
@@ -11120,6 +11158,7 @@ function pkOpenCard(key){
   PK.giftAsk = false;
   pkRenderCard();
   pkShow('pkCard');
+  pkHistPush('card');                          /* 뒤로가기 = 도감 */
 }
 function pkRenderCard(){
   var key = PK.cur, info = pkInfo(key), kid = PK.kid;
@@ -11245,16 +11284,18 @@ document.addEventListener('click', function(ev){
   if (act === 'close' || act === 'reveal-close' || act === 'dex-close'){
     pkHideAll();
     if (typeof renderKids === 'function') renderKids();
+    pkHistBack();                              /* 쌓아 둔 기록도 같이 되돌린다 */
     return;
   }
   if (act === 'rip-close'){
     /* 1P는 이미 썼고 카드도 도감에 담겼다 — 그냥 닫으면 안내 */
     pkHideAll();
     if (typeof renderKids === 'function') renderKids();
+    pkHistBack();
     if (typeof toast === 'function') toast('🃏 뽑은 카드는 이미 도감에 담겼어요!', 2600);
     return;
   }
-  if (act === 'card-close'){ pkCloseCard(); return; }
+  if (act === 'card-close'){ pkCloseCard(); pkHistBack(); return; }
   if (act === 'pick'){ ev.preventDefault(); pkPickPack(t.getAttribute('data-pack')); return; }
   if (act === 'flip'){ pkFlip(Number(t.getAttribute('data-i')) || 0); return; }
   if (act === 'dex'){ pkOpenDex(PK.kid); return; }
