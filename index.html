@@ -2594,6 +2594,9 @@ body.pk-open{overflow:hidden}
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pk-cd-nm .pks{color:#FFD25A;letter-spacing:0}
 .pk-revfoot{flex:0 0 auto;padding:10px 16px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;align-items:center}
+.pk-dots{display:flex;gap:6px;justify-content:center;margin-bottom:2px}
+.pk-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,233,175,.32);transition:background .2s}
+.pk-dots i.on{background:#FFD25A;box-shadow:0 0 6px rgba(255,210,90,.7)}
 .pk-revfoot .pk-hintline{font-size:12px;letter-spacing:-.3px;color:#FFE9AF;text-align:center;line-height:1.5}
 .pk-btns2{display:flex;gap:8px;width:100%;max-width:340px}
 .pk-b{flex:1;border:0;border-radius:14px;padding:12px 8px;font-size:13px;font-weight:900;letter-spacing:-.4px;cursor:pointer;
@@ -10685,7 +10688,7 @@ async function finishBoot(){
 /* ============================================================
    🃏 포켓몬 카드 뽑기 & 도감 (2026-12-06)
    · 카탈로그: TCGdex 실제 카드(sv03.5 151 · sv03 흑염의 지배자 · sv10.5b 블랙볼트)
-     이미지는 https://assets.tcgdex.net/en/sv/{세트}/{번호}/low|high.png
+     이미지는 한글판 공식 카드 이미지(포켓몬코리아) → assets/pkmn/{세트}_{번호}.webp (폭 420, 2026-12-06)
    · 저장은 오직 잎 경로
        state/pkmn/{아이}/cards/{카드키}  (보유 장수, 숫자)
        state/pkmn/{아이}/partner         (대표 파트너 카드키)
@@ -10694,7 +10697,7 @@ async function finishBoot(){
        state/shop/spent/{아이} 를 그대로 올린다 → 잔여 P 가 바로 맞는다.
    · 절대 state 를 통째로 쓰지 않는다 (mutate → diffPaths 잎 경로만)
    ============================================================ */
-var PK_CATALOG = {"packs":[{"id":"p151","name":"포켓몬 카드 151","set":"sv03.5","sub":"관동 151마리","img":"assets/packs/pack-151.webp","cards":[["001","이상해씨","Bulbasaur",1],["002","이상해풀","Ivysaur",1],["003","이상해꽃 ex","Venusaur ex",3],["004","파이리","Charmander",1],["005","리자드","Charmeleon",1],["006","리자몽 ex","Charizard ex",3],["007","꼬부기","Squirtle",1],["008","어니부기","Wartortle",1],["009","거북왕 ex","Blastoise ex",3],["010","캐터피","Caterpie",1],["011","단데기","Metapod",1],["012","버터플","Butterfree",1],["013","뿔충이","Weedle",1],["014","딱충이","Kakuna",1],["015","독침붕","Beedrill",2],["016","구구","Pidgey",1],["017","피죤","Pidgeotto",1],["018","피죤투","Pidgeot",1],["019","꼬렛","Rattata",1],["020","레트라","Raticate",1],["021","깨비참","Spearow",1],["022","깨비드릴조","Fearow",1],["023","아보","Ekans",1],["024","아보크 ex","Arbok ex",3],["025","피카츄","Pikachu",1],["026","라이츄","Raichu",2],["027","모래두지","Sandshrew",1],["028","고지","Sandslash",1],["029","니드런♀","Nidoran♀",1],["030","니드리나","Nidorina",1],["031","니드퀸","Nidoqueen",1],["032","니드런♂","Nidoran♂",1],["033","니드리노","Nidorino",1],["034","니드킹","Nidoking",2],["035","삐삐","Clefairy",1],["036","픽시","Clefable",1],["037","식스테일","Vulpix",1],["038","나인테일 ex","Ninetales ex",3],["039","푸린","Jigglypuff",1],["040","푸크린 ex","Wigglytuff ex",3],["041","주뱃","Zubat",1],["042","골뱃","Golbat",1],["043","뚜벅쵸","Oddish",1],["044","냄새꼬","Gloom",1],["045","라플레시아","Vileplume",2],["046","파라스","Paras",1],["047","파라섹트","Parasect",1],["048","콘팡","Venonat",1],["049","도나리","Venomoth",1],["050","디그다","Diglett",1],["051","닥트리오","Dugtrio",1],["052","나옹","Meowth",1],["053","페르시온","Persian",1],["054","고라파덕","Psyduck",1],["055","골덕","Golduck",1],["056","망키","Mankey",1],["057","성원숭","Primeape",1],["058","가디","Growlithe",1],["059","윈디","Arcanine",1],["060","발챙이","Poliwag",1],["061","슈륙챙이","Poliwhirl",1],["062","강챙이","Poliwrath",1],["063","캐이시","Abra",1],["064","윤겔라","Kadabra",1],["065","후딘 ex","Alakazam ex",3],["066","알통몬","Machop",1],["067","근육몬","Machoke",1],["068","괴력몬","Machamp",2],["069","모다피","Bellsprout",1],["070","우츠동","Weepinbell",1],["071","우츠보트","Victreebel",1],["072","왕눈해","Tentacool",1],["073","독파리","Tentacruel",1],["074","꼬마돌","Geodude",1],["075","데구리","Graveler",1],["076","딱구리 ex","Golem ex",3],["077","포니타","Ponyta",1],["078","날쌩마","Rapidash",1],["079","야돈","Slowpoke",1],["080","야도란","Slowbro",1],["081","코일","Magnemite",1],["082","레어코일","Magneton",1],["083","파오리","Farfetch'd",1],["084","두두","Doduo",1],["085","두트리오","Dodrio",2],["086","쥬쥬","Seel",1],["087","쥬레곤","Dewgong",1],["088","질퍽이","Grimer",1],["089","질뻐기","Muk",1],["090","셀러","Shellder",1],["091","파르셀","Cloyster",1],["092","고오스","Gastly",1],["093","고우스트","Haunter",1],["094","팬텀","Gengar",2],["095","롱스톤","Onix",1],["096","슬리프","Drowzee",1],["097","슬리퍼","Hypno",1],["098","크랩","Krabby",1],["099","킹크랩","Kingler",1],["100","찌리리공","Voltorb",1],["101","붐볼","Electrode",2],["102","아라리","Exeggcute",1],["103","나시","Exeggutor",1],["104","탕구리","Cubone",1],["105","텅구리","Marowak",2],["106","시라소몬","Hitmonlee",1],["107","홍수몬","Hitmonchan",1],["108","내루미","Lickitung",1],["109","또가스","Koffing",1],["110","또도가스","Weezing",2],["111","뿔카노","Rhyhorn",1],["112","코뿌리","Rhydon",1],["113","럭키","Chansey",2],["114","덩쿠리","Tangela",1],["115","캥카 ex","Kangaskhan ex",3],["116","쏘드라","Horsea",1],["117","시드라","Seadra",1],["118","콘치","Goldeen",1],["119","왕콘치","Seaking",1],["120","별가사리","Staryu",1],["121","아쿠스타","Starmie",2],["122","마임맨","Mr. Mime",2],["123","스라크","Scyther",1],["124","루주라 ex","Jynx ex",3],["125","에레브","Electabuzz",1],["126","마그마","Magmar",1],["127","쁘사이저","Pinsir",1],["128","켄타로스","Tauros",1],["129","잉어킹","Magikarp",1],["130","갸라도스","Gyarados",2],["131","라프라스","Lapras",1],["132","메타몽","Ditto",2],["133","이브이","Eevee",1],["134","샤미드","Vaporeon",2],["135","쥬피썬더","Jolteon",2],["136","부스터","Flareon",2],["137","폴리곤","Porygon",1],["138","암나이트","Omanyte",1],["139","암스타","Omastar",2],["140","투구","Kabuto",1],["141","투구푸스","Kabutops",2],["142","프테라","Aerodactyl",2],["143","잠만보","Snorlax",1],["144","프리져","Articuno",2],["145","썬더 ex","Zapdos ex",3],["146","파이어","Moltres",2],["147","미뇽","Dratini",1],["148","신뇽","Dragonair",1],["149","망나뇽","Dragonite",2],["150","뮤츠","Mewtwo",2],["151","뮤 ex","Mew ex",3],["152","고대의 투구 화석","Antique Dome Fossil",1],["153","고대의 나선 화석","Antique Helix Fossil",1],["154","고대의 비밀호박","Antique Old Amber",1],["155","큰 풍선","Big Air Balloon",1],["156","빌의 전송","Bill's Transfer",1],["157","사이클링 로드","Cycling Road",1],["158","데이지의 도움","Daisy's Help",1],["159","에너지 스티커","Energy Sticker",1],["160","에리카의 초대","Erika's Invitation",1],["161","비주기의 카리스마","Giovanni's Charisma",1],["162","그래버","Grabber",1],["163","먹다 남은 음식","Leftovers",1],["164","보호 고글","Protective Goggles",1],["165","단단한 띠","Rigid Band",1],["166","이상해씨","Bulbasaur",3],["167","이상해풀","Ivysaur",3],["168","파이리","Charmander",3],["169","리자드","Charmeleon",3],["170","꼬부기","Squirtle",3],["171","어니부기","Wartortle",3],["172","캐터피","Caterpie",3],["173","피카츄","Pikachu",3],["174","니드킹","Nidoking",3],["175","고라파덕","Psyduck",3],["176","슈륙챙이","Poliwhirl",3],["177","근육몬","Machoke",3],["178","덩쿠리","Tangela",3],["179","마임맨","Mr. Mime",3],["180","암나이트","Omanyte",3],["181","신뇽","Dragonair",3],["182","이상해꽃 ex","Venusaur ex",4],["183","리자몽 ex","Charizard ex",4],["184","거북왕 ex","Blastoise ex",4],["185","아보크 ex","Arbok ex",4],["186","나인테일 ex","Ninetales ex",4],["187","푸크린 ex","Wigglytuff ex",4],["188","후딘 ex","Alakazam ex",4],["189","딱구리 ex","Golem ex",4],["190","캥카 ex","Kangaskhan ex",4],["191","루주라 ex","Jynx ex",4],["192","썬더 ex","Zapdos ex",4],["193","뮤 ex","Mew ex",4],["194","빌의 전송","Bill's Transfer",4],["195","데이지의 도움","Daisy's Help",4],["196","에리카의 초대","Erika's Invitation",4],["197","비주기의 카리스마","Giovanni's Charisma",4],["198","이상해꽃 ex","Venusaur ex",4],["199","리자몽 ex","Charizard ex",4],["200","거북왕 ex","Blastoise ex",4],["201","후딘 ex","Alakazam ex",4],["202","썬더 ex","Zapdos ex",4],["203","에리카의 초대","Erika's Invitation",4],["204","비주기의 카리스마","Giovanni's Charisma",4],["205","뮤 ex","Mew ex",4],["206","교체","Switch",4],["207","기본 초에너지","Basic Psychic Energy",4]]},{"id":"pobs","name":"흑염의 지배자","set":"sv03","sub":"리자몽 ex","img":"assets/packs/pack-obsidian.webp","cards":[["001","뚜벅쵸","Oddish",1],["002","냄새꼬","Gloom",1],["003","아르코","Bellossom",1],["004","스라크","Scyther",1],["005","단단지","Shuckle",1],["006","비구술","Surskit",1],["007","비나방","Masquerain",1],["008","세꿀버리","Combee",1],["009","깜놀버슬","Foongus",1],["010","뽀록나","Amoonguss",1],["011","나목령","Phantump",1],["012","대로트","Trevenant",1],["013","나몰빼미","Rowlet",1],["014","빼미스로우","Dartrix",1],["015","모크나이퍼 ex","Decidueye ex",3],["016","달콤아","Bounsweet",1],["017","달무리나","Steenee",1],["018","달코퀸","Tsareena",1],["019","미니브","Smoliv",1],["020","올리뇨","Dolliv",1],["021","올리르바","Arboliva",1],["022","육파리 ex","Toedscruel ex",3],["023","캡싸이","Capsakid",1],["024","캡싸이","Capsakid",1],["025","스코빌런","Scovillain",2],["026","파이리","Charmander",1],["027","리자드","Charmeleon",1],["028","식스테일","Vulpix",1],["029","나인테일","Ninetales",1],["030","앤테이","Entei",2],["031","둔타","Numel",1],["032","폭타","Camerupt",1],["033","비크티니 ex","Victini ex",3],["034","달막화","Darumaka",1],["035","불비달마","Darmanitan",1],["036","불켜미","Litwick",1],["037","램프라","Lampent",1],["038","샹델라","Chandelure",1],["039","앤티골","Heatmor",1],["040","활화르바","Larvesta",1],["041","불카모스","Volcarona",1],["042","빙큐보 ex","Eiscue ex",3],["043","카르본","Charcadet",1],["044","카디나르마","Armarouge",1],["045","라프라스","Lapras",1],["046","샤프니아","Carvanha",1],["047","샤크니아","Sharpedo",1],["048","브이젤","Buizel",1],["049","플로젤","Floatzel",1],["050","동챙이","Tympole",1],["051","두까비","Palpitoad",1],["052","두빅굴","Seismitoad",1],["053","코고미","Cubchoo",1],["054","툰베어","Beartic",1],["055","프리지오","Cryogonal",1],["056","개구마르","Froakie",1],["057","개굴반장","Frogadier",1],["058","바다그다","Wiglett",1],["059","바닥트리오","Wugtrio",1],["060","맨돌핀","Finizen",1],["061","맨돌핀","Finizen",1],["062","돌핀맨","Palafin",2],["063","코일","Magnemite",1],["064","레어코일","Magneton",1],["065","자포코일","Magnezone",1],["066","마기라스 ex","Tyranitar ex",3],["067","저리어","Tynamo",1],["068","저리릴","Eelektrik",1],["069","저리더프","Eelektross",1],["070","볼트로스","Thundurus",2],["071","일레즌","Toxel",1],["072","스트린더","Toxtricity",2],["073","빠르모트 ex","Pawmot ex",3],["074","빈나두","Tadbulb",1],["075","빈나두","Tadbulb",1],["076","빈나두","Tadbulb",1],["077","찌리배리","Bellibolt",1],["078","찌리배리","Bellibolt",1],["079","미라이돈 ex","Miraidon ex",3],["080","삐","Cleffa",1],["081","삐삐","Clefairy",1],["082","픽시 ex","Clefable ex",3],["083","토게피","Togepi",1],["084","토게틱","Togetic",1],["085","토게키스","Togekiss",2],["086","에브이","Espeon",1],["087","블루","Snubbull",1],["088","그랑블루","Granbull",1],["089","입치트","Mawile",1],["090","피그점프","Spoink",1],["091","피그킹","Grumpig",1],["092","루나톤","Lunatone",1],["093","솔록","Solrock",1],["094","오뚝군","Baltoy",1],["095","점토도리","Claydol",2],["096","비퀸 ex","Vespiquen ex",3],["097","데인차","Sinistea",1],["098","포트데스","Polteageist",1],["099","망망이","Greavard",1],["100","망망이","Greavard",1],["101","묘두기","Houndstone",1],["102","묘두기 ex","Houndstone ex",3],["103","디그다","Diglett",1],["104","닥트리오","Dugtrio",1],["105","애버라스","Larvitar",1],["106","데기라스","Pupitar",1],["107","코코파스","Nosepass",1],["108","미꾸리","Barboach",1],["109","메깅","Whiscash",1],["110","꼬지지","Bonsly",1],["111","두더류","Drilbur",1],["112","메더","Stunfisk",1],["113","파르토","Diggersby",1],["114","오기지게","Crabrawler",1],["115","모단단게","Crabominable",1],["116","암멍이","Rockruff",1],["117","루가루암","Lycanroc",1],["118","들눈해","Toedscool",1],["119","육파리","Toedscruel",1],["120","절벼게 ex","Klawf ex",3],["121","초롱순","Glimmet",1],["122","초롱순","Glimmet",1],["123","킬라플로르 ex","Glimmora ex",3],["124","코라이돈 ex","Koraidon ex",3],["125","리자몽 ex","Charizard ex",3],["126","팔데아 우파","Paldean Wooper",1],["127","팔데아 우파","Paldean Wooper",1],["128","팔데아 토오","Paldean Clodsire",1],["129","팔데아 토오","Paldean Clodsire",1],["130","블래키","Umbreon",1],["131","델빌","Houndour",1],["132","델빌","Houndour",1],["133","헬가","Houndoom",1],["134","헬가 ex","Houndoom ex",3],["135","앱솔 ex","Absol ex",3],["136","다크라이","Darkrai",2],["137","오케이징","Inkay",1],["138","칼라마네로","Malamar",1],["139","야도뇽","Salandit",1],["140","염뉴트","Salazzle",1],["141","핫삼","Scizor",2],["142","무장조","Skarmory",1],["143","입치트","Mawile",1],["144","동미러","Bronzor",1],["145","동탁군","Bronzong",1],["146","대코파스","Probopass",1],["147","몰드류","Excadrill",1],["148","자망칼","Pawniard",1],["149","절각참","Bisharp",1],["150","대도각참","Kingambit",1],["151","토게데마루","Togedemaru",1],["152","멜탄","Meltan",1],["153","멜메탈 ex","Melmetal ex",3],["154","부르롱","Varoom",1],["155","부르롱","Varoom",1],["156","부르르룸 ex","Revavroom ex",3],["157","미뇽","Dratini",1],["158","신뇽","Dragonair",1],["159","망나뇽 ex","Dragonite ex",3],["160","파비코리","Altaria",1],["161","할비롱","Drampa",1],["162","구구","Pidgey",1],["163","피죤","Pidgeotto",1],["164","피죤투 ex","Pidgeot ex",3],["165","캥카","Kangaskhan",1],["166","이브이","Eevee",1],["167","지그제구리","Zigzagoon",1],["168","직구리","Linoone",1],["169","파비코","Swablu",1],["170","요테리","Lillipup",1],["171","하데리어","Herdier",1],["172","바랜드","Stoutland",1],["173","다부니","Audino",1],["174","버프론","Bouffalant",1],["175","파르빗","Bunnelby",1],["176","영구스","Yungoos",1],["177","형사구스","Gumshoos",1],["178","탐리스","Skwovet",1],["179","요씽리스 ex","Greedent ex",3],["180","맛보돈","Lechonk",1],["181","맛보돈","Lechonk",1],["182","맛보돈","Lechonk",1],["183","퍼퓨돈","Oinkologne",1],["184","퍼퓨돈","Oinkologne",1],["185","꼬이밍고","Flamigo",1],["186","아르벤","Arven",1],["187","브래시우스","Brassius",1],["188","게헤나","Geeta",2],["189","격려의 편지","Letter of Encouragement",1],["190","오르테가","Ortega",1],["191","순찰 모자","Patrol Cap",1],["192","포켓몬 리그 본부","Pokémon League Headquarters",1],["193","포피","Poppy",1],["194","라임","Ryme",1],["195","스타단 조무래기","Team Star Grunt",1],["196","마을 상점","Town Store",1],["197","앙갚음 펀치","Vengeful Punch",1],["198","냄새꼬","Gloom",3],["199","나인테일","Ninetales",3],["200","돌핀맨","Palafin",3],["201","찌리배리","Bellibolt",3],["202","삐","Cleffa",3],["203","애버라스","Larvitar",3],["204","델빌","Houndour",3],["205","핫삼","Scizor",3],["206","부르롱","Varoom",3],["207","구구","Pidgey",3],["208","피죤","Pidgeotto",3],["209","맛보돈","Lechonk",3],["210","빙큐보 ex","Eiscue ex",4],["211","마기라스 ex","Tyranitar ex",4],["212","비퀸 ex","Vespiquen ex",4],["213","킬라플로르 ex","Glimmora ex",4],["214","앱솔 ex","Absol ex",4],["215","리자몽 ex","Charizard ex",4],["216","부르르룸 ex","Revavroom ex",4],["217","피죤투 ex","Pidgeot ex",4],["218","게헤나","Geeta",4],["219","오르테가","Ortega",4],["220","포피","Poppy",4],["221","라임","Ryme",4],["222","빙큐보 ex","Eiscue ex",4],["223","리자몽 ex","Charizard ex",4],["224","부르르룸 ex","Revavroom ex",4],["225","피죤투 ex","Pidgeot ex",4],["226","게헤나","Geeta",4],["227","포피","Poppy",4],["228","리자몽 ex","Charizard ex",4],["229","아르토존","Artazon",4],["230","기본 불꽃에너지","Basic Fire Energy",4]]},{"id":"pbb","name":"블랙볼트","set":"sv10.5b","sub":"제크로무 ex","img":"assets/packs/pack-black.webp","cards":[["001","주리비얀","Snivy",1],["002","샤비","Servine",1],["003","샤로다 ex","Serperior ex",3],["004","야나프","Pansage",1],["005","야나키","Simisage",1],["006","치릴리","Petilil",1],["007","드레디어","Lilligant",1],["008","마라카치","Maractus",1],["009","딱정곤","Karrablast",1],["010","깜놀버슬","Foongus",1],["011","뽀록나","Amoonguss",1],["012","비크티니","Victini",2],["013","달막화","Darumaka",1],["014","불비달마","Darmanitan",1],["015","활화르바","Larvesta",1],["016","불카모스","Volcarona",2],["017","앗차프","Panpour",1],["018","앗차키","Simipour",1],["019","동챙이","Tympole",1],["020","두까비","Palpitoad",1],["021","두빅굴","Seismitoad",1],["022","프로토가","Tirtouga",1],["023","늑골라","Carracosta",2],["024","맘복치","Alomomola",1],["025","코고미","Cubchoo",1],["026","툰베어","Beartic",2],["027","프리지오","Cryogonal",1],["028","큐레무 ex","Kyurem ex",3],["029","에몽가","Emolga",1],["030","저리어","Tynamo",1],["031","저리릴","Eelektrik",1],["032","저리더프","Eelektross",1],["033","볼트로스","Thundurus",2],["034","제크로무 ex","Zekrom ex",3],["035","몽나","Munna",1],["036","몽얌나","Musharna",1],["037","유니란","Solosis",1],["038","듀란","Duosion",1],["039","란쿨루스","Reuniclus",1],["040","리그레","Elgyem",1],["041","벰크","Beheeyem",1],["042","골비람","Golett",1],["043","골루그","Golurk",1],["044","메로엣타 ex","Meloetta ex",3],["045","두더류","Drilbur",1],["046","몰드류 ex","Excadrill ex",3],["047","으랏차","Timburr",1],["048","토쇠골","Gurdurr",1],["049","노보청","Conkeldurr",2],["050","던지미","Throh",1],["051","돌살이","Dwebble",1],["052","암팰리스","Crustle",1],["053","랜드로스","Landorus",2],["054","마디네","Venipede",1],["055","휠구","Whirlipede",1],["056","펜드라","Scolipede",1],["057","깜눈크","Sandile",1],["058","악비르","Krokorok",1],["059","악비아르","Krookodile",1],["060","슈바르고","Escavalier",1],["061","기어르","Klink",1],["062","기기어르","Klang",1],["063","기기기어르","Klinklang",2],["064","자망칼","Pawniard",1],["065","절각참","Bisharp",1],["066","코바르온","Cobalion",2],["067","게노세크트 ex","Genesect ex",3],["068","터검니","Axew",1],["069","액슨도","Fraxure",1],["070","액스라이즈","Haxorus",2],["071","콩둘기","Pidove",1],["072","유토브","Tranquill",1],["073","켄호로우","Unfezant",1],["074","다부니","Audino",1],["075","치라미","Minccino",1],["076","치라치노","Cinccino",1],["077","수리둥보","Rufflet",1],["078","워글","Braviary",1],["079","풍선","Air Balloon",1],["080","고대의 덮개 화석","Antique Cover Fossil",1],["081","에너지 코인","Energy Coin",1],["082","푸우","Fennel",1],["083","N의 계획","N's Plan",1],["084","포켓기어 3.0","Pokégear 3.0",1],["085","박사의 연구","Professor's Research",1],["086","프리즘 에너지","Prism Energy",1],["087","주리비얀","Snivy",3],["088","샤비","Servine",3],["089","야나프","Pansage",3],["090","야나키","Simisage",3],["091","치릴리","Petilil",3],["092","드레디어","Lilligant",3],["093","마라카치","Maractus",3],["094","딱정곤","Karrablast",3],["095","깜놀버슬","Foongus",3],["096","뽀록나","Amoonguss",3],["097","달막화","Darumaka",3],["098","불비달마","Darmanitan",3],["099","활화르바","Larvesta",3],["100","불카모스","Volcarona",3],["101","앗차프","Panpour",3],["102","앗차키","Simipour",3],["103","동챙이","Tympole",3],["104","두까비","Palpitoad",3],["105","두빅굴","Seismitoad",3],["106","프로토가","Tirtouga",3],["107","늑골라","Carracosta",3],["108","맘복치","Alomomola",3],["109","코고미","Cubchoo",3],["110","툰베어","Beartic",3],["111","프리지오","Cryogonal",3],["112","에몽가","Emolga",3],["113","저리어","Tynamo",3],["114","저리릴","Eelektrik",3],["115","저리더프","Eelektross",3],["116","몽나","Munna",3],["117","몽얌나","Musharna",3],["118","유니란","Solosis",3],["119","듀란","Duosion",3],["120","리그레","Elgyem",3],["121","벰크","Beheeyem",3],["122","골비람","Golett",3],["123","골루그","Golurk",3],["124","두더류","Drilbur",3],["125","으랏차","Timburr",3],["126","토쇠골","Gurdurr",3],["127","노보청","Conkeldurr",3],["128","던지미","Throh",3],["129","돌살이","Dwebble",3],["130","암팰리스","Crustle",3],["131","랜드로스","Landorus",3],["132","마디네","Venipede",3],["133","휠구","Whirlipede",3],["134","펜드라","Scolipede",3],["135","깜눈크","Sandile",3],["136","악비르","Krokorok",3],["137","악비아르","Krookodile",3],["138","슈바르고","Escavalier",3],["139","기어르","Klink",3],["140","기기어르","Klang",3],["141","기기기어르","Klinklang",3],["142","자망칼","Pawniard",3],["143","절각참","Bisharp",3],["144","코바르온","Cobalion",3],["145","터검니","Axew",3],["146","액슨도","Fraxure",3],["147","액스라이즈","Haxorus",3],["148","콩둘기","Pidove",3],["149","유토브","Tranquill",3],["150","켄호로우","Unfezant",3],["151","다부니","Audino",3],["152","치라미","Minccino",3],["153","치라치노","Cinccino",3],["154","수리둥보","Rufflet",3],["155","워글","Braviary",3],["156","샤로다 ex","Serperior ex",4],["157","큐레무 ex","Kyurem ex",4],["158","제크로무 ex","Zekrom ex",4],["159","메로엣타 ex","Meloetta ex",4],["160","몰드류 ex","Excadrill ex",4],["161","게노세크트 ex","Genesect ex",4],["162","푸우","Fennel",4],["163","N의 계획","N's Plan",4],["164","샤로다 ex","Serperior ex",4],["165","큐레무 ex","Kyurem ex",4],["166","제크로무 ex","Zekrom ex",4],["167","메로엣타 ex","Meloetta ex",4],["168","몰드류 ex","Excadrill ex",4],["169","게노세크트 ex","Genesect ex",4],["170","N의 계획","N's Plan",4],["171","비크티니","Victini",4],["172","제크로무 ex","Zekrom ex",4]]}]};
+var PK_CATALOG = {"packs":[{"id":"p151","name":"포켓몬 카드 151","set":"sv03.5","sub":"관동 151마리 · 210장","img":"assets/packs/pack-151.webp","cards":[["001","이상해씨","Bulbasaur",1],["002","이상해풀","Ivysaur",1],["003","이상해꽃 ex","Venusaur ex",3],["004","파이리","Charmander",1],["005","리자드","Charmeleon",1],["006","리자몽 ex","Charizard ex",3],["007","꼬부기","Squirtle",1],["008","어니부기","Wartortle",1],["009","거북왕 ex","Blastoise ex",3],["010","캐터피","Caterpie",1],["011","단데기","Metapod",1],["012","버터플","Butterfree",1],["013","뿔충이","Weedle",1],["014","딱충이","Kakuna",1],["015","독침붕","Beedrill",2],["016","구구","Pidgey",1],["017","피죤","Pidgeotto",1],["018","피죤투","Pidgeot",1],["019","꼬렛","Rattata",1],["020","레트라","Raticate",1],["021","깨비참","Spearow",1],["022","깨비드릴조","Fearow",1],["023","아보","Ekans",1],["024","아보크 ex","Arbok ex",3],["025","피카츄","Pikachu",1],["026","라이츄","Raichu",2],["027","모래두지","Sandshrew",1],["028","고지","Sandslash",1],["029","니드런♀","Nidoran♀",1],["030","니드리나","Nidorina",1],["031","니드퀸","Nidoqueen",1],["032","니드런♂","Nidoran♂",1],["033","니드리노","Nidorino",1],["034","니드킹","Nidoking",2],["035","삐삐","Clefairy",1],["036","픽시","Clefable",1],["037","식스테일","Vulpix",1],["038","나인테일 ex","Ninetales ex",3],["039","푸린","Jigglypuff",1],["040","푸크린 ex","Wigglytuff ex",3],["041","주뱃","Zubat",1],["042","골뱃","Golbat",1],["043","뚜벅쵸","Oddish",1],["044","냄새꼬","Gloom",1],["045","라플레시아","Vileplume",2],["046","파라스","Paras",1],["047","파라섹트","Parasect",1],["048","콘팡","Venonat",1],["049","도나리","Venomoth",1],["050","디그다","Diglett",1],["051","닥트리오","Dugtrio",1],["052","나옹","Meowth",1],["053","페르시온","Persian",1],["054","고라파덕","Psyduck",1],["055","골덕","Golduck",1],["056","망키","Mankey",1],["057","성원숭","Primeape",1],["058","가디","Growlithe",1],["059","윈디","Arcanine",1],["060","발챙이","Poliwag",1],["061","슈륙챙이","Poliwhirl",1],["062","강챙이","Poliwrath",1],["063","캐이시","Abra",1],["064","윤겔라","Kadabra",1],["065","후딘 ex","Alakazam ex",3],["066","알통몬","Machop",1],["067","근육몬","Machoke",1],["068","괴력몬","Machamp",2],["069","모다피","Bellsprout",1],["070","우츠동","Weepinbell",1],["071","우츠보트","Victreebel",1],["072","왕눈해","Tentacool",1],["073","독파리","Tentacruel",1],["074","꼬마돌","Geodude",1],["075","데구리","Graveler",1],["076","딱구리 ex","Golem ex",3],["077","포니타","Ponyta",1],["078","날쌩마","Rapidash",1],["079","야돈","Slowpoke",1],["080","야도란","Slowbro",1],["081","코일","Magnemite",1],["082","레어코일","Magneton",1],["083","파오리","Farfetch'd",1],["084","두두","Doduo",1],["085","두트리오","Dodrio",2],["086","쥬쥬","Seel",1],["087","쥬레곤","Dewgong",1],["088","질퍽이","Grimer",1],["089","질뻐기","Muk",1],["090","셀러","Shellder",1],["091","파르셀","Cloyster",1],["092","고오스","Gastly",1],["093","고우스트","Haunter",1],["094","팬텀","Gengar",1],["095","롱스톤","Onix",1],["096","슬리프","Drowzee",1],["097","슬리퍼","Hypno",1],["098","크랩","Krabby",1],["099","킹크랩","Kingler",1],["100","찌리리공","Voltorb",1],["101","붐볼","Electrode",2],["102","아라리","Exeggcute",1],["103","나시","Exeggutor",1],["104","탕구리","Cubone",1],["105","텅구리","Marowak",2],["106","시라소몬","Hitmonlee",1],["107","홍수몬","Hitmonchan",1],["108","내루미","Lickitung",1],["109","또가스","Koffing",1],["110","또도가스","Weezing",2],["111","뿔카노","Rhyhorn",1],["112","코뿌리","Rhydon",1],["113","럭키","Chansey",2],["114","덩쿠리","Tangela",1],["115","캥카 ex","Kangaskhan ex",3],["116","쏘드라","Horsea",1],["117","시드라","Seadra",1],["118","콘치","Goldeen",1],["119","왕콘치","Seaking",1],["120","별가사리","Staryu",1],["121","아쿠스타","Starmie",2],["122","마임맨","Mr. Mime",2],["123","스라크","Scyther",1],["124","루주라 ex","Jynx ex",3],["125","에레브","Electabuzz",1],["126","마그마","Magmar",1],["127","쁘사이저","Pinsir",1],["128","켄타로스","Tauros",1],["129","잉어킹","Magikarp",1],["130","갸라도스","Gyarados",2],["131","라프라스","Lapras",1],["132","메타몽","Ditto",2],["133","이브이","Eevee",1],["134","샤미드","Vaporeon",2],["135","쥬피썬더","Jolteon",1],["136","부스터","Flareon",2],["137","폴리곤","Porygon",1],["138","암나이트","Omanyte",1],["139","암스타","Omastar",2],["140","투구","Kabuto",1],["141","투구푸스","Kabutops",2],["142","프테라","Aerodactyl",1],["143","잠만보","Snorlax",1],["144","프리져","Articuno",2],["145","썬더 ex","Zapdos ex",3],["146","파이어","Moltres",2],["147","미뇽","Dratini",1],["148","신뇽","Dragonair",1],["149","망나뇽","Dragonite",2],["150","뮤츠","Mewtwo",2],["151","뮤 ex","Mew ex",3],["152","스내치암","",1],["153","에너지 스티커","Energy Sticker",1],["154","오래된 껍질화석","",1],["155","오래된 비밀의호박","",1],["156","오래된 조개화석","",1],["157","먹다남은음식","Leftovers",1],["158","안전고글","",1],["159","커다란풍선","",1],["160","타이트밴드","",1],["161","남나리의 도움","",1],["162","민화의 초대","",1],["163","비주기의 카리스마","Giovanni's Charisma",1],["164","이수재의 전송","",1],["165","사이클링 로드","Cycling Road",1],["166","이상해씨","Bulbasaur",3],["167","이상해풀","Ivysaur",3],["168","파이리","Charmander",3],["169","리자드","Charmeleon",3],["170","꼬부기","Squirtle",3],["171","어니부기","Wartortle",3],["172","캐터피","Caterpie",3],["173","피카츄","Pikachu",3],["174","니드킹","Nidoking",3],["175","고라파덕","Psyduck",3],["176","슈륙챙이","Poliwhirl",3],["177","근육몬","Machoke",3],["178","덩쿠리","Tangela",3],["179","마임맨","Mr. Mime",3],["180","암나이트","Omanyte",3],["181","잠만보","Snorlax",3],["182","신뇽","Dragonair",3],["183","뮤츠","Mewtwo",3],["184","이상해꽃 ex","Venusaur ex",4],["185","리자몽 ex","Charizard ex",4],["186","거북왕 ex","Blastoise ex",4],["187","아보크 ex","Arbok ex",4],["188","나인테일 ex","Ninetales ex",4],["189","푸크린 ex","Wigglytuff ex",4],["190","후딘 ex","Alakazam ex",4],["191","딱구리 ex","Golem ex",4],["192","캥카 ex","Kangaskhan ex",4],["193","루주라 ex","Jynx ex",4],["194","썬더 ex","Zapdos ex",4],["195","뮤 ex","Mew ex",4],["196","남나리의 도움","",4],["197","민화의 초대","",4],["198","비주기의 카리스마","Giovanni's Charisma",4],["199","이수재의 전송","",4],["200","이상해꽃 ex","Venusaur ex",4],["201","리자몽 ex","Charizard ex",4],["202","거북왕 ex","Blastoise ex",4],["203","후딘 ex","Alakazam ex",4],["204","썬더 ex","Zapdos ex",4],["205","뮤 ex","Mew ex",4],["206","민화의 초대","",4],["207","비주기의 카리스마","Giovanni's Charisma",4],["208","뮤 ex","Mew ex",4],["209","포켓몬 교체","",4],["210","기본 초 에너지","Basic Psychic Energy",4]],"tot":"165"},{"id":"pobs","name":"흑염의 지배자","set":"sv03","sub":"리자몽 ex · 141장","img":"assets/packs/pack-obsidian.webp","cards":[["001","뚜벅쵸","Oddish",1],["002","냄새꼬","Gloom",1],["003","아르코","Bellossom",1],["004","스라크","Scyther",1],["005","단단지","Shuckle",1],["006","세꿀버리","Combee",1],["007","나목령","Phantump",1],["008","대로트","Trevenant",1],["009","캡싸이","Capsakid",1],["010","캡싸이","Capsakid",1],["011","스코빌런","Scovillain",2],["012","파이리","Charmander",1],["013","리자드","Charmeleon",1],["014","식스테일","Vulpix",1],["015","나인테일","Ninetales",1],["016","앤테이","Entei",2],["017","달막화","Darumaka",1],["018","불비달마","Darmanitan",1],["019","앤티골","Heatmor",1],["020","빙큐보 ex","Eiscue ex",3],["021","샤프니아","Carvanha",1],["022","샤크니아","Sharpedo",1],["023","동챙이","Tympole",1],["024","두까비","Palpitoad",1],["025","두빅굴","Seismitoad",1],["026","코고미","Cubchoo",1],["027","툰베어","Beartic",1],["028","프리지오","Cryogonal",1],["029","맨돌핀","Finizen",1],["030","맨돌핀","Finizen",1],["031","돌핀맨","Palafin",2],["032","마기라스 ex","Tyranitar ex",3],["033","저리어","Tynamo",1],["034","저리릴","Eelektrik",1],["035","저리더프","Eelektross",1],["036","볼트로스","Thundurus",2],["037","일레즌","Toxel",1],["038","스트린더","Toxtricity",2],["039","빈나두","Tadbulb",1],["040","빈나두","Tadbulb",1],["041","찌리배리","Bellibolt",1],["042","삐","Cleffa",1],["043","토게피","Togepi",1],["044","토게틱","Togetic",1],["045","토게키스","Togekiss",1],["046","에브이","Espeon",1],["047","루나톤","Lunatone",1],["048","솔록","Solrock",1],["049","오뚝군","Baltoy",1],["050","점토도리","Claydol",2],["051","비퀸 ex","Vespiquen ex",3],["052","망망이","Greavard",1],["053","망망이","Greavard",1],["054","묘두기","Houndstone",1],["055","애버라스","Larvitar",1],["056","데기라스","Pupitar",1],["057","코코파스","Nosepass",1],["058","꼬지지","Bonsly",1],["059","메더","Stunfisk",1],["060","파르토","Diggersby",1],["061","암멍이","Rockruff",1],["062","루가루암","Lycanroc",1],["063","초롱순","Glimmet",1],["064","초롱순","Glimmet",1],["065","킬라플로르 ex","Glimmora ex",3],["066","리자몽 ex","Charizard ex",3],["067","팔데아 우파","Paldean Wooper",1],["068","팔데아 우파","Paldean Wooper",1],["069","팔데아 토오","Paldean Clodsire",1],["070","블래키","Umbreon",1],["071","델빌","Houndour",1],["072","헬가","Houndoom",1],["073","앱솔 ex","Absol ex",3],["074","다크라이","Darkrai",2],["075","오케이징","Inkay",1],["076","칼라마네로","Malamar",1],["077","핫삼","Scizor",2],["078","입치트","Mawile",1],["079","대코파스","Probopass",1],["080","자망칼","Pawniard",1],["081","절각참","Bisharp",1],["082","대도각참","Kingambit",1],["083","부르롱","Varoom",1],["084","부르롱","Varoom",1],["085","부르르룸 ex","Revavroom ex",3],["086","파비코리","Altaria",1],["087","구구","Pidgey",1],["088","피죤","Pidgeotto",1],["089","피죤투 ex","Pidgeot ex",3],["090","캥카","Kangaskhan",1],["091","이브이","Eevee",1],["092","지그제구리","Zigzagoon",1],["093","직구리","Linoone",1],["094","파비코","Swablu",1],["095","파르빗","Bunnelby",1],["096","맛보돈","Lechonk",1],["097","맛보돈","Lechonk",1],["098","퍼퓨돈","Oinkologne",1],["099","꼬이밍고","Flamigo",1],["100","격려의편지","Letter of Encouragement",1],["101","리벤지펀치","",1],["102","패트롤캡","",1],["103","라임","Ryme",1],["104","뽀삐","",1],["105","오르티가","",1],["106","테사","",2],["107","마을백화점","",1],["108","포켓몬리그본부","Pokémon League Headquarters",1],["109","냄새꼬","Gloom",3],["110","나인테일","Ninetales",3],["111","돌핀맨","Palafin",3],["112","찌리배리","Bellibolt",3],["113","삐","Cleffa",3],["114","애버라스","Larvitar",3],["115","델빌","Houndour",3],["116","핫삼","Scizor",3],["117","부르롱","Varoom",3],["118","구구","Pidgey",3],["119","피죤","Pidgeotto",3],["120","맛보돈","Lechonk",3],["121","빙큐보 ex","Eiscue ex",4],["122","마기라스 ex","Tyranitar ex",4],["123","비퀸 ex","Vespiquen ex",4],["124","킬라플로르 ex","Glimmora ex",4],["125","리자몽 ex","Charizard ex",4],["126","앱솔 ex","Absol ex",4],["127","부르르룸 ex","Revavroom ex",4],["128","피죤투 ex","Pidgeot ex",4],["129","라임","Ryme",4],["130","뽀삐","",4],["131","오르티가","",4],["132","테사","",4],["133","빙큐보 ex","Eiscue ex",4],["134","리자몽 ex","Charizard ex",4],["135","부르르룸 ex","Revavroom ex",4],["136","피죤투 ex","Pidgeot ex",4],["137","뽀삐","",4],["138","테사","",4],["139","리자몽 ex","Charizard ex",4],["140","보울마을","",4],["141","기본 불꽃 에너지","Basic Fire Energy",4],["163","맛보돈","Lechonk",1]],"tot":"108"},{"id":"pbb","name":"블랙볼트","set":"sv10.5b","sub":"제크로무 ex · 174장","img":"assets/packs/pack-black.webp","cards":[["001","주리비얀","Snivy",1],["002","샤비","Servine",1],["003","샤로다 ex","Serperior ex",3],["004","야나프","Pansage",1],["005","야나키","Simisage",1],["006","치릴리","Petilil",1],["007","드레디어","Lilligant",1],["008","마라카치","Maractus",1],["009","딱정곤","Karrablast",1],["010","깜놀버슬","Foongus",1],["011","뽀록나","Amoonguss",1],["012","비크티니","Victini",2],["013","달막화","Darumaka",1],["014","불비달마","Darmanitan",1],["015","불켜미","Litwick",1],["016","램프라","Lampent",1],["017","샹델라","Chandelure",2],["018","활화르바","Larvesta",1],["019","불카모스","Volcarona",2],["020","앗차프","Panpour",1],["021","앗차키","Simipour",1],["022","동챙이","Tympole",1],["023","두까비","Palpitoad",1],["024","두빅굴","Seismitoad",1],["025","프로토가","Tirtouga",1],["026","늑골라","Carracosta",2],["027","맘복치","Alomomola",1],["028","코고미","Cubchoo",1],["029","툰베어","Beartic",2],["030","프리지오","Cryogonal",1],["031","큐레무 ex","Kyurem ex",3],["032","에몽가","Emolga",1],["033","저리어","Tynamo",1],["034","저리릴","Eelektrik",1],["035","저리더프","Eelektross",1],["036","볼트로스","Thundurus",2],["037","제크로무 ex","Zekrom ex",3],["038","몽나","Munna",1],["039","몽얌나","Musharna",1],["040","유니란","Solosis",1],["041","듀란","Duosion",1],["042","란쿨루스","Reuniclus",1],["043","리그레","Elgyem",1],["044","벰크","Beheeyem",1],["045","골비람","Golett",1],["046","골루그","Golurk",1],["047","메로엣타 ex","Meloetta ex",3],["048","두더류","Drilbur",1],["049","몰드류 ex","Excadrill ex",3],["050","으랏차","Timburr",1],["051","토쇠골","Gurdurr",1],["052","노보청","Conkeldurr",2],["053","던지미","Throh",1],["054","돌살이","Dwebble",1],["055","암팰리스","Crustle",1],["056","랜드로스","Landorus",2],["057","마디네","Venipede",1],["058","휠구","Whirlipede",1],["059","펜드라","Scolipede",1],["060","깜눈크","Sandile",1],["061","악비르","Krokorok",1],["062","악비아르","Krookodile",1],["063","벌차이","vullaby",1],["064","버랜지나","mandibuzz",1],["065","슈바르고","Escavalier",1],["066","자망칼","Pawniard",1],["067","절각참","Bisharp",1],["068","코바르온","Cobalion",2],["069","게노세크트 ex","Genesect ex",3],["070","터검니","Axew",1],["071","액슨도","Fraxure",1],["072","액스라이즈","Haxorus",2],["073","콩둘기","Pidove",1],["074","유토브","Tranquill",1],["075","켄호로우","Unfezant",1],["076","다부니","Audino",1],["077","치라미","Minccino",1],["078","치라치노","Cinccino",1],["079","에너지 동전","",1],["080","오래된 덮개화석","",1],["081","포켓기어3.0","Pokégear 3.0",1],["082","풍선","Air Balloon",1],["083","N의 방안","",1],["084","박사의 연구","Professor's Research",1],["085","주리","",1],["086","프리즘 에너지","Prism Energy",1],["087","주리비얀","Snivy",3],["088","샤비","Servine",3],["089","야나프","Pansage",3],["090","야나키","Simisage",3],["091","치릴리","Petilil",3],["092","드레디어","Lilligant",3],["093","마라카치","Maractus",3],["094","딱정곤","Karrablast",3],["095","깜놀버슬","Foongus",3],["096","뽀록나","Amoonguss",3],["097","비크티니","Victini",3],["098","달막화","Darumaka",3],["099","불비달마","Darmanitan",3],["100","불켜미","Litwick",3],["101","램프라","Lampent",3],["102","샹델라","Chandelure",3],["103","활화르바","Larvesta",3],["104","불카모스","Volcarona",3],["105","앗차프","Panpour",3],["106","앗차키","Simipour",3],["107","동챙이","Tympole",3],["108","두까비","Palpitoad",3],["109","두빅굴","Seismitoad",3],["110","프로토가","Tirtouga",3],["111","늑골라","Carracosta",3],["112","맘복치","Alomomola",3],["113","코고미","Cubchoo",3],["114","툰베어","Beartic",3],["115","프리지오","Cryogonal",3],["116","에몽가","Emolga",3],["117","저리어","Tynamo",3],["118","저리릴","Eelektrik",3],["119","저리더프","Eelektross",3],["120","볼트로스","Thundurus",3],["121","몽나","Munna",3],["122","몽얌나","Musharna",3],["123","유니란","Solosis",3],["124","듀란","Duosion",3],["125","란쿨루스","Reuniclus",3],["126","리그레","Elgyem",3],["127","벰크","Beheeyem",3],["128","골비람","Golett",3],["129","골루그","Golurk",3],["130","두더류","Drilbur",3],["131","으랏차","Timburr",3],["132","토쇠골","Gurdurr",3],["133","노보청","Conkeldurr",3],["134","던지미","Throh",3],["135","돌살이","Dwebble",3],["136","암팰리스","Crustle",3],["137","랜드로스","Landorus",3],["138","마디네","Venipede",3],["139","휠구","Whirlipede",3],["140","펜드라","Scolipede",3],["141","깜눈크","Sandile",3],["142","악비르","Krokorok",3],["143","악비아르","Krookodile",3],["144","벌차이","vullaby",3],["145","버랜지나","mandibuzz",3],["146","슈바르고","Escavalier",3],["147","자망칼","Pawniard",3],["148","절각참","Bisharp",3],["149","코바르온","Cobalion",3],["150","터검니","Axew",3],["151","액슨도","Fraxure",3],["152","액스라이즈","Haxorus",3],["153","콩둘기","Pidove",3],["154","유토브","Tranquill",3],["155","켄호로우","Unfezant",3],["156","다부니","Audino",3],["157","치라미","Minccino",3],["158","치라치노","Cinccino",3],["159","샤로다 ex","Serperior ex",4],["160","큐레무 ex","Kyurem ex",4],["161","제크로무 ex","Zekrom ex",4],["162","메로엣타 ex","Meloetta ex",4],["163","몰드류 ex","Excadrill ex",4],["164","게노세크트 ex","Genesect ex",4],["165","N의 방안","",4],["166","주리","",4],["167","샤로다 ex","Serperior ex",4],["168","큐레무 ex","Kyurem ex",4],["169","제크로무 ex","Zekrom ex",4],["170","메로엣타 ex","Meloetta ex",4],["171","몰드류 ex","Excadrill ex",4],["172","게노세크트 ex","Genesect ex",4],["173","N의 방안","",4],["174","제크로무 ex","Zekrom ex",4]],"tot":"086"}]};
 var PK_SETS = { 'sv03.5': 'sv03p5', 'sv03': 'sv03', 'sv10.5b': 'sv10p5b' };
 var PK_PACK_BY = {}, PK_INDEX = [];
 (function(){
@@ -10702,7 +10705,7 @@ var PK_PACK_BY = {}, PK_INDEX = [];
     PK_PACK_BY[p.id] = p;
     (p.cards || []).forEach(function(c){
       var key = PK_SETS[p.set] + '-' + c[0];
-      PK_INDEX[key] = { key: key, set: p.set, lid: c[0], ko: c[1], en: c[2], star: c[3], pack: p.id, packName: p.name };
+      PK_INDEX[key] = { key: key, set: p.set, lid: c[0], ko: c[1], en: c[2], star: c[3], pack: p.id, packName: p.name, tot: p.tot || '' };
     });
   });
 })();
@@ -10712,7 +10715,8 @@ var PK = { kid: null, stage: '', pack: '', drawn: [], newly: [], revealed: {}, t
            f: { pack: 'all', own: 'all', star: 0 }, cur: '', giftAsk: false };
 
 function pkKey(set, lid){ return (PK_SETS[set] || set) + '-' + lid; }
-function pkImg(set, lid, size){ return 'https://assets.tcgdex.net/en/sv/' + set + '/' + lid + '/' + (size || 'low') + '.png'; }
+/* 이미지는 리포지토리에 넣은 한글판 공식 카드(assets/pkmn/<세트코드>_<번호>.webp, 폭 420) */
+function pkImg(set, lid, size){ return 'assets/pkmn/' + (PK_SETS[set] || set) + '_' + lid + '.webp'; }
 function pkInfo(key){ return PK_INDEX[key] || null; }
 function pkRec(kid){
   var p = (state && state.pkmn) || {};
@@ -10971,80 +10975,117 @@ function pkTear(){
 }
 
 /* ---------- 3단계 · 카드 공개 ---------- */
-function pkShowReveal(){
-  var cards = PK.drawn || [];
-  var wrap = document.getElementById('pkRevCards');
-  var foot = document.getElementById('pkRevFoot');
+function pkRevTitleUpdate(){
+  var cards = PK.drawn || [], n = cards.length, i = PK.idx || 0;
   var title = document.getElementById('pkRevTitle'), sub = document.getElementById('pkRevSub');
-  PK.stage = 'reveal';
-  PK.revealed = {};
-  if (title) title.textContent = cards.length > 1 ? ('짜잔! 카드 ' + cards.length + '장이 나왔어요') : '짜잔! 카드가 나왔어요';
-  if (sub) sub.textContent = '카드를 톡 눌러 뒤집어 보세요';
-  var w = (cards.length >= 3) ? 'calc((100% - 22px) / 3)' : (cards.length === 2 ? 'calc((100% - 18px) / 2)' : 'min(62vw, 226px)');
-  if (wrap){
-    wrap.style.setProperty('--n', cards.length || 1);
-    wrap.innerHTML = cards.map(function(c, i){
-      var isNew = PK.newly.indexOf(c.key) >= 0;
-      return '<button class="pk-cd st' + c.star + '" type="button" data-pk="flip" data-i="' + i + '"'
-        + ' style="flex:0 0 auto;width:' + w + ';max-width:' + w + '" aria-label="카드 ' + (i + 1) + ' 뒤집기">'
-        + '<span class="pk-cd-in">'
-        +   '<span class="pk-face back"></span>'
-        +   '<span class="pk-face front">'
-        +     '<img src="' + pkImg(c.set, c.lid, 'low') + '" alt="' + esc(c.ko) + ' 카드" draggable="false">'
-        +     '<span class="pk-shine"></span>'
-        +     (isNew ? '<span class="pk-new">NEW!</span>' : '')
-        +   '</span>'
-        + '</span>'
-        + '</button>';
-    }).join('');
+  if (title) title.textContent = n > 1 ? ('짜잔! 카드 ' + n + '장이 나왔어요') : '짜잔! 카드가 나왔어요';
+  if (sub) sub.textContent = (n > 1 ? (i + 1) + ' / ' + n + ' · ' : '')
+    + (PK.revealed[i] ? '다음 카드로 넘어가요' : '카드를 눌러 뒤집어 보세요');
+}
+function pkRevNameHtml(c){
+  return '<span class="pks">' + pkStarStr(c.star) + '</span> ' + esc(c.ko)
+    + (PK.newly.indexOf(c.key) >= 0 ? ' <span style="color:#FF6A6A;font-size:9px">NEW</span>' : '');
+}
+function pkRevDots(){
+  var n = (PK.drawn || []).length;
+  if (n < 2) return '';
+  var out = '<div class="pk-dots">';
+  for (var i = 0; i < n; i++) out += '<i class="' + (i <= (PK.idx || 0) ? 'on' : '') + '"></i>';
+  return out + '</div>';
+}
+/* 한 장씩 차례대로 — 지금 장만 뒷면으로 보여 준다 */
+function pkRevStep(){
+  var cards = PK.drawn || [], n = cards.length, i = PK.idx || 0, c = cards[i];
+  var wrap = document.getElementById('pkRevCards');
+  if (!c || !wrap) return;
+  PK.revealed = PK.revealed || {};
+  wrap.style.setProperty('--n', 1);
+  wrap.innerHTML = '<button class="pk-cd st' + c.star + (PK.revealed[i] ? ' on' : '') + '" type="button" data-pk="flip" data-i="' + i + '"'
+    + ' style="flex:0 0 auto;width:min(62vw,226px);max-width:min(62vw,226px)" aria-label="카드 ' + (i + 1) + ' 뒤집기">'
+    + '<span class="pk-cd-in">'
+    +   '<span class="pk-face back"></span>'
+    +   '<span class="pk-face front">'
+    +     '<img src="' + pkImg(c.set, c.lid, 'low') + '" alt="' + esc(c.ko) + ' 카드" draggable="false">'
+    +     '<span class="pk-shine"></span>'
+    +     (PK.newly.indexOf(c.key) >= 0 ? '<span class="pk-new">NEW!</span>' : '')
+    +   '</span>'
+    + '</span>'
+    + '</button>';
+  var el = wrap.firstChild;
+  var nm = document.createElement('span');
+  nm.className = 'pk-cd-nm';
+  nm.style.position = 'absolute';
+  nm.style.left = '0'; nm.style.right = '0'; nm.style.top = 'calc(100% + 6px)';
+  nm.innerHTML = PK.revealed[i] ? pkRevNameHtml(c) : '???';
+  el.appendChild(nm); el._pkName = nm; el._pkCard = c;
+  pkRevFoot();
+  pkRevTitleUpdate();
+}
+function pkRevFoot(){
+  var foot = document.getElementById('pkRevFoot'); if (!foot) return;
+  var n = (PK.drawn || []).length, i = PK.idx || 0;
+  if (!PK.revealed[i]){
+    foot.innerHTML = pkRevDots()
+      + '<div class="pk-hintline">카드를 톡 눌러 뒤집어 보세요' + (n > 1 ? ' · ' + (i + 1) + ' / ' + n : '') + '</div>';
+    return;
   }
-  if (foot) foot.innerHTML = '<div class="pk-hintline" id="pkRevCount">카드를 눌러 뒤집어 보세요 · 0 / ' + cards.length + '</div>'
-    + '<div class="pk-btns2"><button class="pk-b ghost" type="button" data-pk="reveal-close">닫기</button></div>';
+  if (i < n - 1){
+    foot.innerHTML = pkRevDots()
+      + '<div class="pk-hintline">카드를 누르면 다음 카드로 넘어가요</div>'
+      + '<div class="pk-btns2"><button class="pk-b gold" type="button" data-pk="next">다음 카드 (' + (i + 2) + '/' + n + ') →</button></div>';
+    return;
+  }
+  pkRevealDone();
+}
+function pkShowReveal(){
+  PK.stage = 'reveal';
+  PK.idx = 0;
+  PK.revealed = {};
+  pkRevStep();
   pkShow('pkReveal');
   pkSound('pop');
-  try { if (cards.some(function(c){ return c.star >= 3; }) && typeof confetti === 'function') confetti(30); } catch(e){}
-  /* 이름줄은 카드 아래에 붙인다 */
-  if (wrap){
-    Array.prototype.forEach.call(wrap.children, function(el, i){
-      var c = cards[i]; if (!c) return;
-      var nm = document.createElement('span');
-      nm.className = 'pk-cd-nm';
-      nm.innerHTML = '???';
-      nm.style.position = 'absolute';
-      nm.style.left = '0'; nm.style.right = '0'; nm.style.top = 'calc(100% + 6px)';
-      el.appendChild(nm);
-      el._pkName = nm; el._pkCard = c;
-    });
-  }
 }
 function pkFlip(i){
+  i = (typeof i === 'number') ? i : (PK.idx || 0);
+  var cards = PK.drawn || [], c = cards[i];
+  if (!c) return;
   var wrap = document.getElementById('pkRevCards');
-  if (!wrap) return;
-  var el = wrap.querySelector('[data-pk="flip"][data-i="' + i + '"]');
-  if (!el || el.classList.contains('on')) return;
+  var el = wrap && wrap.querySelector('[data-pk="flip"]');
+  if (!el) return;
+  if (PK.revealed[i]){ pkRevealNext(); return; }        /* 이미 뒤집은 카드는 넘기기 */
   el.classList.add('on');
   PK.revealed[i] = 1;
-  var c = (PK.drawn || [])[i];
-  if (c && el._pkName){
-    el._pkName.innerHTML = '<span class="pks">' + pkStarStr(c.star) + '</span> ' + esc(c.ko)
-      + (PK.newly.indexOf(c.key) >= 0 ? ' <span style="color:#FF6A6A;font-size:9px">NEW</span>' : '');
-    el._pkName.style.whiteSpace = 'normal';
+  if (el._pkName){ el._pkName.innerHTML = pkRevNameHtml(c); el._pkName.style.whiteSpace = 'normal'; }
+  if (c.star >= 3){
+    pkSound('win');
+    try { if (typeof confetti === 'function') confetti(c.star >= 4 ? 46 : 30); } catch(e){}
+  } else {
+    pkSound('bell');                                    /* 띠링~ */
   }
-  pkSound(c && c.star >= 3 ? 'pop' : 'tap');
-  var total = (PK.drawn || []).length;
-  var done = Object.keys(PK.revealed).length;
-  var cnt = document.getElementById('pkRevCount');
-  if (cnt) cnt.textContent = '카드를 눌러 뒤집어 보세요 · ' + done + ' / ' + total;
-  if (done >= total) pkRevealDone();
+  pkRevTitleUpdate();
+  var last = (i >= (PK.drawn || []).length - 1);
+  setTimeout(function(){
+    if (PK.stage !== 'reveal' || (PK.idx || 0) !== i) return;
+    if (last) pkRevealDone(); else pkRevFoot();
+  }, last ? 520 : 300);
+}
+function pkRevealNext(){
+  var n = (PK.drawn || []).length;
+  if ((PK.idx || 0) >= n - 1){ pkRevealDone(); return; }
+  PK.idx = (PK.idx || 0) + 1;
+  pkSound('tap');
+  pkRevStep();
 }
 function pkRevealDone(){
   var foot = document.getElementById('pkRevFoot');
   if (!foot) return;
+  var sub = document.getElementById('pkRevSub');
+  var nCards = (PK.drawn || []).length;
+  if (sub) sub.textContent = nCards > 1 ? ('카드 ' + nCards + '장 모두 봤어요') : '카드를 다 봤어요';
   var kid = PK.kid, pts = pointsOf(kid);
   var best = (PK.drawn || []).reduce(function(a, c){ return (c.star > a) ? c.star : a; }, 0);
-  if (best >= 3){ try { if (typeof confetti === 'function') confetti(46); } catch(e){} pkSound('win'); }
-  foot.innerHTML =
-      '<div class="pk-hintline">' + (best >= 4 ? '🎉 전설 카드!! 도감에 담았어요'
+  foot.innerHTML = pkRevDots()
+    + '<div class="pk-hintline">' + (best >= 4 ? '🎉 전설 카드!! 도감에 담았어요'
         : best >= 3 ? '✨ 반짝이는 카드! 도감에 담았어요' : '📖 도감에 담았어요 · 보유 ' + pts + 'P') + '</div>'
     + '<div class="pk-btns2">'
     +   '<button class="pk-b gold" type="button" data-pk="dex">📖 도감에서 보기</button>'
@@ -11171,9 +11212,10 @@ function pkRenderCard(){
   var inf = document.getElementById('pkBigInfo');
   if (inf){
     inf.innerHTML = '<div class="pk-bigna">' + esc(info.ko) + '</div>'
-      + '<div class="pk-bigen">' + esc(info.en) + '</div>'
+      + (info.en ? '<div class="pk-bigen">' + esc(info.en) + '</div>' : '')
       + '<div class="pk-bigst">' + pkStarStr(info.star) + ' <span class="t">' + (PK_STAR_TXT[info.star] || '') + '</span></div>'
-      + '<div class="pk-bigmeta">' + esc(info.packName) + ' · No.' + esc(info.lid) + '</div>'
+      + '<div class="pk-bigmeta">' + esc(info.packName) + ' · No.' + esc(info.lid)
+      + (info.tot ? ' / ' + esc(info.tot) : '') + '</div>'
       + '<div class="pk-bigmeta">보유 <b>' + have + '장</b>' + (pkPartner(kid) === key ? ' · ⭐ 내 대표 파트너' : '') + '</div>';
   }
   var btns = document.getElementById('pkBigBtns');
@@ -11263,6 +11305,16 @@ function pkSound(kind){
         g2.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.08 + 0.26);
         o2.connect(g2); g2.connect(ctx.destination); o2.start(t + i * 0.08); o2.stop(t + i * 0.08 + 0.28);
       });
+    } else if (kind === 'bell'){
+      [1318.5, 1760].forEach(function(f, i){
+        var o4 = ctx.createOscillator(), g4 = ctx.createGain();
+        o4.type = 'sine'; o4.frequency.value = f;
+        var s4 = t + i * 0.11;
+        g4.gain.setValueAtTime(0.0001, s4);
+        g4.gain.exponentialRampToValueAtTime(0.14, s4 + 0.01);
+        g4.gain.exponentialRampToValueAtTime(0.0001, s4 + 0.42);
+        o4.connect(g4); g4.connect(ctx.destination); o4.start(s4); o4.stop(s4 + 0.45);
+      });
     } else {
       var o3 = ctx.createOscillator(), g3 = ctx.createGain();
       o3.type = 'sine';
@@ -11298,6 +11350,7 @@ document.addEventListener('click', function(ev){
   if (act === 'card-close'){ pkCloseCard(); pkHistBack(); return; }
   if (act === 'pick'){ ev.preventDefault(); pkPickPack(t.getAttribute('data-pack')); return; }
   if (act === 'flip'){ pkFlip(Number(t.getAttribute('data-i')) || 0); return; }
+  if (act === 'next'){ pkRevealNext(); return; }
   if (act === 'dex'){ pkOpenDex(PK.kid); return; }
   if (act === 'again'){ pkPickPack(t.getAttribute('data-pack')); return; }
   if (act === 'fpack'){ pkDexFilter('pack', t.getAttribute('data-v')); return; }
