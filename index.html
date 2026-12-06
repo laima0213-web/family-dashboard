@@ -1818,6 +1818,7 @@ button.av-ptgift{border:0;font-family:inherit;cursor:pointer}
   .prof-edit .pe-l{display:none}
   .prof-edit .pe-s{display:inline}
   .prof .pt-badge{position:absolute;top:5px;right:6px;font-size:9px;padding:0 5px;line-height:1.7}
+  .prof .pt-badge::after{content:'';position:absolute;inset:-4px -4px -10px -10px}   /* 배지를 누를 때 손가락이 조금 벗어나도 열리게 */
   /* 요일별 자동 반복 — 390px에서 월~일 7칸이 한 줄에 들어가게 */
   .st-tabs{gap:3px;margin-bottom:5px}
   .st-tab{height:23px;font-size:11px;padding:0 2px;gap:2px}
@@ -7601,13 +7602,13 @@ function kidProfileHtml(id){
   var hasP = avHasPreset(id);
   var giftN = giftPendAmt(id);   /* 🎁 받지 않은 선물 — 있어도 상점 버튼은 그대로 남는다 */
   return '<div class="prof-top">'
-    + '<div class="prof-ava' + (hasP ? '' : ' none') + '">'
+    + '<div class="prof-ava' + (hasP ? '' : ' none') + '" data-act="av-open" data-m="' + id + '" data-kid="' + id + '" role="button" tabindex="0" title="눌러서 꾸미기·상점 열기 (＋1P · －1P)" aria-label="' + esc(fam.name || id) + ' 꾸미기·상점 열기">'
     +   (hasP ? avatarFace(id)
               : '<span class="pa-none"><b>' + esc(avInitial(id)) + '</b><small>옷 없음</small></span>')
     + '</div>'
     + '<div class="prof-id">'
     +   '<div class="prof-name">' + esc(fam.name || id) + gradeBadge(id)
-    +     '<span class="pt-badge" title="공부·루틴으로 모은 포인트 · 카드 팩 1개 = 💎 1P">💎 ' + pointsOf(id) + 'P</span>'
+    +     '<span class="pt-badge" data-act="av-open" data-m="' + id + '" data-kid="' + id + '" role="button" tabindex="0" title="눌러서 포인트 주기 (＋1P · －1P) · 꾸미기·상점 열기">💎 ' + pointsOf(id) + 'P</span>'
     +     pkPartnerBadge(id)
     +     (tabDone(id, currentTab(id)) ? '<span class="hfi">🙌</span>' : '') + '</div>'
     +   '<div class="prof-sub"><span class="pms' + (mD ? ' on' : '') + '">☀️ ' + mc.done + '/' + mc.total + (mD ? '🙌' : '') + '</span>'
@@ -9354,6 +9355,8 @@ document.addEventListener('click', function(ev){
   }
   if (act === 'kid-fold'){ prefs.kidOpen = false; savePrefs(); renderKids(); return; }
   if (act === 'avatar-open'){ openAvatarSheet(el.dataset.m); return; }
+  /* 💎 배지·캐릭터 그림을 누르면 카드 선택 대신 ＋1P·－1P 창(상점)을 연다 */
+  if (act === 'av-open'){ openAvatarSheet(el.dataset.kid || el.dataset.m, true); return; }
   if (act === 'shop-open'){ openAvatarSheet(el.dataset.m, true); return; }   /* 카드의 🛍️ 상점 — 선물상자는 🎁 버튼에서 */
   if (act === 'prof-gift'){ p3Open(el.dataset.m); return; }                   /* 카드의 🎁 선물 도착! — 바로 3상자 뽑기 */
   if (act === 'pkmn-open'){ pkOpenPicker(el.dataset.m); return; }              /* 🃏 포켓몬 카드 뽑기 */
