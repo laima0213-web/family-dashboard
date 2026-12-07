@@ -2618,6 +2618,54 @@ body.pk-open{overflow:hidden}
 .pk-b.ghost{background:rgba(255,255,255,.14);color:#fff}
 .pk-b.blue{background:linear-gradient(180deg,#CFE6FF,#8FC4F5);color:#123A66}
 
+/* ---------- 🎟️ 도감 보너스 티켓 · ♻️ 여분 중복 5장 → 레어 확정 (2026-12-07) ---------- */
+.pk-extra{display:flex;flex-direction:column;gap:7px;padding:0 14px 10px}
+.pk-tkbar{display:flex;flex-direction:column;gap:6px;padding:8px 10px;border-radius:14px;
+  background:linear-gradient(125deg,rgba(255,214,102,.22),rgba(255,150,80,.14));border:1px solid rgba(255,214,102,.45)}
+.pk-tkline{font-size:11.8px;line-height:1.45;letter-spacing:-.4px;color:#FFE9AF;text-align:center}
+.pk-tkline b{color:#FFD25A;font-size:13px}
+.pk-tkseg{display:flex;gap:6px}
+.pk-tkbtn{flex:1;border:1.5px solid rgba(255,255,255,.26);background:rgba(255,255,255,.07);color:#fff;border-radius:999px;
+  padding:6px 3px;font-size:11.5px;font-weight:900;letter-spacing:-.4px;font-family:inherit;cursor:pointer}
+.pk-tkbtn.on{background:linear-gradient(180deg,#FFE58C,#FFC22E);color:#4A2E00;border-color:#FFD25A;
+  box-shadow:0 4px 12px rgba(255,190,40,.3)}
+.pk-pk-cost.free{background:linear-gradient(180deg,#DCF7C4,#9FE07A);color:#1E4A0E;box-shadow:0 3px 9px rgba(120,200,80,.35)}
+.pk-dup{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;padding:9px 12px;border-radius:16px;
+  border:1.6px dashed rgba(255,255,255,.3);background:rgba(255,255,255,.055);color:#E9E4FF;
+  font-family:inherit;font-size:11.5px;line-height:1.45;letter-spacing:-.4px;text-align:center;cursor:default}
+.pk-dup b{font-size:12px;color:#fff;font-weight:900}
+.pk-dup .n{font-size:10.8px;opacity:.8}
+.pk-dup .n b{color:#FFD25A;font-size:11.5px}
+.pk-dup .bar{display:block;width:100%;height:6px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden;margin-top:1px}
+.pk-dup .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#8FE3FF,#4FB8F0);transition:width .4s}
+.pk-dup.ready{cursor:pointer;border:0;padding:11px 12px;background:linear-gradient(135deg,#FFE58C,#FFB23C);color:#4A2200;
+  box-shadow:0 0 0 2px rgba(255,255,255,.5),0 8px 22px rgba(255,170,40,.45);animation:pkDupPulse 1.6s ease-in-out infinite}
+.pk-dup.ready b{color:#3A1A00;font-size:13.5px}
+.pk-dup.ready .n{color:#5A3200;opacity:1;font-weight:900}
+@keyframes pkDupPulse{0%,100%{box-shadow:0 0 0 2px rgba(255,255,255,.5),0 8px 22px rgba(255,170,40,.45)}
+  50%{box-shadow:0 0 0 4px rgba(255,255,255,.72),0 10px 28px rgba(255,170,30,.7)}}
+/* 도감(밝은 화면) — 같은 부품의 밝은 색 */
+.pk-miles{display:flex;flex-direction:column;gap:5px;padding:0 12px 7px}
+.pk-mileline{font-size:11.5px;font-weight:900;letter-spacing:-.4px;color:#8A6A2E}
+.pk-mileline b{color:#B36A00}
+.pk-mrow2{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:1px}
+.pk-mrow2::-webkit-scrollbar{display:none}
+.pk-mile{flex:0 0 auto;border-radius:999px;padding:6px 11px;font-size:11px;font-weight:900;letter-spacing:-.4px;
+  font-family:inherit;white-space:nowrap;line-height:1.3}
+.pk-mile.locked{background:#F4ECDC;border:1.5px solid #E7D9C0;color:#9C8A6C}
+.pk-mile.done{background:#EAF6E2;border:1.5px solid #CBE6BC;color:#4E7A34}
+.pk-mile.ready{border:0;cursor:pointer;background:linear-gradient(180deg,#FFE58C,#FFBE33);color:#4A2600;
+  box-shadow:0 3px 12px rgba(255,180,40,.42);animation:pkMilePulse 1.35s ease-in-out infinite}
+@keyframes pkMilePulse{0%,100%{box-shadow:0 3px 12px rgba(255,180,40,.42)}50%{box-shadow:0 4px 20px rgba(255,170,30,.8)}}
+.pk-milenote{font-size:10.5px;letter-spacing:-.4px;color:#A08A6C;line-height:1.4}
+.pk-milenote.ready{color:#B36A00;font-weight:900}
+.pk-dex .pk-dup{border:1.6px dashed #E4D3B2;background:#FFF7E8;color:#7A5C2E}
+.pk-dex .pk-dup b{color:#4A3212}
+.pk-dex .pk-dup .n b{color:#B36A00}
+.pk-dex .pk-dup .bar{background:#EDE2CD}
+.pk-dex .pk-dup.ready{background:linear-gradient(135deg,#FFE58C,#FFB23C);color:#4A2200;
+  box-shadow:0 0 0 2px #FFF3D0,0 8px 22px rgba(255,170,40,.4)}
+
 /* ---------- 도감 ---------- */
 .pk.pk-dex{background:linear-gradient(180deg,#FFFCF4 0%,#FBF3E4 100%);color:#3B2E22}
 .pk-dex .pk-hd{padding-bottom:4px}
@@ -2991,6 +3039,7 @@ body.pk-open{overflow:hidden}
     <div class="pk-tt"><b>🃏 포켓몬 카드 뽑기</b><span id="pkWho">보유 P</span></div>
   </div>
   <div class="pk-lead">오늘은 어떤 팩을 열어 볼까요?<br><b>1P = 카드 팩 1개</b> · 팩마다 카드 1~3장이 들어 있어요</div>
+  <div class="pk-extra" id="pkExtra"></div>
   <div class="pk-packs" id="pkPacks"></div>
   <div class="pk-note">카드를 모아 <b>도감</b>을 채우고, 서로 <b>선물</b>도 해 보세요</div>
 </div>
@@ -3026,6 +3075,8 @@ body.pk-open{overflow:hidden}
     <div class="pk-tt"><b id="pkDexTtl">📖 내 카드 도감</b><span id="pkDexSub">보유 0 / 0종</span></div>
   </div>
   <div class="pk-prog"><i id="pkProgBar"></i></div>
+  <div class="pk-miles" id="pkMiles"></div>
+  <div id="pkDupBox"></div>
   <div class="pk-filters">
     <div class="pk-frow" id="pkFpack"></div>
     <div class="pk-frow" id="pkFown"></div>
@@ -4432,6 +4483,12 @@ function normalizeState(raw){
     }
     var opened = Math.floor(Number(pr.opened));
     if (!isFinite(opened) || opened < 0) opened = 0;
+    /* 🎟️ 도감 달성 보너스 티켓 — 받은 티켓 장수와 받은 마일스톤(30·50·100·150) */
+    var tickets = Math.floor(Number(pr.tickets));
+    if (!isFinite(tickets) || tickets < 0) tickets = 0;
+    var milesRaw = (pr.milestones && typeof pr.milestones === 'object') ? pr.milestones : {};
+    var milestones = {};
+    [30, 50, 100, 150].forEach(function(m){ if (milesRaw[m]) milestones[m] = true; });
     var partner = (typeof pr.partner === 'string' && cards[pr.partner]) ? pr.partner : '';
     /* 🎁 다른 아이가 보낸 선물 카드 — 받기 기다리는 주머니 (giftIn)
        · 받는 아이가 '도감에 받기'를 누를 때까지 cards 에는 들어가지 않는다 */
@@ -4448,8 +4505,8 @@ function normalizeState(raw){
       });
     }
     var anyGift = Object.keys(giftIn).length > 0;
-    if (Object.keys(cards).length || partner || opened || anyGift){
-      var outRec = { cards: cards, partner: partner, opened: opened };
+    if (Object.keys(cards).length || partner || opened || anyGift || tickets || Object.keys(milestones).length){
+      var outRec = { cards: cards, partner: partner, opened: opened, tickets: tickets, milestones: milestones };
       if (anyGift) outRec.giftIn = giftIn;
       pkmnOut[id] = outRec;
     }
@@ -10851,6 +10908,8 @@ async function finishBoot(){
        state/pkmn/{아이}/cards/{카드키}  (보유 장수, 숫자)
        state/pkmn/{아이}/partner         (대표 파트너 카드키)
        state/pkmn/{아이}/opened          (연 팩 수)
+       state/pkmn/{아이}/tickets         (🎟️ 보너스 티켓 장수)
+       state/pkmn/{아이}/milestones/{종수} (🎁 받은 도감 마일스톤 30·50·100·150)
      1P 차감은 기존 포인트 계산식(pointsDays + bonus - spent)이 쓰는
        state/shop/spent/{아이} 를 그대로 올린다 → 잔여 P 가 바로 맞는다.
    · 절대 state 를 통째로 쓰지 않는다 (mutate → diffPaths 잎 경로만)
@@ -10870,7 +10929,8 @@ var PK_PACK_BY = {}, PK_INDEX = [];
 var PK_STAR_TXT = { 1: '일반', 2: '레어', 3: '슈퍼레어', 4: '전설' };
 var PK_SHORT = { p151: '151', pobs: '흑염', pbb: '블랙볼트' };
 var PK = { kid: null, stage: '', pack: '', drawn: [], newly: [], revealed: {}, tearing: false,
-           f: { pack: 'all', own: 'all', star: 0 }, cur: '', giftAsk: false, giftList: [], giftIdx: 0 };
+           f: { pack: 'all', own: 'all', star: 0 }, cur: '', giftAsk: false, giftList: [], giftIdx: 0,
+           tkMode: false, paidWith: '' };
 
 function pkKey(set, lid){ return (PK_SETS[set] || set) + '-' + lid; }
 /* 이미지는 리포지토리에 넣은 한글판 공식 카드(assets/pkmn/<세트코드>_<번호>.webp, 폭 420) */
@@ -10901,6 +10961,165 @@ function pkTotalAll(){
   var n = 0;
   (PK_CATALOG.packs || []).forEach(function(p){ n += (p.cards || []).length; });
   return n;
+}
+
+/* ============================================================
+   ♻️ 여분 중복 5장 → 레어 확정 뽑기 (2026-12-07)
+   · 여분 = 보유 장수 - 1 의 합 (카드마다 1장은 도감에 그대로 남는다)
+   · 5장을 덜어 낼 때도 어떤 카드든 1장 밑으로 내리지 않는다
+   · 여분은 따로 저장하지 않는다 — cards 의 장수에서 그때그때 계산한다
+   ============================================================ */
+var PK_DUP_NEED = 5;
+function pkSpareList(kid){
+  var c = pkCards(kid), out = [];
+  Object.keys(c).forEach(function(k){
+    if (!PK_INDEX[k]) return;
+    var n = Math.floor(Number(c[k])) || 0;
+    if (n > 1) out.push({ key: k, extra: n - 1 });
+  });
+  /* 여분이 많은 카드부터 덜어 낸다 */
+  out.sort(function(a, b){ return b.extra - a.extra || (a.key < b.key ? -1 : 1); });
+  return out;
+}
+function pkSpare(kid){
+  var s = 0;
+  pkSpareList(kid).forEach(function(x){ s += x.extra; });
+  return s;
+}
+/* 여분에서 need 장을 덜어 낸다 — 바뀐 카드 키만 잎 경로로 쓴다 */
+function pkSpendSpare(kid, need){
+  var list = pkSpareList(kid), take = {}, got = 0;
+  for (var i = 0; i < list.length && got < need; i++){
+    var d = Math.min(list[i].extra, need - got);
+    if (d > 0){ take[list[i].key] = d; got += d; }
+  }
+  if (got < need) return null;
+  mutate(function(s){
+    var rec = (s.pkmn && s.pkmn[kid]) || null;
+    if (!rec || !rec.cards || typeof rec.cards !== 'object') return;
+    Object.keys(take).forEach(function(k){
+      rec.cards[k] = Math.max(1, (Math.floor(Number(rec.cards[k])) || 1) - take[k]);
+    });
+  });
+  return take;
+}
+/* ★3~★4 확정 풀 — 세 팩의 ★3·★4 카드 전부 (75% ★3 / 25% ★4) */
+var PK_RARE_POOL = { 3: [], 4: [] };
+(function(){
+  (PK_CATALOG.packs || []).forEach(function(p){
+    (p.cards || []).forEach(function(c){
+      if (c[3] !== 3 && c[3] !== 4) return;
+      PK_RARE_POOL[c[3]].push({ key: pkKey(p.set, c[0]), set: p.set, lid: c[0], ko: c[1], en: c[2], star: c[3], pack: p.id });
+    });
+  });
+})();
+function pkDrawRare(){
+  var star = (Math.random() < 0.75) ? 3 : 4;
+  var pool = PK_RARE_POOL[star].length ? PK_RARE_POOL[star]
+           : (PK_RARE_POOL[4].length ? PK_RARE_POOL[4] : PK_RARE_POOL[3]);
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+function pkDupDraw(){
+  var kid = PK.kid;
+  if (!kid) return;
+  var sp = pkSpare(kid);
+  if (sp < PK_DUP_NEED){
+    if (typeof toast === 'function') toast('♻️ 여분 중복 카드가 5장 모이면 열려요 (현재 ' + sp + ' / 5장)', 2600);
+    return;
+  }
+  if (!pkSpendSpare(kid, PK_DUP_NEED)){
+    if (typeof toast === 'function') toast('♻️ 여분 중복 카드가 모자라요', 2400);
+    return;
+  }
+  PK.pack = '';                                  /* 팩 없이 여분 5장을 합쳐 뽑는다 */
+  PK.paidWith = 'dup';
+  PK.drawn = [pkDrawRare()];
+  PK.newly = pkSaveDraw(kid, PK.drawn, true);    /* 연 팩 수(opened)는 그대로 */
+  PK.tearing = false;
+  pkShowReveal();
+  if (typeof renderKids === 'function') renderKids();
+}
+
+/* ============================================================
+   🎟️ 도감 달성 보너스 티켓 (30 · 50 · 100 · 150종) (2026-12-07)
+   · 받은 마일스톤: state/pkmn/{아이}/milestones/{종수} = true
+   · 티켓 장수:   state/pkmn/{아이}/tickets (숫자) — 1장 = 1P 없이 팩 1개
+   ============================================================ */
+var PK_MILES = [30, 50, 100, 150];
+function pkTickets(kid){
+  var n = Math.floor(Number(pkRec(kid).tickets));
+  return (isFinite(n) && n > 0) ? n : 0;
+}
+function pkMiles(kid){
+  var m = pkRec(kid).milestones;
+  return (m && typeof m === 'object') ? m : {};
+}
+function pkMileReady(kid, m){ return pkOwnCount(kid) >= m && !pkMiles(kid)[m]; }
+function pkClaimMile(m){
+  var kid = PK.kid;
+  if (!kid) return;
+  m = Math.floor(Number(m)) || 0;
+  if (m < 1 || !pkMileReady(kid, m)) return;
+  mutate(function(s){
+    if (!s.pkmn || typeof s.pkmn !== 'object') s.pkmn = {};
+    if (!s.pkmn[kid] || typeof s.pkmn[kid] !== 'object') s.pkmn[kid] = { cards: {} };
+    var rec = s.pkmn[kid];
+    if (!rec.milestones || typeof rec.milestones !== 'object') rec.milestones = {};
+  });
+  /* 받은 마일스톤은 milestones/{종수} 잎으로만 쓴다 (다른 기기와 부딪히지 않게) */
+  mutate(function(s){
+    var rec = s.pkmn[kid];
+    rec.milestones[m] = true;
+    rec.tickets = (Math.floor(Number(rec.tickets)) || 0) + 1;
+  });
+  pkSound('win');
+  try { if (typeof confetti === 'function') confetti(30); } catch(e){}
+  var dex = document.getElementById('pkDex');
+  if (dex && !dex.hidden) pkRenderDex();
+  if (pkIsOpen()) pkRenderPicker();
+  if (typeof renderKids === 'function') renderKids();
+  if (typeof toast === 'function') toast('🎁 도감 ' + m + '종 달성! 보너스 티켓 1장을 받았어요', 3000);
+}
+
+/* ---------- 화면 부품 ---------- */
+function pkTicketBarHtml(kid){
+  var tk = pkTickets(kid);
+  if (tk < 1) return '';
+  return '<div class="pk-tkbar">'
+    +   '<div class="pk-tkline">🎟️ 보너스 티켓 <b>' + tk + '장</b> 보유 — 1P 없이 팩 뜯기!</div>'
+    +   '<div class="pk-tkseg">'
+    +     '<button class="pk-tkbtn' + (PK.tkMode ? ' on' : '') + '" type="button" data-pk="tk" data-v="ticket">🎟️ 티켓 쓰기 (무료)</button>'
+    +     '<button class="pk-tkbtn' + (!PK.tkMode ? ' on' : '') + '" type="button" data-pk="tk" data-v="p">💎 1P 쓰기</button>'
+    +   '</div>'
+    + '</div>';
+}
+function pkDupHtml(kid){
+  var sp = pkSpare(kid);
+  if (sp >= PK_DUP_NEED){
+    return '<button class="pk-dup ready" type="button" data-pk="dupdraw" aria-label="중복 5장 합쳐서 레어 확정 뽑기">'
+      + '<b>✨ 중복 5장 합쳐서 레어 확정 뽑기! (★3~★4 100%)</b>'
+      + '<span class="n">지금 여분 <b>' + sp + '장</b> · 카드마다 1장은 그대로 남아요</span>'
+      + '</button>';
+  }
+  return '<div class="pk-dup">'
+    + '<b>♻️ 여분 중복 카드 5장을 모으면 ★3~★4 레어 확정 뽑기가 열려요! (현재 ' + sp + ' / 5장)</b>'
+    + '<span class="bar"><i style="width:' + Math.min(100, Math.round(sp / PK_DUP_NEED * 100)) + '%"></i></span>'
+    + '<span class="n">여분 = 같은 카드가 2장 이상일 때 1장을 빼고 남는 장수</span>'
+    + '</div>';
+}
+function pkMilesHtml(kid){
+  var own = pkOwnCount(kid), ms = pkMiles(kid), tk = pkTickets(kid);
+  var ready = PK_MILES.filter(function(m){ return !ms[m] && own >= m; });
+  var chips = PK_MILES.map(function(m){
+    if (ms[m]) return '<span class="pk-mile done">✅ ' + m + '종 완료</span>';
+    if (own >= m) return '<button class="pk-mile ready" type="button" data-pk="mclaim" data-m="' + m + '">🎁 ' + m + '종 달성! 보너스 티켓 받기</button>';
+    return '<span class="pk-mile locked">🔒 ' + m + '종 달성 시 열려요 (' + own + '/' + m + ')</span>';
+  }).join('');
+  var note = ready.length
+    ? '<div class="pk-milenote ready">받을 티켓 ' + ready.length + '장이 기다려요 · 🎁 버튼을 누르면 바로 들어와요</div>'
+    : '<div class="pk-milenote">도감 달성 시 열려요 — 종 수를 채우면 자동으로 열려요' + (tk ? '' : ' · 지금은 채우는 중이에요') + '</div>';
+  return '<div class="pk-mileline">🎁 보너스 티켓 · 도감 <b>30 · 50 · 100 · 150종</b>' + (tk ? ' · <b>보유 ' + tk + '장</b>' : '') + '</div>'
+    + '<div class="pk-mrow2">' + chips + '</div>' + note;
 }
 function pkPartner(kid){
   var k = pkRec(kid).partner;
@@ -10990,43 +11209,64 @@ function pkOpenPicker(kid){
   if (!kid) return;
   PK.kid = kid;
   PK.stage = 'pick';
+  PK.paidWith = '';
+  PK.tkMode = pkTickets(kid) > 0;        /* 티켓이 있으면 티켓부터 (1P를 아깝게 안 쓰게) */
   pkRenderPicker();
   pkShow('pkPack');
   if (PK_HIST.n === 0) pkHistPush('pack');   /* 뒤로가기 = 홈 */
 }
 function pkRenderPicker(){
   var kid = PK.kid; if (!kid) return;
-  var pts = pointsOf(kid);
+  var pts = pointsOf(kid), tk = pkTickets(kid);
+  if (tk < 1) PK.tkMode = false;
   var who = document.getElementById('pkWho');
-  if (who) who.innerHTML = esc(pkKidName(kid)) + ' · 보유 <b>' + pts + 'P</b>';
+  if (who) who.innerHTML = esc(pkKidName(kid)) + ' · 보유 <b>' + pts + 'P</b>'
+    + (tk ? ' · 🎟️ <b>' + tk + '장</b>' : '');
+  var extra = document.getElementById('pkExtra');
+  if (extra) extra.innerHTML = pkTicketBarHtml(kid) + pkDupHtml(kid);
   var wrap = document.getElementById('pkPacks');
   if (!wrap) return;
+  var useTk = !!(PK.tkMode && tk > 0);
+  var can = useTk || pts >= 1;
   wrap.innerHTML = (PK_CATALOG.packs || []).map(function(p){
-    var short = pts < 1;
-    return '<button class="pk-pk' + (short ? ' tired' : '') + '" type="button" data-pk="pick" data-pack="' + p.id + '"'
-      + ' aria-label="' + esc(p.name) + ' 팩 · 1P로 뽑기">'
+    return '<button class="pk-pk' + (can ? '' : ' tired') + '" type="button" data-pk="pick" data-pack="' + p.id + '"'
+      + ' aria-label="' + esc(p.name) + ' 팩 · ' + (useTk ? '보너스 티켓 1장으로 뽑기' : '1P로 뽑기') + '">'
       + '<span class="pk-pk-imgwrap"><img src="' + p.img + '" alt="' + esc(p.name) + ' 팩 봉지" draggable="false"></span>'
       + '<b class="pk-pk-n">' + esc(p.name) + '</b>'
       + '<span class="pk-pk-s">' + esc(p.sub || '') + '</span>'
-      + '<span class="pk-pk-cost">1P로 뽑기</span>'
+      + '<span class="pk-pk-cost' + (useTk ? ' free' : '') + '">' + (useTk ? '🎟️ 티켓 1장 (무료)' : '1P로 뽑기') + '</span>'
       + '</button>';
   }).join('');
 }
 
-/* ---------- 1P 쓰고 카드 뽑기 ---------- */
+/* ---------- 1P 또는 보너스 티켓으로 카드 뽑기 ---------- */
 function pkPickPack(pid){
   var kid = PK.kid, pack = PK_PACK_BY[pid];
   if (!kid || !pack) return;
-  if (pointsOf(kid) < 1){
-    if (typeof toast === 'function') toast('💎 P가 모자라요 · 공부를 하면 1P씩 쌓여요', 2600);
+  var tk = pkTickets(kid);
+  var useTk = !!(PK.tkMode && tk > 0);
+  if (!useTk && pointsOf(kid) < 1){
+    if (typeof toast === 'function') toast('💎 P가 모자라요 · 공부를 하면 1P씩 쌓여요'
+      + (tk ? ' · 🟡 티켓 쓰기로 바꾸면 티켓으로 뽑을 수 있어요' : ''), 2800);
     return;
   }
-  /* 1) 1P 차감 — 기존 포인트가 쓰는 잎 경로 그대로 */
-  mutate(function(s){
-    s.shop = s.shop || {};
-    s.shop.spent = s.shop.spent || {};
-    s.shop.spent[kid] = (Number(s.shop.spent[kid]) || 0) + 1;
-  });
+  if (useTk){
+    /* 1) 🎟️ 보너스 티켓 1장 사용 — P는 그대로 */
+    mutate(function(s){
+      if (!s.pkmn || typeof s.pkmn !== 'object') s.pkmn = {};
+      if (!s.pkmn[kid] || typeof s.pkmn[kid] !== 'object') s.pkmn[kid] = { cards: {} };
+      s.pkmn[kid].tickets = Math.max(0, (Math.floor(Number(s.pkmn[kid].tickets)) || 0) - 1);
+    });
+    PK.paidWith = 'ticket';
+  } else {
+    /* 1) 1P 차감 — 기존 포인트가 쓰는 잎 경로 그대로 */
+    mutate(function(s){
+      s.shop = s.shop || {};
+      s.shop.spent = s.shop.spent || {};
+      s.shop.spent[kid] = (Number(s.shop.spent[kid]) || 0) + 1;
+    });
+    PK.paidWith = 'p';
+  }
   /* 2) 카드 뽑기 + 바로 도감에 저장(잎 경로) */
   PK.pack = pid;
   PK.drawn = pkDraw(pack);
@@ -11059,8 +11299,8 @@ function pkDraw(pack){
   out.sort(function(a, b){ return b.star - a.star; });
   return out;
 }
-/* 카드를 도감에 담는다 — 새 카드 키만 잎 경로로 쓴다 */
-function pkSaveDraw(kid, cards){
+/* 카드를 도감에 담는다 — 바뀐 카드 키만 잎 경로로 쓴다 (noOpen: 연 팩 수를 올리지 않는다) */
+function pkSaveDraw(kid, cards, noOpen){
   var newly = [];
   if (!cards || !cards.length) return newly;
   mutate(function(s){
@@ -11073,7 +11313,7 @@ function pkSaveDraw(kid, cards){
       rec.cards[c.key] = had + 1;
       if (!had) newly.push(c.key);
     });
-    rec.opened = (Number(rec.opened) || 0) + 1;
+    if (!noOpen) rec.opened = (Number(rec.opened) || 0) + 1;
   });
   return newly;
 }
@@ -11085,7 +11325,8 @@ function pkShowRip(){
   if (top) top.src = pack.img;
   if (bot) bot.src = pack.img;
   var sub = document.getElementById('pkRipSub');
-  if (sub) sub.textContent = esc(pack.name) + ' · 1P 사용했어요';
+  if (sub) sub.textContent = esc(pack.name)
+    + (PK.paidWith === 'ticket' ? ' · 🎟️ 보너스 티켓 1장 사용했어요' : ' · 1P 사용했어요');
   var bag = document.getElementById('pkBag');
   if (bag){ bag.classList.remove('rip', 'drag'); bag.style.setProperty('--dy', 0); }
   var hint = document.getElementById('pkRipHint');
@@ -11137,7 +11378,8 @@ function pkTear(){
 function pkRevTitleUpdate(){
   var cards = PK.drawn || [], n = cards.length, i = PK.idx || 0;
   var title = document.getElementById('pkRevTitle'), sub = document.getElementById('pkRevSub');
-  if (title) title.textContent = n > 1 ? ('짜잔! 카드 ' + n + '장이 나왔어요') : '짜잔! 카드가 나왔어요';
+  if (title) title.textContent = (PK.paidWith === 'dup') ? '♻️ 여분 5장을 합쳐 레어 확정!'
+    : (n > 1 ? ('짜잔! 카드 ' + n + '장이 나왔어요') : '짜잔! 카드가 나왔어요');
   if (sub) sub.textContent = (n > 1 ? (i + 1) + ' / ' + n + ' · ' : '')
     + (PK.revealed[i] ? '다음 카드로 넘어가요' : '카드를 눌러 뒤집어 보세요');
 }
@@ -11241,14 +11483,23 @@ function pkRevealDone(){
   var sub = document.getElementById('pkRevSub');
   var nCards = (PK.drawn || []).length;
   if (sub) sub.textContent = nCards > 1 ? ('카드 ' + nCards + '장 모두 봤어요') : '카드를 다 봤어요';
-  var kid = PK.kid, pts = pointsOf(kid);
+  var kid = PK.kid, pts = pointsOf(kid), tk = pkTickets(kid);
+  var useTk = !!(PK.tkMode && tk > 0);
+  var canMore = useTk || pts >= 1;
   var best = (PK.drawn || []).reduce(function(a, c){ return (c.star > a) ? c.star : a; }, 0);
+  var again;
+  if (!PK.pack){
+    again = '<button class="pk-b blue" type="button" data-pk="packs">🃏 팩 골라서 더 뽑기</button>';
+  } else {
+    again = '<button class="pk-b blue" type="button" data-pk="again" data-pack="' + PK.pack + '"' + (canMore ? '' : ' disabled') + '>'
+      + (useTk ? ('🎟️ 티켓으로 한 팩 더 (티켓 ' + tk + '장)') : '1P로 한 팩 더') + '</button>';
+  }
   foot.innerHTML = pkRevDots()
     + '<div class="pk-hintline">' + (best >= 4 ? '🎉 전설 카드!! 도감에 담았어요'
-        : best >= 3 ? '✨ 반짝이는 카드! 도감에 담았어요' : '📖 도감에 담았어요 · 보유 ' + pts + 'P') + '</div>'
+        : best >= 3 ? '✨ 반짝이는 레어 카드! 도감에 담았어요' : '📖 도감에 담았어요 · 보유 ' + pts + 'P') + '</div>'
     + '<div class="pk-btns2">'
     +   '<button class="pk-b gold" type="button" data-pk="dex">📖 도감에서 보기</button>'
-    +   '<button class="pk-b blue" type="button" data-pk="again" data-pack="' + PK.pack + '"' + (pts < 1 ? ' disabled' : '') + '>1P로 한 팩 더</button>'
+    +   again
     + '</div>';
 }
 
@@ -11290,6 +11541,12 @@ function pkRenderDex(){
   if (sub) sub.innerHTML = '보유 <b>' + ownIn + '</b> / ' + totIn + '종 · ' + pct + '%';
   var bar = document.getElementById('pkProgBar');
   if (bar) bar.style.width = (totIn ? (ownIn / totIn * 100) : 0).toFixed(1) + '%';
+
+  /* 🎟️ 도감 달성 보너스 티켓 · ♻️ 여분 중복 5장 레어 확정 (2026-12-07) */
+  var mb = document.getElementById('pkMiles');
+  if (mb) mb.innerHTML = pkMilesHtml(kid);
+  var dbx = document.getElementById('pkDupBox');
+  if (dbx) dbx.innerHTML = pkDupHtml(kid);
 
   /* 필터 칩 */
   var fp = document.getElementById('pkFpack');
@@ -11649,6 +11906,10 @@ document.addEventListener('click', function(ev){
   }
   if (act === 'card-close'){ pkCloseCard(); pkHistBack(); return; }
   if (act === 'pick'){ ev.preventDefault(); pkPickPack(t.getAttribute('data-pack')); return; }
+  if (act === 'tk'){ ev.preventDefault(); PK.tkMode = (t.getAttribute('data-v') === 'ticket'); pkRenderPicker(); return; }
+  if (act === 'dupdraw'){ ev.preventDefault(); pkDupDraw(); return; }
+  if (act === 'mclaim'){ ev.preventDefault(); pkClaimMile(Number(t.getAttribute('data-m')) || 0); return; }
+  if (act === 'packs'){ ev.preventDefault(); pkOpenPicker(PK.kid); return; }
   if (act === 'flip'){ pkFlip(Number(t.getAttribute('data-i')) || 0); return; }
   if (act === 'next'){ pkRevealNext(); return; }
   if (act === 'dex'){ pkOpenDex(PK.kid); return; }
