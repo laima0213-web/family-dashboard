@@ -2665,6 +2665,24 @@ body.pk-open{overflow:hidden}
 .pk-dex .pk-dup .bar{background:#EDE2CD}
 .pk-dex .pk-dup.ready{background:linear-gradient(135deg,#FFE58C,#FFB23C);color:#4A2200;
   box-shadow:0 0 0 2px #FFF3D0,0 8px 22px rgba(255,170,40,.4)}
+/* 🎁 보너스 티켓 막대를 팩 고르기(어두운 화면)에도 — 같은 부품, 어두운 배경용 색만 (2026-12-08) */
+.pk-extra .pk-miles{padding:8px 10px;border-radius:16px;gap:6px;
+  border:1.5px solid rgba(255,214,102,.34);background:rgba(255,214,102,.09)}
+.pk-extra .pk-mileline{color:#FFE9AF}
+.pk-extra .pk-mileline b{color:#FFD25A}
+.pk-extra .pk-mile.locked{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.22);color:#EDE8FF}
+.pk-extra .pk-mile.done{background:rgba(120,220,140,.16);border-color:rgba(150,230,170,.42);color:#D2F7D6}
+.pk-extra .pk-milenote{color:#D9D2F5}
+.pk-extra .pk-milenote.ready{color:#FFD25A}
+/* 짧은 화면(360×640 등)에서도 팩·가격(=티켓으로 바로 뽑기)이 다 보이게 — 여백과 안내 한 줄만 줄인다 */
+@media (max-height:719px){
+  .pk-lead{padding:4px 14px 6px;font-size:11.5px;line-height:1.35}
+  .pk-extra{gap:4px;padding:0 12px 6px}
+  .pk-extra .pk-miles{padding:5px 9px;gap:4px}
+  .pk-extra .pk-milenote{display:none}
+  .pk-extra .pk-dup{padding:7px 10px}
+  .pk-note{padding:3px 16px calc(8px + env(safe-area-inset-bottom))}
+}
 
 /* ---------- 도감 ---------- */
 .pk.pk-dex{background:linear-gradient(180deg,#FFFCF4 0%,#FBF3E4 100%);color:#3B2E22}
@@ -11074,6 +11092,8 @@ function pkClaimMile(m){
   });
   pkSound('win');
   try { if (typeof confetti === 'function') confetti(30); } catch(e){}
+  /* 방금 받은 티켓을 바로 쓸 수 있게 티켓 모드로 (팩 고르기가 '🎟️ 티켓 1장 (무료)'로 바뀐다) */
+  if (pkTickets(kid) > 0) PK.tkMode = true;
   var dex = document.getElementById('pkDex');
   if (dex && !dex.hidden) pkRenderDex();
   if (pkIsOpen()) pkRenderPicker();
@@ -11223,7 +11243,8 @@ function pkRenderPicker(){
   if (who) who.innerHTML = esc(pkKidName(kid)) + ' · 보유 <b>' + pts + 'P</b>'
     + (tk ? ' · 🎟️ <b>' + tk + '장</b>' : '');
   var extra = document.getElementById('pkExtra');
-  if (extra) extra.innerHTML = pkTicketBarHtml(kid) + pkDupHtml(kid);
+  /* 🎟️ 티켓 → 🎁 도감 달성 보너스 티켓 → ♻️ 여분 중복 (2026-12-08: 도감 화면과 같은 막대) */
+  if (extra) extra.innerHTML = pkTicketBarHtml(kid) + '<div class="pk-miles">' + pkMilesHtml(kid) + '</div>' + pkDupHtml(kid);
   var wrap = document.getElementById('pkPacks');
   if (!wrap) return;
   var useTk = !!(PK.tkMode && tk > 0);
