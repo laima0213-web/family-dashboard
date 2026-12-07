@@ -8330,7 +8330,7 @@ function studyWeekRowHtml(r, dow, editMode){
       + ' aria-pressed="' + (on ? 'true' : 'false') + '"'
       + ' aria-label="' + aT + ' · ' + DOW_NAME[d] + '요일 ' + (on ? '함' : '안 함') + '">' + (on ? '✓' : '') + '</button>';
   }).join('');
-  /* ✎·✕ 는 '✎ 편집'을 켰을 때만 — 평소엔 문제집 이름 칸을 넓게 쓴다 */
+  /* ✎·✕ 는 엄빠 인증 중이거나 '✎ 편집'을 켰을 때 — 그 외엔 문제집 이름 칸을 넓게 쓴다 */
   var tools = editMode
     ? '<button class="wkg-x ed" type="button" data-act="wkg-edit" data-s="' + aS + '" data-t="' + aT + '" aria-label="이름 수정">✎</button>'
       + '<button class="wkg-x" type="button" data-act="wkg-del" data-s="' + aS + '" data-t="' + aT + '" aria-label="이 문제집 지우기">✕</button>'
@@ -8349,7 +8349,7 @@ function studyWeekHtml(kid, sub){
         return '<span class="wkg-dh' + (d === dow ? ' tod' : '') + '">' + DOW_NAME[d] + '</span>';
       }).join('')
     + '</div>';
-  var body = rows.map(function(r){ return studyWeekRowHtml(r, dow, studyEditMode); }).join('');
+  var body = rows.map(function(r){ return studyWeekRowHtml(r, dow, studyEditMode || parentAuthed()); }).join('');
   var nums = DOW_KEYS.map(function(d){
     var n = 0;
     rows.forEach(function(r){ if (r.days[d]) n++; });
@@ -8383,7 +8383,7 @@ function studyWeekHtml(kid, sub){
     +     '<div class="st-add wk-addrow"><input id="wkInput" placeholder="새 문제집 이름 (예: 쎈오답 5-2)" aria-label="새 문제집 이름">'
     +       '<button class="st-plus" type="button" data-act="wk-add">＋ 추가</button></div>'
     +     '<div class="wk-hint2">' + (subName ? '<b>' + esc(subName) + '</b> 과목으로 ' : '') + '월~금에 넣어요 · 요일 칸을 톡 눌러 켜고 꺼요'
-    +       (studyEditMode ? ' · ✎로 이름 바꾸기, ✕로 지우기' : '') + '</div>'
+    +       ((studyEditMode || parentAuthed()) ? ' · ✎로 이름 바꾸기, ✕로 지우기' : '') + '</div>'
     +   '</div>'
     + '</div>';
 }
