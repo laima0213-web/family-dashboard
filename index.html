@@ -404,61 +404,67 @@ button{font:inherit;color:inherit}
 .st-tab-stat:active{transform:scale(.97)}
 .wk-subrow{display:flex;align-items:center;gap:3px;flex-wrap:wrap;margin:0 0 6px}
 .wk-who{flex:0 0 auto;font-size:10.5px;font-weight:900;color:#A99A86;white-space:nowrap;margin:0 2px 0 0}
-/* ---------- 📅 요일별 반복 — 문제집은 세로로, 월~일은 가로로 한 표 ---------- */
-.wkg-hd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin:0 0 5px;padding:0 5px}
-.wkg-dh{height:18px;display:flex;align-items:center;justify-content:center;border-radius:7px;
-  font-size:10.5px;font-weight:900;color:#A99A86;letter-spacing:-.2px;line-height:1}
-.wkg-dh.tod{background:#FFE9EF;color:#C4607F}
-.wkg-list{display:flex;flex-direction:column;gap:4px}
-.wkg-r{background:#FFFDF6;border:1px solid #F1E7D6;border-radius:11px;padding:3px 5px 4px;min-width:0}
-.wkg-r.editing{border-color:#E2CFF2;background:#FDFAFF}
-.wkg-top{display:flex;align-items:center;gap:4px;min-height:18px}
-.wkg-b{flex:0 0 auto;max-width:68px;font-size:9px;font-weight:900;border-radius:999px;padding:1px 6px;line-height:1.5;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.3px}
-.wkg-t{flex:1 1 auto;min-width:0;font-size:12px;font-weight:800;color:#5B4E42;letter-spacing:-.3px;
-  line-height:1.2;overflow-wrap:anywhere;padding:1px 0}
-.wkg-x{flex:0 0 auto;width:17px;height:17px;border:0;background:transparent;border-radius:6px;
-  font-size:10px;line-height:1;color:#CDBCAB;cursor:pointer;padding:0}
+/* ---------- 📅 요일별 반복 — 문제집 한 줄 표 (과목·문제집 | 월~일) ---------- */
+/* 문제집마다 한 줄: 왼쪽에 과목 알약 + 이름, 오른쪽에 월~일 7칸. 머리줄·합계줄과 같은 칸 폭을 쓴다. */
+.wkg-tbl{display:grid;
+  --wg-s:clamp(44px,11.6vw,50px);      /* 과목 알약 칸 */
+  --wg-d:clamp(21px,5.9vw,25px);       /* 요일 칸 (정사각) */
+  --wg-g:3px;
+  grid-template-columns:var(--wg-s) minmax(0,1fr) repeat(7,var(--wg-d));
+  column-gap:var(--wg-g);row-gap:4px;align-items:center;margin:0 0 1px}
+.wkg-hrow,.wkg-r,.wkg-top,.wkg-srow{display:contents}
+.wkg-hc{height:17px;display:flex;align-items:center;font-size:9.5px;font-weight:900;color:#A99A86;
+  letter-spacing:-.2px;line-height:1;padding:0 1px}
+.wkg-dh{width:100%;height:17px;display:flex;align-items:center;justify-content:center;border-radius:6px;
+  font-size:9.5px;font-weight:900;color:#A99A86;letter-spacing:-.2px;line-height:1}
+.wkg-dh.tod{background:#FFEFF2;color:#D95D7A}
+.wkg-hr{grid-column:1/-1;height:1px;background:#F2E8D8;margin:2px 0}
+.wkg-b{justify-self:start;max-width:100%;font-size:8px;font-weight:900;border-radius:999px;padding:1px 5px;
+  line-height:1.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.4px}
+.wkg-b.empty{visibility:hidden}
+.wkg-tc{display:flex;align-items:center;gap:1px;min-width:0}
+.wkg-t{flex:1 1 auto;min-width:0;font-size:11px;font-weight:800;color:#5B4E42;letter-spacing:-.4px;
+  line-height:1.18;overflow-wrap:anywhere;padding:1px 0;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wkg-x{flex:0 0 auto;width:15px;height:15px;border:0;background:transparent;border-radius:5px;
+  font-size:9.5px;line-height:1;color:#CDBCAB;cursor:pointer;padding:0}
 .wkg-x.ed{color:#B9A6D2}
 .wkg-x:active{background:#F4EEE3}
-.wkg-in{flex:1 1 auto;min-width:0;height:23px;border:1px solid #E2CFF2;border-radius:7px;padding:0 6px;
-  font-size:12px;font-family:inherit;color:var(--ink);background:#fff}
-.wkg-ok,.wkg-no{flex:0 0 auto;width:21px;height:21px;border-radius:7px;border:1px solid #CFE4D5;
-  background:#F1FAF3;color:#4E8F63;font-size:11px;font-weight:900;cursor:pointer;padding:0;line-height:1}
-.wkg-no{border-color:#EFD9DF;background:#FFF6F8;color:#C08A98}
-.wkg-cs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin-top:3px;padding:0 5px}
-.wkg-c{height:24px;min-width:0;border:1.5px solid #EDE4D5;background:#fff;border-radius:7px;padding:0;
-  font-size:11px;font-weight:900;color:#fff;line-height:1;cursor:pointer;
+.wkg-in{grid-column:2/8;min-width:0;width:100%;height:calc(var(--wg-d) + 1px);border:1px solid #E2CFF2;
+  border-radius:6px;padding:0 6px;font-size:11px;font-family:inherit;color:var(--ink);background:#fff}
+.wkg-ok,.wkg-no{width:calc(var(--wg-d) - 1px);height:calc(var(--wg-d) - 1px);border-radius:6px;
+  border:1px solid #CFE4D5;background:#F1FAF3;color:#4E8F63;font-size:10.5px;font-weight:900;
+  cursor:pointer;padding:0;line-height:1;justify-self:end}
+.wkg-ok{grid-column:8}
+.wkg-no{grid-column:9;border-color:#EFD9DF;background:#FFF6F8;color:#C08A98}
+.wkg-c{width:100%;height:var(--wg-d);min-width:0;border:1.4px solid #EDE4D5;background:#fff;border-radius:6px;
+  padding:0;font-size:11px;font-weight:900;color:#fff;line-height:1;cursor:pointer;
   display:flex;align-items:center;justify-content:center}
-.wkg-c.on{background:#5FA97A;border-color:#5FA97A;box-shadow:0 1px 4px rgba(95,169,122,.22)}
+.wkg-c.on{background:#5FA97A;border-color:#5FA97A;box-shadow:0 1px 3px rgba(95,169,122,.22)}
 .wkg-c.tod:not(.on){border-color:#F3D5DE;background:#FFF9FB}
-.wkg-c:active{transform:scale(.93)}
-.wkg-sum{margin-top:7px}
-.wkg-sl{font-size:10px;font-weight:900;color:#A99A86;margin:0 0 3px;padding:0 7px}
-.wkg-n{height:21px;display:flex;align-items:center;justify-content:center;border-radius:7px;
-  background:#F4F8F2;font-size:10.5px;font-weight:900;color:#6E9A7E;font-variant-numeric:tabular-nums;line-height:1}
+.wkg-c:active{transform:scale(.92)}
+.wkg-sl{grid-column:1/3;font-size:9.5px;font-weight:900;color:#A99A86;letter-spacing:-.2px;line-height:1;
+  padding:1px 1px 0}
+.wkg-n{width:100%;height:calc(var(--wg-d) - 2px);display:flex;align-items:center;justify-content:center;
+  border-radius:6px;background:#F4F8F2;font-size:9.5px;font-weight:900;color:#6E9A7E;
+  font-variant-numeric:tabular-nums;line-height:1}
 .wkg-n.tod{background:#EAF7EC;color:#3F7A57}
 .wkg-n.zero{background:#FBF8F2;color:#CFC2B0}
-.wkg-empty{font-size:12px;font-weight:800;color:var(--faint);text-align:center;padding:11px 6px;
-  background:#FFFCF6;border:1px dashed #EFE3D2;border-radius:12px}
+.wkg-empty{grid-column:1/-1;font-size:11.5px;font-weight:800;color:var(--faint);text-align:center;
+  padding:10px 6px;background:#FFFCF6;border:1px dashed #EFE3D2;border-radius:12px}
 .wk-hint2{margin:5px 0 0;font-size:10px;font-weight:800;color:#9A8E7D;line-height:1.35;padding:0 2px}
 .wk-hint2 b{color:#6E9A7E;font-weight:900}
 /* 요일별 반복 — 추가 박스(과목 태그 · 한 줄 입력) */
 .wk-addbox{margin-top:7px;padding:5px 6px;background:#FAFCF9;border:1px solid #E9F1EA;border-radius:12px}
 .wk-addbox .wk-subrow{margin:0 0 4px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
 .wk-addbox .wk-subrow::-webkit-scrollbar{display:none}
+.wk-addbox .wk-subrow>*{flex:0 0 auto;white-space:nowrap}
 .wk-addbox .chip{flex:0 0 auto}
 .wk-addbox .chip.none{border-style:dashed;color:#8B7A63}
 .wk-addrow{margin-top:0}
 .wk-addrow .st-plus{font-size:11.5px;padding:0 9px}
-@media (max-width:430px){
-  .wkg-cs{gap:2px;padding:0 3px}
-  .wkg-hd{gap:2px;padding:0 3px}
-  .wkg-c{height:22px;border-radius:6px}
-  .wkg-t{font-size:11.5px}
-  .wkg-b{max-width:60px;font-size:8.5px;padding:1px 5px}
-  .wkg-r{padding:2px 4px 3px}
-  .wkg-list{gap:3px}
+@media (max-width:374px){
+  .wkg-tbl{--wg-s:42px;--wg-d:22px;--wg-g:2px}
 }
 /* ---------- 📅 월간 공부 기록 — 진입 칩 ---------- */
 .st-mbtn{margin-left:2px;display:inline-flex;align-items:center;border:1px solid #E2CFF2;background:#FBF6FF;
@@ -1274,19 +1280,7 @@ button{font:inherit;color:inherit}
   .st-tab{height:17px;font-size:9.5px;gap:2px}
   .st-tab i{font-size:8px;padding:0 3px}
   .wk-subrow{gap:2px;margin-bottom:4px}
-  .wkg-hd{gap:2px;margin-bottom:4px;padding:0 3px}
-  .wkg-dh{height:16px;font-size:9.5px;border-radius:6px}
-  .wkg-list{gap:3px}
-  .wkg-cs{gap:2px;padding:0 3px}
-  .wkg-c{height:19px;border-radius:6px;font-size:10px}
-  .wkg-r{padding:2px 4px 3px;border-radius:9px}
-  .wkg-top{min-height:16px}
-  .wkg-t{font-size:10.5px}
-  .wkg-b{font-size:8px;padding:1px 4px;max-width:52px}
-  .wkg-x{width:15px;height:15px;font-size:9px}
-  .wkg-sum{margin-top:5px}
-  .wkg-sl{font-size:9px}
-  .wkg-n{height:18px;font-size:9.5px}
+  .wkg-dh{height:15px;font-size:9px}
   .wkg-empty{font-size:10.5px;padding:7px 6px}
   .wk-hint2{font-size:9px;margin-top:4px}
   .wk-addbox{padding:4px 5px;margin-top:4px}
@@ -1849,10 +1843,6 @@ button.av-ptgift{border:0;font-family:inherit;cursor:pointer}
   .st-tab{height:23px;font-size:11px;padding:0 2px;gap:2px}
   .st-tab i{font-size:9px;padding:0 3px}
   .wk-subrow{gap:2px;margin-bottom:5px}
-  .wkg-hd{gap:2px;margin-bottom:5px}
-  .wkg-dh{height:17px;font-size:10px}
-  .wkg-c{height:21px}
-  .wkg-t{font-size:11px}
   .wkg-empty{font-size:11.5px;padding:8px 5px}
 }
 
@@ -8316,25 +8306,22 @@ function studyChip(kind, id, name, on, actRename, actDel){
   }
   return '<button class="pchip" type="button" data-act="preset-use" data-id="' + esc(id) + '">' + esc(name) + '</button>';
 }
-/* 요일별 자동 반복 패널 — 문제집은 세로로, 월~일은 가로로 한 표에 (칸을 톡 누르면 켜고 꺼요) */
-function studyWeekRowHtml(r, dow){
+/* 요일별 자동 반복 표 — 문제집 하나가 한 줄: 왼쪽(과목 알약·이름) + 오른쪽 월~일 7칸
+   머리줄(과목|문제집|월~일)·문제집 줄·합계줄이 같은 칸 폭(grid)을 함께 써서 세로로 딱 맞는다 */
+function studyWeekRowHtml(r, dow, editMode){
   var st = areaStyle(r.subjectName);
-  var editing = (wkEditKey === r.key);
   var aS = esc(r.subjectName), aT = esc(r.text);
   var badge = r.subjectName
     ? '<span class="wkg-b" style="background:' + st.bg + ';color:' + st.ink + '" title="' + aS + '">' + aS + '</span>'
-    : '';
-  var top;
-  if (editing){
-    top = badge
+    : '<span class="wkg-b empty" aria-hidden="true">&nbsp;</span>';
+  if (wkEditKey === r.key){
+    /* 이름 고치는 중 — 칸 자리를 잠시 비우고 입력창을 넓게 (저장·취소는 오른쪽 끝) */
+    return '<div class="wkg-r editing"><div class="wkg-top">'
+      + badge
       + '<input class="wkg-in" data-wkin="' + aS + '" value="' + aT + '" aria-label="문제집 이름 수정">'
       + '<button class="wkg-ok" type="button" data-act="wkg-save" data-s="' + aS + '" data-t="' + aT + '" aria-label="저장">✓</button>'
-      + '<button class="wkg-no" type="button" data-act="wkg-cancel" aria-label="취소">✕</button>';
-  } else {
-    top = badge
-      + '<span class="wkg-t">' + aT + '</span>'
-      + '<button class="wkg-x ed" type="button" data-act="wkg-edit" data-s="' + aS + '" data-t="' + aT + '" aria-label="이름 수정">✎</button>'
-      + '<button class="wkg-x" type="button" data-act="wkg-del" data-s="' + aS + '" data-t="' + aT + '" aria-label="이 문제집 지우기">✕</button>';
+      + '<button class="wkg-no" type="button" data-act="wkg-cancel" aria-label="취소">✕</button>'
+      + '</div></div>';
   }
   var cells = DOW_KEYS.map(function(d){
     var on = !!r.days[d];
@@ -8343,22 +8330,34 @@ function studyWeekRowHtml(r, dow){
       + ' aria-pressed="' + (on ? 'true' : 'false') + '"'
       + ' aria-label="' + aT + ' · ' + DOW_NAME[d] + '요일 ' + (on ? '함' : '안 함') + '">' + (on ? '✓' : '') + '</button>';
   }).join('');
-  return '<div class="wkg-r' + (editing ? ' editing' : '') + '">'
-    +   '<div class="wkg-top">' + top + '</div>'
-    +   '<div class="wkg-cs">' + cells + '</div>'
+  /* ✎·✕ 는 '✎ 편집'을 켰을 때만 — 평소엔 문제집 이름 칸을 넓게 쓴다 */
+  var tools = editMode
+    ? '<button class="wkg-x ed" type="button" data-act="wkg-edit" data-s="' + aS + '" data-t="' + aT + '" aria-label="이름 수정">✎</button>'
+      + '<button class="wkg-x" type="button" data-act="wkg-del" data-s="' + aS + '" data-t="' + aT + '" aria-label="이 문제집 지우기">✕</button>'
+    : '';
+  return '<div class="wkg-r">'
+    +   '<div class="wkg-top">' + badge
+    +     '<span class="wkg-tc"><span class="wkg-t">' + aT + '</span>' + tools + '</span>'
+    +   '</div>'
+    +   cells
     + '</div>';
 }
 function studyWeekHtml(kid, sub){
   var dow = dowKey(), rows = studyWeekRows(kid);
-  var head = DOW_KEYS.map(function(d){
-    return '<span class="wkg-dh' + (d === dow ? ' tod' : '') + '">' + DOW_NAME[d] + '</span>';
-  }).join('');
-  var body = rows.map(function(r){ return studyWeekRowHtml(r, dow); }).join('');
+  var head = '<div class="wkg-hrow"><span class="wkg-hc">과목</span><span class="wkg-hc">문제집</span>'
+    + DOW_KEYS.map(function(d){
+        return '<span class="wkg-dh' + (d === dow ? ' tod' : '') + '">' + DOW_NAME[d] + '</span>';
+      }).join('')
+    + '</div>';
+  var body = rows.map(function(r){ return studyWeekRowHtml(r, dow, studyEditMode); }).join('');
   var nums = DOW_KEYS.map(function(d){
     var n = 0;
     rows.forEach(function(r){ if (r.days[d]) n++; });
     return '<span class="wkg-n' + (d === dow ? ' tod' : '') + (n ? '' : ' zero') + '">' + n + '</span>';
   }).join('');
+  var sum = rows
+    ? '<div class="wkg-hr"></div><div class="wkg-srow"><span class="wkg-sl">하루 몇 권?</span>' + nums + '</div>'
+    : '';
   /* 과목 태그 — 고른 태그가 없으면 첫 태그가 기본 선택 (새 문제집에 붙는 과목) */
   var activeSub = sub || studySubjects()[0] || null;
   var subChips = studySubjects().map(function(s){
@@ -8367,21 +8366,24 @@ function studyWeekHtml(kid, sub){
     }).join('')
     + '<button class="st-editbtn' + (studyEditMode ? ' on' : '') + '" type="button" data-act="study-editbtn"'
     +   ' aria-pressed="' + (studyEditMode ? 'true' : 'false') + '"'
-    +   ' aria-label="' + (studyEditMode ? '과목 태그 편집 끝내기' : '과목 태그 편집(엄마·아빠 PIN)') + '">'
+    +   ' aria-label="' + (studyEditMode ? '편집 끝내기' : '이름·과목 편집(엄마·아빠 PIN)') + '">'
     +   (studyEditMode ? '✓ 편집 끝' : '✎ 편집') + '</button>';
   var subName = activeSub ? activeSub.name : '';
   return '<div class="st-body wk-body">'
-    +   '<div class="wkg-hd">' + head + '</div>'
-    +   (rows ? '<div class="wkg-list">' + body + '</div>'
-             : '<div class="wkg-empty">아직 반복 문제집이 없어요 · 아래에서 한 줄 추가해 보세요</div>')
-    +   '<div class="wkg-sum"><div class="wkg-sl">하루 몇 권?</div><div class="wkg-cs">' + nums + '</div></div>'
+    +   '<div class="wkg-tbl">'
+    +     head
+    +     '<div class="wkg-hr"></div>'
+    +     (rows ? body : '<div class="wkg-empty">아직 반복 문제집이 없어요 · 아래에서 한 줄 추가해 보세요</div>')
+    +     sum
+    +   '</div>'
     +   '<div class="wk-addbox">'
     +     '<div class="wk-subrow" role="group" aria-label="과목 태그">' + subChips + '</div>'
     +     (studyEditMode ? '<div class="st-add"><input id="studySubInput" placeholder="새 태그 추가" aria-label="새 태그 추가">'
     +        '<button class="st-plus" type="button" data-act="study-sub-add">＋ 추가</button></div>' : '')
     +     '<div class="st-add wk-addrow"><input id="wkInput" placeholder="새 문제집 이름 (예: 쎈오답 5-2)" aria-label="새 문제집 이름">'
     +       '<button class="st-plus" type="button" data-act="wk-add">＋ 추가</button></div>'
-    +     '<div class="wk-hint2">' + (subName ? '<b>' + esc(subName) + '</b> 과목으로 ' : '') + '월~금에 넣어요 · 위 표에서 요일 칸을 톡 눌러 켜고 꺼요</div>'
+    +     '<div class="wk-hint2">' + (subName ? '<b>' + esc(subName) + '</b> 과목으로 ' : '') + '월~금에 넣어요 · 요일 칸을 톡 눌러 켜고 꺼요'
+    +       (studyEditMode ? ' · ✎로 이름 바꾸기, ✕로 지우기' : '') + '</div>'
     +   '</div>'
     + '</div>';
 }
