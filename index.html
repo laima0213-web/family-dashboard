@@ -404,40 +404,62 @@ button{font:inherit;color:inherit}
 .st-tab-stat:active{transform:scale(.97)}
 .wk-subrow{display:flex;align-items:center;gap:3px;flex-wrap:wrap;margin:0 0 6px}
 .wk-who{flex:0 0 auto;font-size:10.5px;font-weight:900;color:#A99A86;white-space:nowrap;margin:0 2px 0 0}
-.wk-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin:0 0 6px}
-.wk-day{height:29px;min-width:0;padding:0;border:1px solid #E7DCCB;background:#fff;border-radius:9px;line-height:1;
-  font-size:12px;font-weight:900;color:#8B7A63;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;gap:1px}
-.wk-day i{font-style:normal;font-size:8.5px;font-weight:900;color:#B48FCF;align-self:flex-start;margin-top:3px;line-height:1}
-.wk-day.tod{background:#F4FBF5;border-color:#CFE4D5;color:#4E8F63}
-.wk-day.on{background:#F1E7FB;border-color:#DBC4F2;color:#6B4A94;box-shadow:0 2px 6px rgba(123,90,166,.12)}
-.wk-day.on i{color:#7B5AA6}
-.wk-list{display:flex;flex-direction:column;gap:4px}
-.wk-row{display:flex;align-items:center;gap:6px;min-height:var(--rt-h);background:#FFFDF6;border:1px solid #F1E7D6;
-  border-radius:11px;padding:3px 7px}
-.wk-row .rtt{flex:1 1 auto;min-width:0;font-size:12.5px;font-weight:800;letter-spacing:-.3px;color:#5B4E42;
-  white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.3;padding:2px 0}
-.wk-row .rtx{margin-left:0;flex:0 0 auto}
-.wk-row.editing{gap:4px}
-.wk-row.editing .rt-in{flex:1 1 auto;min-width:0;height:calc(var(--rt-h) - 6px)}
-.wk-empty{font-size:12px;font-weight:800;color:var(--faint);text-align:center;padding:9px 6px;
+/* ---------- 📅 요일별 반복 — 문제집은 세로로, 월~일은 가로로 한 표 ---------- */
+.wkg-hd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin:0 0 5px;padding:0 5px}
+.wkg-dh{height:18px;display:flex;align-items:center;justify-content:center;border-radius:7px;
+  font-size:10.5px;font-weight:900;color:#A99A86;letter-spacing:-.2px;line-height:1}
+.wkg-dh.tod{background:#FFE9EF;color:#C4607F}
+.wkg-list{display:flex;flex-direction:column;gap:4px}
+.wkg-r{background:#FFFDF6;border:1px solid #F1E7D6;border-radius:11px;padding:3px 5px 4px;min-width:0}
+.wkg-r.editing{border-color:#E2CFF2;background:#FDFAFF}
+.wkg-top{display:flex;align-items:center;gap:4px;min-height:18px}
+.wkg-b{flex:0 0 auto;max-width:68px;font-size:9px;font-weight:900;border-radius:999px;padding:1px 6px;line-height:1.5;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.3px}
+.wkg-t{flex:1 1 auto;min-width:0;font-size:12px;font-weight:800;color:#5B4E42;letter-spacing:-.3px;
+  line-height:1.2;overflow-wrap:anywhere;padding:1px 0}
+.wkg-x{flex:0 0 auto;width:17px;height:17px;border:0;background:transparent;border-radius:6px;
+  font-size:10px;line-height:1;color:#CDBCAB;cursor:pointer;padding:0}
+.wkg-x.ed{color:#B9A6D2}
+.wkg-x:active{background:#F4EEE3}
+.wkg-in{flex:1 1 auto;min-width:0;height:23px;border:1px solid #E2CFF2;border-radius:7px;padding:0 6px;
+  font-size:12px;font-family:inherit;color:var(--ink);background:#fff}
+.wkg-ok,.wkg-no{flex:0 0 auto;width:21px;height:21px;border-radius:7px;border:1px solid #CFE4D5;
+  background:#F1FAF3;color:#4E8F63;font-size:11px;font-weight:900;cursor:pointer;padding:0;line-height:1}
+.wkg-no{border-color:#EFD9DF;background:#FFF6F8;color:#C08A98}
+.wkg-cs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin-top:3px;padding:0 5px}
+.wkg-c{height:24px;min-width:0;border:1.5px solid #EDE4D5;background:#fff;border-radius:7px;padding:0;
+  font-size:11px;font-weight:900;color:#fff;line-height:1;cursor:pointer;
+  display:flex;align-items:center;justify-content:center}
+.wkg-c.on{background:#5FA97A;border-color:#5FA97A;box-shadow:0 1px 4px rgba(95,169,122,.22)}
+.wkg-c.tod:not(.on){border-color:#F3D5DE;background:#FFF9FB}
+.wkg-c:active{transform:scale(.93)}
+.wkg-sum{margin-top:7px}
+.wkg-sl{font-size:10px;font-weight:900;color:#A99A86;margin:0 0 3px;padding:0 7px}
+.wkg-n{height:21px;display:flex;align-items:center;justify-content:center;border-radius:7px;
+  background:#F4F8F2;font-size:10.5px;font-weight:900;color:#6E9A7E;font-variant-numeric:tabular-nums;line-height:1}
+.wkg-n.tod{background:#EAF7EC;color:#3F7A57}
+.wkg-n.zero{background:#FBF8F2;color:#CFC2B0}
+.wkg-empty{font-size:12px;font-weight:800;color:var(--faint);text-align:center;padding:11px 6px;
   background:#FFFCF6;border:1px dashed #EFE3D2;border-radius:12px}
-.wk-picks{display:flex;align-items:center;gap:3px;flex-wrap:wrap;margin:6px 0 0}
-.wk-p{flex:0 0 auto;height:22px;border:1px solid #E7DCCB;background:#fff;border-radius:999px;padding:0 8px;
-  font-size:11px;font-weight:800;color:#8B7A63;cursor:pointer;white-space:nowrap}
-.wk-p.on{background:#EAF2FB;border-color:#CFE0F3;color:#4C7FA8}
-.wk-p.wk-pw{border-style:dashed;padding:0 7px}
-.wk-hint{margin-left:auto;font-size:10px;font-weight:900;color:#A99A86;white-space:nowrap}
-/* 요일별 반복 — 추가 박스(과목 태그 · 저장 요일 · 한 줄 입력) */
-.wk-addbox{margin-top:6px;padding:5px 6px;background:#FAFCF9;border:1px solid #E9F1EA;border-radius:12px}
+.wk-hint2{margin:5px 0 0;font-size:10px;font-weight:800;color:#9A8E7D;line-height:1.35;padding:0 2px}
+.wk-hint2 b{color:#6E9A7E;font-weight:900}
+/* 요일별 반복 — 추가 박스(과목 태그 · 한 줄 입력) */
+.wk-addbox{margin-top:7px;padding:5px 6px;background:#FAFCF9;border:1px solid #E9F1EA;border-radius:12px}
 .wk-addbox .wk-subrow{margin:0 0 4px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
 .wk-addbox .wk-subrow::-webkit-scrollbar{display:none}
 .wk-addbox .chip{flex:0 0 auto}
 .wk-addbox .chip.none{border-style:dashed;color:#8B7A63}
-.wk-addbox .wk-picks{margin:0 0 4px}
-.wk-plab{flex:0 0 auto;font-size:10px;font-weight:900;color:#A99A86;margin-right:2px;white-space:nowrap}
 .wk-addrow{margin-top:0}
 .wk-addrow .st-plus{font-size:11.5px;padding:0 9px}
+@media (max-width:430px){
+  .wkg-cs{gap:2px;padding:0 3px}
+  .wkg-hd{gap:2px;padding:0 3px}
+  .wkg-c{height:22px;border-radius:6px}
+  .wkg-t{font-size:11.5px}
+  .wkg-b{max-width:60px;font-size:8.5px;padding:1px 5px}
+  .wkg-r{padding:2px 4px 3px}
+  .wkg-list{gap:3px}
+}
 /* ---------- 📅 월간 공부 기록 — 진입 칩 ---------- */
 .st-mbtn{margin-left:2px;display:inline-flex;align-items:center;border:1px solid #E2CFF2;background:#FBF6FF;
   border-radius:999px;height:20px;padding:0 8px;font-size:10px;font-weight:900;color:#7B5AA6;cursor:pointer;
@@ -1252,20 +1274,23 @@ button{font:inherit;color:inherit}
   .st-tab{height:17px;font-size:9.5px;gap:2px}
   .st-tab i{font-size:8px;padding:0 3px}
   .wk-subrow{gap:2px;margin-bottom:4px}
-  .wk-days{gap:2px;margin-bottom:4px}
-  .wk-day{height:19px;font-size:10px;border-radius:7px}
-  .wk-day i{font-size:7.5px;margin-top:2px}
-  .wk-list{gap:3px}
-  .wk-row{padding:1px 6px;gap:5px;border-radius:9px}
-  .wk-row .rtt{font-size:11px}
-  .wk-empty{font-size:10.5px;padding:7px 6px}
-  .wk-picks{gap:2px;margin-top:4px}
-  .wk-p{height:16px;font-size:9.5px;padding:0 6px}
-  .wk-hint{font-size:8.5px}
+  .wkg-hd{gap:2px;margin-bottom:4px;padding:0 3px}
+  .wkg-dh{height:16px;font-size:9.5px;border-radius:6px}
+  .wkg-list{gap:3px}
+  .wkg-cs{gap:2px;padding:0 3px}
+  .wkg-c{height:19px;border-radius:6px;font-size:10px}
+  .wkg-r{padding:2px 4px 3px;border-radius:9px}
+  .wkg-top{min-height:16px}
+  .wkg-t{font-size:10.5px}
+  .wkg-b{font-size:8px;padding:1px 4px;max-width:52px}
+  .wkg-x{width:15px;height:15px;font-size:9px}
+  .wkg-sum{margin-top:5px}
+  .wkg-sl{font-size:9px}
+  .wkg-n{height:18px;font-size:9.5px}
+  .wkg-empty{font-size:10.5px;padding:7px 6px}
+  .wk-hint2{font-size:9px;margin-top:4px}
   .wk-addbox{padding:4px 5px;margin-top:4px}
   .wk-addbox .wk-subrow{margin-bottom:3px}
-  .wk-addbox .wk-picks{margin-bottom:3px}
-  .wk-plab{font-size:8.5px}
   .wk-addrow .st-plus{font-size:10px;padding:0 7px}
   /* 프로필·상세·달력·꾸미기 — 좁은 높이에 맞춰 축소 */
   .kids2{display:contents}
@@ -1824,15 +1849,11 @@ button.av-ptgift{border:0;font-family:inherit;cursor:pointer}
   .st-tab{height:23px;font-size:11px;padding:0 2px;gap:2px}
   .st-tab i{font-size:9px;padding:0 3px}
   .wk-subrow{gap:2px;margin-bottom:5px}
-  .wk-days{gap:2px;margin-bottom:5px}
-  .wk-day{height:27px;font-size:11.5px;border-radius:8px}
-  .wk-day i{font-size:8px;margin-top:2px}
-  .wk-row{padding:2px 6px;gap:5px}
-  .wk-row .rtt{font-size:12px}
-  .wk-empty{font-size:11.5px;padding:8px 5px}
-  .wk-picks{gap:2px}
-  .wk-p{height:21px;font-size:10.5px;padding:0 7px}
-  .wk-hint{font-size:9.5px}
+  .wkg-hd{gap:2px;margin-bottom:5px}
+  .wkg-dh{height:17px;font-size:10px}
+  .wkg-c{height:21px}
+  .wkg-t{font-size:11px}
+  .wkg-empty{font-size:11.5px;padding:8px 5px}
 }
 
 /* ===== v15: 자연 놀이터 + 상점/놀이터 분리 ===== */
@@ -8096,9 +8117,8 @@ function routineHistorySync(s){
    17-2-b. 요일별 자동 반복 — state.study.weekly[아이][요일]
    ============================================================ */
 var studyView = 'today';          // 기기별 화면: 'today' | 'week'
-var studyWeekSel = dowKey();      // 요일별 반복에서 보고 있는 요일
-var studyWeekPick = null;         // 저장할 요일 여러 개 고르기 (null이면 보고 있는 요일 하나)
-var wkEditId = null;              // 반복 항목 인라인 수정
+var wkEditKey = null;             // 요일별 반복 표에서 이름 수정 중인 줄 (과목 + \u0001 + 이름)
+var WK_WEEKDAYS = ['1','2','3','4','5'];   // 새로 추가할 때 기본 요일 = 월~금
 function studyWeekMap(kid){
   var w = (state && state.study && state.study.weekly) || {};
   return (w[kid] && typeof w[kid] === 'object') ? w[kid] : {};
@@ -8108,11 +8128,31 @@ function studyWeekList(kid, dow){
   return Array.isArray(m[dow]) ? m[dow] : [];
 }
 function studyWeekTodayCount(kid){ return studyWeekList(kid, dowKey()).length; }
-function dowView(){ return (DOW_KEYS.indexOf(studyWeekSel) > -1) ? studyWeekSel : dowKey(); }
-function studyWeekPicked(){
-  var out = DOW_KEYS.filter(function(k){ return studyWeekPick && studyWeekPick[k]; });
-  return out.length ? out : [dowView()];
+/* (과목, 이름)이 같은 문제집은 요일이 달라도 한 줄로 묶는다 — 월~일 중 하루라도 있으면 보인다 */
+function studyWeekRows(kid){
+  var rows = [], byKey = {};
+  DOW_KEYS.forEach(function(d){
+    studyWeekList(kid, d).forEach(function(w){
+      if (!w || typeof w.text !== 'string' || !w.text.trim()) return;
+      var sn = w.subjectName || '', key = sn + '\u0001' + w.text;
+      var r = byKey[key];
+      if (!r){ r = byKey[key] = { key: key, subjectName: sn, text: w.text, days: {}, n: 0, idx: rows.length }; rows.push(r); }
+      if (!r.days[d]){ r.days[d] = w.id; r.n++; }
+    });
+  });
+  /* 줄 순서 — 과목 태그 순서(수학·국어·…) → 그 밖은 이름순 (주간 흐름과 같은 결) */
+  var ord = {};
+  studySubjects().forEach(function(s, i){ ord[s.name] = i; });
+  rows.sort(function(a, b){
+    var ai = ord.hasOwnProperty(a.subjectName) ? ord[a.subjectName] : 99;
+    var bi = ord.hasOwnProperty(b.subjectName) ? ord[b.subjectName] : 99;
+    if (ai !== bi) return ai - bi;
+    var c = String(a.subjectName).localeCompare(String(b.subjectName), 'ko');
+    return c ? c : (a.idx - b.idx);
+  });
+  return rows;
 }
+function wkRowKey(subjectName, text){ return String(subjectName || '') + '\u0001' + String(text || ''); }
 /* 오늘 요일 계획을 오늘 목록에 자동으로 채운다 — 하루에 한 번만 채워서
    오늘 지운 항목이 새로고침·동기화 때 다시 살아나지 않게 한다 */
 function studyWeeklyApplyTo(s){
@@ -8170,6 +8210,82 @@ function studyWeekAdd(subjectName, text, days, kid){
   });
   return added;
 }
+/* 한 칸 켜기/끄기 — state.study.weekly[아이][요일] 에 (과목, 이름)을 넣거나 뺀다.
+   오늘 요일이면 📖 오늘 체크리스트도 바로 맞춘다 (오늘 자동 채우기가 다시 살리지 않게 날짜도 찍어 둔다) */
+function studyWeekToggle(kid, subjectName, text, d){
+  subjectName = String(subjectName || '');
+  text = String(text || '').trim();
+  if (!text || DOW_KEYS.indexOf(d) < 0) return false;
+  var on = false;
+  mutate(function(s){
+    var st = studyEnsure(s);
+    if (!st.weekly[kid] || typeof st.weekly[kid] !== 'object') st.weekly[kid] = {};
+    var list = (Array.isArray(st.weekly[kid][d]) ? st.weekly[kid][d] : []).slice();
+    var at = -1;
+    for (var i = 0; i < list.length; i++){
+      if ((list[i].subjectName || '') === subjectName && list[i].text === text){ at = i; break; }
+    }
+    if (at > -1){ list.splice(at, 1); on = false; }
+    else { list.push({ id: uid('sw'), subjectName: subjectName, text: text }); on = true; }
+    if (list.length) st.weekly[kid][d] = list; else delete st.weekly[kid][d];
+    if (d === dowKey()){
+      var cur = (st.items[kid] || []).slice();
+      var has = cur.some(function(x){ return (x.subjectName || '') === subjectName && x.text === text; });
+      if (on && !has){
+        cur.push({ id: uid('st'), subjectName: subjectName, text: text, done: false });
+        st.items[kid] = cur;
+      } else if (!on && has){
+        /* 아직 안 한 것만 뺀다 — 이미 끝낸 기록은 그대로 둔다 */
+        st.items[kid] = cur.filter(function(x){ return !((x.subjectName || '') === subjectName && x.text === text && !x.done); });
+      }
+    }
+    st.weeklyAppliedDate = todayKey();
+  });
+  return on;
+}
+/* 이름 바꾸기 — 그 문제집이 켜진 모든 요일에 같이 반영. 같은 요일에 새 이름이 이미 있으면 하나로 합친다 */
+function studyWeekRename(kid, subjectName, oldText, newText){
+  subjectName = String(subjectName || '');
+  oldText = String(oldText || '');
+  newText = String(newText || '').trim();
+  if (!newText || newText === oldText) return false;
+  mutate(function(s){
+    var st = studyEnsure(s);
+    var days = st.weekly[kid] || {};
+    Object.keys(days).forEach(function(d){
+      var list = (Array.isArray(days[d]) ? days[d] : []).slice(), at = -1;
+      list.forEach(function(x, i){ if ((x.subjectName || '') === subjectName && x.text === oldText) at = i; });
+      if (at < 0) return;
+      var dup = list.some(function(x, i){ return i !== at && (x.subjectName || '') === subjectName && x.text === newText; });
+      if (dup) list.splice(at, 1);
+      else list[at] = { id: list[at].id, subjectName: list[at].subjectName, text: newText };
+      if (list.length) st.weekly[kid][d] = list; else delete st.weekly[kid][d];
+    });
+    st.items[kid] = (st.items[kid] || []).map(function(x){
+      if ((x.subjectName || '') !== subjectName || x.text !== oldText) return x;
+      var o = {}; Object.keys(x).forEach(function(k){ o[k] = x[k]; }); o.text = newText; return o;
+    });
+  });
+  return true;
+}
+/* 지우기 — 월~일 어느 요일에 있든 그 (과목, 이름)을 모두 지운다 */
+function studyWeekRemove(kid, subjectName, text){
+  subjectName = String(subjectName || '');
+  text = String(text || '');
+  mutate(function(s){
+    var st = studyEnsure(s);
+    var days = st.weekly[kid] || {};
+    Object.keys(days).forEach(function(d){
+      var list = (Array.isArray(days[d]) ? days[d] : []).filter(function(x){
+        return !((x.subjectName || '') === subjectName && x.text === text);
+      });
+      if (list.length) st.weekly[kid][d] = list; else delete st.weekly[kid][d];
+    });
+    var its = (st.items[kid] || []);
+    var nxt = its.filter(function(x){ return !((x.subjectName || '') === subjectName && x.text === text && !x.done); });
+    if (nxt.length !== its.length) st.items[kid] = nxt;
+  });
+}
 function studyAdd(name, subjectName){
   var kid = studyKidId();
   name = String(name || '').trim();
@@ -8200,35 +8316,50 @@ function studyChip(kind, id, name, on, actRename, actDel){
   }
   return '<button class="pchip" type="button" data-act="preset-use" data-id="' + esc(id) + '">' + esc(name) + '</button>';
 }
-/* 요일별 자동 반복 패널 — 요일 탭 · 저장된 목록 · (과목 없음 기본) 추가 박스 */
+/* 요일별 자동 반복 패널 — 문제집은 세로로, 월~일은 가로로 한 표에 (칸을 톡 누르면 켜고 꺼요) */
+function studyWeekRowHtml(r, dow){
+  var st = areaStyle(r.subjectName);
+  var editing = (wkEditKey === r.key);
+  var aS = esc(r.subjectName), aT = esc(r.text);
+  var badge = r.subjectName
+    ? '<span class="wkg-b" style="background:' + st.bg + ';color:' + st.ink + '" title="' + aS + '">' + aS + '</span>'
+    : '';
+  var top;
+  if (editing){
+    top = badge
+      + '<input class="wkg-in" data-wkin="' + aS + '" value="' + aT + '" aria-label="문제집 이름 수정">'
+      + '<button class="wkg-ok" type="button" data-act="wkg-save" data-s="' + aS + '" data-t="' + aT + '" aria-label="저장">✓</button>'
+      + '<button class="wkg-no" type="button" data-act="wkg-cancel" aria-label="취소">✕</button>';
+  } else {
+    top = badge
+      + '<span class="wkg-t">' + aT + '</span>'
+      + '<button class="wkg-x ed" type="button" data-act="wkg-edit" data-s="' + aS + '" data-t="' + aT + '" aria-label="이름 수정">✎</button>'
+      + '<button class="wkg-x" type="button" data-act="wkg-del" data-s="' + aS + '" data-t="' + aT + '" aria-label="이 문제집 지우기">✕</button>';
+  }
+  var cells = DOW_KEYS.map(function(d){
+    var on = !!r.days[d];
+    return '<button class="wkg-c' + (on ? ' on' : '') + (d === dow ? ' tod' : '') + '" type="button"'
+      + ' data-act="wkg-cell" data-s="' + aS + '" data-t="' + aT + '" data-d="' + d + '"'
+      + ' aria-pressed="' + (on ? 'true' : 'false') + '"'
+      + ' aria-label="' + aT + ' · ' + DOW_NAME[d] + '요일 ' + (on ? '함' : '안 함') + '">' + (on ? '✓' : '') + '</button>';
+  }).join('');
+  return '<div class="wkg-r' + (editing ? ' editing' : '') + '">'
+    +   '<div class="wkg-top">' + top + '</div>'
+    +   '<div class="wkg-cs">' + cells + '</div>'
+    + '</div>';
+}
 function studyWeekHtml(kid, sub){
-  var sel = dowView(), dow = dowKey();
-  var counts = {};
-  DOW_KEYS.forEach(function(k){ counts[k] = studyWeekList(kid, k).length; });
-  var dayTabs = DOW_KEYS.map(function(k){
-    return '<button class="wk-day' + (sel === k ? ' on' : '') + (dow === k ? ' tod' : '') + '" type="button"'
-      + ' data-act="wk-day" data-d="' + k + '" aria-pressed="' + (sel === k ? 'true' : 'false') + '"'
-      + ' aria-label="' + DOW_NAME[k] + '요일 반복' + (counts[k] ? ' ' + counts[k] + '개' : '') + '">'
-      + '<b>' + DOW_NAME[k] + '</b>' + (counts[k] ? '<i>' + counts[k] + '</i>' : '') + '</button>';
+  var dow = dowKey(), rows = studyWeekRows(kid);
+  var head = DOW_KEYS.map(function(d){
+    return '<span class="wkg-dh' + (d === dow ? ' tod' : '') + '">' + DOW_NAME[d] + '</span>';
   }).join('');
-  var list = studyWeekList(kid, sel);
-  var rows = list.map(function(w){
-    if (wkEditId === w.id){
-      return '<div class="wk-row editing">'
-        + (w.subjectName ? '<span class="st-sub">' + esc(w.subjectName) + '</span>' : '')
-        + '<input class="sx-in rt-in" data-wkin="' + esc(w.id) + '" value="' + esc(w.text) + '" aria-label="반복할 문제집 이름">'
-        + '<button class="sx-ok" type="button" data-act="wk-save" data-id="' + esc(w.id) + '" aria-label="저장">✓</button>'
-        + '<button class="sx-no" type="button" data-act="wk-cancel" aria-label="취소">✕</button>'
-        + '</div>';
-    }
-    return '<div class="wk-row">'
-      + (w.subjectName ? '<span class="st-sub">' + esc(w.subjectName) + '</span>' : '')
-      + '<span class="rtt">' + esc(w.text) + '</span>'
-      + '<button class="rtx ed" type="button" data-act="wk-edit" data-id="' + esc(w.id) + '" aria-label="수정">✎</button>'
-      + '<button class="rtx" type="button" data-act="wk-del" data-id="' + esc(w.id) + '" aria-label="삭제">✕</button>'
-      + '</div>';
+  var body = rows.map(function(r){ return studyWeekRowHtml(r, dow); }).join('');
+  var nums = DOW_KEYS.map(function(d){
+    var n = 0;
+    rows.forEach(function(r){ if (r.days[d]) n++; });
+    return '<span class="wkg-n' + (d === dow ? ' tod' : '') + (n ? '' : ' zero') + '">' + n + '</span>';
   }).join('');
-  /* 과목 태그 — 요일별 반복은 과목 이름으로 묶는다. 고른 태그가 없으면 첫 태그(홈스터디)가 기본 선택 */
+  /* 과목 태그 — 고른 태그가 없으면 첫 태그가 기본 선택 (새 문제집에 붙는 과목) */
   var activeSub = sub || studySubjects()[0] || null;
   var subChips = studySubjects().map(function(s){
       var on = !!(activeSub && activeSub.id === s.id);
@@ -8238,26 +8369,19 @@ function studyWeekHtml(kid, sub){
     +   ' aria-pressed="' + (studyEditMode ? 'true' : 'false') + '"'
     +   ' aria-label="' + (studyEditMode ? '과목 태그 편집 끝내기' : '과목 태그 편집(엄마·아빠 PIN)') + '">'
     +   (studyEditMode ? '✓ 편집 끝' : '✎ 편집') + '</button>';
-  var picked = studyWeekPicked();
-  var wAll = ['1','2','3','4','5'].every(function(k){ return picked.indexOf(k) > -1; });
-  var pickChips = DOW_KEYS.map(function(k){
-    return '<button class="wk-p' + (picked.indexOf(k) > -1 ? ' on' : '') + '" type="button" data-act="wk-pick" data-d="' + k + '"'
-      + ' aria-pressed="' + (picked.indexOf(k) > -1 ? 'true' : 'false') + '">' + DOW_NAME[k] + '</button>';
-  }).join('')
-    + '<button class="wk-p wk-pw' + (wAll ? ' on' : '') + '" type="button" data-act="wk-pick-week" aria-pressed="' + (wAll ? 'true' : 'false') + '">평일</button>';
-  var wl = picked.map(function(k){ return DOW_NAME[k]; }).join('·');
-  var saveLab = (picked.length > 3 ? picked.length + '일' : wl) + ' 저장';
+  var subName = activeSub ? activeSub.name : '';
   return '<div class="st-body wk-body">'
-    +   '<div class="wk-days">' + dayTabs + '</div>'
-    +   (rows ? '<div class="wk-list">' + rows + '</div>'
-             : '<div class="wk-empty">' + DOW_NAME[sel] + '요일에 저장된 반복 문제집이 없어요</div>')
+    +   '<div class="wkg-hd">' + head + '</div>'
+    +   (rows ? '<div class="wkg-list">' + body + '</div>'
+             : '<div class="wkg-empty">아직 반복 문제집이 없어요 · 아래에서 한 줄 추가해 보세요</div>')
+    +   '<div class="wkg-sum"><div class="wkg-sl">하루 몇 권?</div><div class="wkg-cs">' + nums + '</div></div>'
     +   '<div class="wk-addbox">'
     +     '<div class="wk-subrow" role="group" aria-label="과목 태그">' + subChips + '</div>'
     +     (studyEditMode ? '<div class="st-add"><input id="studySubInput" placeholder="새 태그 추가" aria-label="새 태그 추가">'
     +        '<button class="st-plus" type="button" data-act="study-sub-add">＋ 추가</button></div>' : '')
-    +     '<div class="wk-picks"><span class="wk-plab">저장 요일</span>' + pickChips + '</div>'
-    +     '<div class="st-add wk-addrow"><input id="wkInput" placeholder="반복할 문제집 이름" aria-label="반복할 문제집 이름">'
-    +       '<button class="st-plus" type="button" data-act="wk-add">＋ ' + esc(saveLab) + '</button></div>'
+    +     '<div class="st-add wk-addrow"><input id="wkInput" placeholder="새 문제집 이름 (예: 쎈오답 5-2)" aria-label="새 문제집 이름">'
+    +       '<button class="st-plus" type="button" data-act="wk-add">＋ 추가</button></div>'
+    +     '<div class="wk-hint2">' + (subName ? '<b>' + esc(subName) + '</b> 과목으로 ' : '') + '월~금에 넣어요 · 위 표에서 요일 칸을 톡 눌러 켜고 꺼요</div>'
     +   '</div>'
     + '</div>';
 }
@@ -9830,43 +9954,32 @@ document.addEventListener('click', function(ev){
   /* 요일별 자동 반복 — 열어 보는 건 누구나, 추가·수정·삭제는 엄빠 전용(PIN) */
   if (act === 'st-view'){
     var vw = el.dataset.v === 'week' ? 'week' : 'today';
-    if (vw !== studyView){ studyView = vw; wkEditId = null; }
+    if (vw !== studyView){ studyView = vw; wkEditKey = null; }
     renderStudy(); return;
   }
-  if (act === 'wk-day'){
-    var dd = el.dataset.d;
-    if (DOW_KEYS.indexOf(dd) < 0) return;
-    studyWeekSel = dd; studyWeekPick = null; wkEditId = null;
-    renderStudy(); return;
-  }
-  if (act === 'wk-pick'){
-    var pd = el.dataset.d;
-    if (DOW_KEYS.indexOf(pd) < 0) return;
-    var curPick = studyWeekPicked(), wasOn = curPick.indexOf(pd) > -1;
-    studyWeekPick = {};
-    curPick.forEach(function(k){ if (k !== pd) studyWeekPick[k] = 1; });
-    if (!wasOn) studyWeekPick[pd] = 1;
-    renderStudy(); return;
-  }
-  if (act === 'wk-pick-week'){
-    var allW = ['1','2','3','4','5'], curW = studyWeekPicked();
-    var onW = allW.every(function(k){ return curW.indexOf(k) > -1; });
-    studyWeekPick = {};
-    if (!onW) allW.forEach(function(k){ studyWeekPick[k] = 1; });
-    renderStudy(); return;
+  if (act === 'wkg-cell'){
+    var wcS = el.dataset.s || '', wcT = el.dataset.t || '', wcD = el.dataset.d || '';
+    if (!wcT || DOW_KEYS.indexOf(wcD) < 0) return;
+    var wcKid = studyKidId();
+    studyParentOnly(function(){
+      var wcOn = studyWeekToggle(wcKid, wcS, wcT, wcD);
+      renderStudy();
+      toast(wcOn ? ('📅 ' + DOW_NAME[wcD] + '요일 ' + wcT + ' 켰어요')
+                 : ('📅 ' + DOW_NAME[wcD] + '요일 ' + wcT + ' 껐어요'), 1400);
+    });
+    return;
   }
   if (act === 'wk-add'){
     var wkSub = studySubject() || studySubjects()[0] || null;
     var wkIn = $('#wkInput');
     var wkText = ((wkIn && wkIn.value) || '').trim();    /* PIN 입력 중 다시 그려져도 입력값이 살아 있게 미리 잡아 둔다 */
-    var wkDays = studyWeekPicked().slice();
     var wkKid = studyKidId(), wkSubName = wkSub ? wkSub.name : '';
     studyParentOnly(function(){
       if (!wkText){ var wi = $('#wkInput'); if (wi) wi.focus(); return; }
-      var n = studyWeekAdd(wkSubName, wkText, wkDays, wkKid);
+      var n = studyWeekAdd(wkSubName, wkText, WK_WEEKDAYS.slice(), wkKid);
       renderStudy();
-      if (!n) toast('이미 저장된 반복 공부예요');
-      else toast('📅 ' + wkDays.map(function(k){ return DOW_NAME[k]; }).join('·') + '요일 반복에 넣었어요', 1800);
+      if (!n) toast('이미 표에 있는 문제집이에요');
+      else toast('📅 ' + wkText + ' · 월~금에 넣었어요', 1800);
       var wkNext = $('#wkInput'); if (wkNext) wkNext.focus();
     });
     return;
@@ -9876,54 +9989,43 @@ document.addEventListener('click', function(ev){
     var wkPid = el.dataset.id, wkKid2 = studyKidId();
     var wkPre = studyPresets(wkKid2, wkSub2.id).filter(function(x){ return x.id === wkPid; })[0];
     if (!wkPre) return;
-    var wkDays2 = studyWeekPicked().slice(), wkSubName2 = wkSub2.name, wkPreText = wkPre.name;
+    var wkSubName2 = wkSub2.name, wkPreText = wkPre.name;
     studyParentOnly(function(){
-      var n2 = studyWeekAdd(wkSubName2, wkPreText, wkDays2, wkKid2);
+      var n2 = studyWeekAdd(wkSubName2, wkPreText, WK_WEEKDAYS.slice(), wkKid2);
       renderStudy();
-      toast(n2 ? ('📅 ' + wkDays2.map(function(k){ return DOW_NAME[k]; }).join('·') + '요일에 ' + wkPreText + ' 넣었어요')
-               : '이미 저장된 반복 공부예요', 1800);
+      toast(n2 ? ('📅 ' + wkPreText + ' · 월~금에 넣었어요') : '이미 표에 있는 문제집이에요', 1800);
     });
     return;
   }
-  if (act === 'wk-edit'){
-    var wkEid = el.dataset.id;
-    studyParentOnly(function(){ wkEditId = wkEid; renderStudy(); focusEditInput('[data-wkin]'); });
+  if (act === 'wkg-edit'){
+    var weS = el.dataset.s || '', weT = el.dataset.t || '';
+    studyParentOnly(function(){ wkEditKey = wkRowKey(weS, weT); renderStudy(); focusEditInput('[data-wkin]'); });
     return;
   }
-  if (act === 'wk-cancel'){ wkEditId = null; renderStudy(); return; }
-  if (act === 'wk-save'){
-    var wkRowS = el.closest ? el.closest('.wk-row') : null;
-    var wkInpS = wkRowS ? wkRowS.querySelector('[data-wkin]') : null;
-    var wkV = ((wkInpS && wkInpS.value) || '').trim();
-    if (!wkV){ toast('반복할 공부 내용을 넣어 주세요'); if (wkInpS) wkInpS.focus(); return; }
-    var wkSid = el.dataset.id, wkSKid = studyKidId(), wkSDow = dowView();
+  if (act === 'wkg-cancel'){ wkEditKey = null; renderStudy(); return; }
+  if (act === 'wkg-save'){
+    var wsS = el.dataset.s || '', wsT = el.dataset.t || '';
+    var wsTop = el.closest ? el.closest('.wkg-top') : null;
+    var wsInp = wsTop ? wsTop.querySelector('[data-wkin]') : null;
+    var wsV = ((wsInp && wsInp.value) || '').trim();
+    if (!wsV){ toast('문제집 이름을 넣어 주세요'); if (wsInp) wsInp.focus(); return; }
+    var wsKid = studyKidId();
     studyParentOnly(function(){
-      mutate(function(s){
-        var st = studyEnsure(s);
-        if (!st.weekly[wkSKid] || typeof st.weekly[wkSKid] !== 'object') st.weekly[wkSKid] = {};
-        st.weekly[wkSKid][wkSDow] = (st.weekly[wkSKid][wkSDow] || []).map(function(x){
-          return x.id === wkSid ? { id: x.id, subjectName: x.subjectName, text: wkV } : x;
-        });
-        /* 오늘 목록에 같은 항목이 아직 안 끝났으면 같이 바꾼다 */
-        st.items[wkSKid] = (st.items[wkSKid] || []).map(function(x){
-          return (x.fromWeeklyId === wkSid && !x.done)
-            ? { id: x.id, subjectName: x.subjectName, text: wkV, done: false, fromWeeklyId: x.fromWeeklyId } : x;
-        });
-      });
-      wkEditId = null; renderStudy(); toast('✎ 반복 공부를 바꿨어요');
+      var wsOk = studyWeekRename(wsKid, wsS, wsT, wsV);
+      wkEditKey = null; renderStudy();
+      toast(wsOk ? '✎ 문제집 이름을 바꿨어요' : '이름이 그대로예요');
     });
     return;
   }
-  if (act === 'wk-del'){
-    var wkDid = el.dataset.id, wkDKid = studyKidId(), wkDDow = dowView();
+  if (act === 'wkg-del'){
+    var wdS = el.dataset.s || '', wdT = el.dataset.t || '', wdKid = studyKidId();
+    var wdRow = studyWeekRows(wdKid).filter(function(r){ return r.subjectName === wdS && r.text === wdT; })[0];
+    var wdDays = wdRow ? DOW_KEYS.filter(function(d){ return wdRow.days[d]; }).map(function(d){ return DOW_NAME[d]; }) : [];
     studyParentOnly(function(){
-      mutate(function(s){
-        var st = studyEnsure(s);
-        if (st.weekly[wkDKid] && st.weekly[wkDKid][wkDDow]){
-          st.weekly[wkDKid][wkDDow] = st.weekly[wkDKid][wkDDow].filter(function(x){ return x.id !== wkDid; });
-        }
-      });
-      wkEditId = null; renderStudy(); toast('반복 공부를 지웠어요');
+      var msg = '「' + wdT + '」을(를) ' + (wdDays.length ? wdDays.join('·') + '요일에서 ' : '') + '전부 지울까요?\n(오늘 체크리스트의 안 한 칸도 함께 빠져요)';
+      if (typeof window.confirm === 'function' && !window.confirm(msg)) return;
+      studyWeekRemove(wdKid, wdS, wdT);
+      wkEditKey = null; renderStudy(); toast('반복 문제집을 지웠어요');
     });
     return;
   }
@@ -10128,9 +10230,9 @@ document.addEventListener('keydown', function(ev){
   if (!t || !t.getAttribute || !t.getAttribute('data-wkin')) return;
   if (ev.key === 'Enter'){
     ev.preventDefault();
-    var b = document.querySelector('[data-act="wk-save"]'); if (b) b.click();
+    var b = document.querySelector('[data-act="wkg-save"]'); if (b) b.click();
   } else if (ev.key === 'Escape'){
-    ev.preventDefault(); wkEditId = null; renderStudy();
+    ev.preventDefault(); wkEditKey = null; renderStudy();
   }
 });
 
