@@ -4561,7 +4561,11 @@ function studyDone(id){
   return listOf(id,'evening').some(function(t){ return isWB(t) && t.done; });
 }
 function dayState(id, key){
-  if (key === todayKey()) return studyDone(id) ? 'done' : 'now';
+  if (key === todayKey()){
+    if (studyDone(id)) return 'done';
+    var dt = state.days[key];
+    return (dt && dt[id] === 'rest') ? 'rest' : 'now';   /* 오늘 🌿 쉬어가기 */
+  }
   var d = state.days[key];
   return d ? (d[id] || null) : null;
 }
@@ -4689,7 +4693,9 @@ function ensureDay(){
     if (prev){
       if (!s.days[prev]) s.days[prev] = {};
       KIDS.forEach(function(id){
-        if (!s.days[prev][id]) s.days[prev][id] = studyDone(id) ? 'done' : 'miss';
+        var was = s.days[prev][id];
+        /* 🌿 쉬어가기로 남긴 날은 그대로 두고, 그날 문제집을 실제로 풀었으면 ★ 로 고친다 */
+        if (!was || (was === 'rest' && studyDone(id))) s.days[prev][id] = studyDone(id) ? 'done' : 'miss';
       });
     }
     /* 생활 루틴도 전날 모습 그대로 routineHistory[prev] 에 남겨 두고 오늘로 넘어간다 */
@@ -8015,7 +8021,10 @@ function renderWeek(){
   var body = KIDS.map(function(id){
     var tds = dates.map(function(d){
       var k = ymd(d), cls = 'c-void', txt = '';
-      if (k === tk){ cls = 'c-today'; txt = studyDone(id) ? '✓' : '·'; }
+      if (k === tk){
+        if (dayState(id, k) === 'rest'){ cls = 'c-rest'; txt = '🌿'; }   /* 오늘 🌿 쉬어가기 */
+        else { cls = 'c-today'; txt = studyDone(id) ? '✓' : '·'; }
+      }
       else if (k > tk){ cls = 'c-void'; txt = ''; }
       else {
         var s = dayState(id,k);
@@ -10224,8 +10233,29 @@ document.addEventListener('click', function(ev){
     var ck = el.dataset.k, cm = el.dataset.m;
     var cname = FAMILY[cm] ? FAMILY[cm].name : cm;
     if (ck === todayKey()){
-      var onNow = toggleStudyToday(cm);
-      toast('📘 ' + cname + ' 오늘 문제집 ' + (onNow ? '완료 · 도장 켜짐 ★' : '해제 · 도장 꺼짐'));
+      /* 오늘 칸은 ·(미완료) → ★(완료) → 🌿(쉬어가기) → · 로 돈다 */
+      var tSt = dayState(cm, ck);
+      var hasWB = listOf(cm,'evening').some(function(t){ return isWB(t); });
+      if (tSt === 'rest'){
+        mutate(function(s){ if (s.days[ck]) delete s.days[ck][cm]; });
+        toast('📘 ' + cname + ' 오늘 쉬어가기 해제');
+      } else if (tSt === 'done'){
+        mutate(function(s){
+          ((s.kids[cm] || {}).evening || []).forEach(function(t){ if (isWB(t)) t.done = false; });
+          if (!s.days[ck]) s.days[ck] = {};
+          s.days[ck][cm] = 'rest';
+        });
+        toast('🌿 ' + cname + ' 오늘 쉬어가기 🌿');
+      } else if (!hasWB){
+        toast('📘 ' + cname + ' 오늘 문제집이 아직 없어요');
+        return;
+      } else {
+        mutate(function(s){
+          ((s.kids[cm] || {}).evening || []).forEach(function(t){ if (isWB(t)) t.done = true; });
+          if (s.days[ck]) delete s.days[ck][cm];
+        });
+        toast('📘 ' + cname + ' 오늘 문제집 완료 · 도장 켜짐 ★');
+      }
     } else {
       var nx = cycleDayState(cm, ck);
       toast('✎ ' + cleanMd(ck) + ' ' + cname + ' · ' + (nx === 'done' ? '완료 ★' : nx === 'miss' ? '밀림 ✕' : nx === 'rest' ? '쉬어가기 🌿' : '기록 지움'));
