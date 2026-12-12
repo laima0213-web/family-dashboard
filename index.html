@@ -1481,9 +1481,12 @@ button.st{padding:0}
   border:1px solid #D8E8F7;border-radius:12px;padding:6px 4px;margin-bottom:6px}
 .ml-tray svg{width:100%;height:30px;display:block}
 .ml-menu{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
-.ml-menu li{position:relative;padding-left:12px;font-size:13.5px;font-weight:800;color:#4E4136;
+.ml-menu li{position:relative;padding-left:1.15em;font-size:13.5px;font-weight:800;color:#4E4136;
   letter-spacing:-.3px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ml-menu li::before{content:"•";position:absolute;left:1px;color:#9CC7AC;font-weight:900}
+/* 초록 점은 글씨체·글씨크기와 무관한 CSS 원 — 폰트의 '•' 글자(넓고 큼)를 쓰지 않아
+   어떤 글씨체·확대 설정에서도 첫 글자와 절대 겹치지 않습니다 (em 이라 크기만 같이 커짐) */
+.ml-menu li::before{content:"";position:absolute;left:.12em;top:50%;width:.44em;height:.44em;
+  margin-top:-.22em;border-radius:50%;background:#9CC7AC}
 .ml-msg{font-size:12px;font-weight:800;color:#A2937F;background:#FFFCF4;border:1px dashed #EEE2D0;
   border-radius:11px;padding:12px 10px;text-align:center;line-height:1.5}
 .ml-msg small{display:block;font-size:10.5px;color:#BCAE9B;font-weight:700;margin-top:2px}
@@ -1808,7 +1811,7 @@ button.av-ptgift{border:0;font-family:inherit;cursor:pointer}
   .ml-now{height:19px;font-size:9px;padding:0 6px;border-radius:6px}
   .ml-tray{padding:3px 3px;gap:2px;margin-bottom:4px;border-radius:9px}
   .ml-tray svg{height:20px}
-  .ml-menu li{font-size:10.8px;line-height:1.45;padding-left:10px}
+  .ml-menu li{font-size:10.8px;line-height:1.45;padding-left:1.15em}
   .ml-msg{font-size:10.5px;padding:8px 6px;line-height:1.4}
   #meal{align-self:start}
   .ml-msg small{font-size:9px}
