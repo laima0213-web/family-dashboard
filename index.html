@@ -1577,6 +1577,46 @@ button.st{padding:0}
 .mo-badge.b-k2{background:#E6F5E9;color:#3F8F5A;border:1px solid #CFE9D6}
 .mo-badge.b-none{background:#F4F0E8;color:#A2937F;border:1px solid #EAE1D2}
 
+/* ---------- 👤 프로필 · 포인트 시트 (2026-12-14 — 옛 꾸미기·상점 화면은 숨김) ---------- */
+.pt-sheet{display:flex;flex-direction:column;gap:9px;padding-bottom:2px}
+.pt-hero{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#FBF7FF,#F1FBF5);
+  border:1px solid #ECE2F7;border-radius:18px;padding:11px 13px}
+.pt-hero-ava{width:68px;height:68px;flex:0 0 68px;border-radius:20px;display:grid;place-items:center;position:relative;
+  background:#fff;box-shadow:0 0 0 2px var(--ptring,#DCE7F3),0 4px 11px rgba(120,110,90,.13);overflow:hidden}
+.pt-hero-ava.none{background:linear-gradient(150deg,#F7F2FF,#F1FAF4);box-shadow:0 0 0 2px #E7DEF8}
+.pt-hero-ava.st1{--ptring:#D6EAD8;background:linear-gradient(160deg,#F7FCF6,#EFF8FF)}
+.pt-hero-ava.st2{--ptring:#AFD9F4;background:linear-gradient(160deg,#F0FAFF,#E4F0FF)}
+.pt-hero-ava.st3{--ptring:#6FD3F1;background:linear-gradient(160deg,#E8FAFF,#E6EFFF);
+  box-shadow:0 0 0 2px var(--ptring),0 0 12px rgba(110,210,245,.35)}
+.pt-hero-ava.st4{--ptring:#FFC93C;background:linear-gradient(160deg,#FFFAE3,#FFEFC7);
+  box-shadow:0 0 0 2px var(--ptring),0 0 14px rgba(255,200,70,.42)}
+.pt-hero-ava.pkav .pkav-img{width:100%;height:100%;object-fit:contain;display:block;padding:3px;
+  filter:drop-shadow(0 1px 2px rgba(70,60,90,.16))}
+.pt-hero-ava.pkav .pkav-img.pkav-fb{object-fit:cover;object-position:center 22%;padding:0;border-radius:inherit}
+.pt-hero-ava .pt-ini{font-size:25px;font-weight:900;color:#9C8FB6;letter-spacing:-1px;line-height:1}
+.pt-hero-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.pt-hero-txt b{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:16px;font-weight:900;color:#463C54;letter-spacing:-.5px}
+.pt-hero-txt small{font-size:11.5px;font-weight:800;color:#8C7DA8;letter-spacing:-.25px;line-height:1.35}
+.pt-hero-txt small.none{color:#A99FBE;font-weight:800}
+.pt-dex{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;border:1px solid #E2D8F6;
+  background:linear-gradient(100deg,#F6F1FF,#FFF3F7);border-radius:13px;padding:10px;font-size:12.5px;font-weight:900;
+  color:#6D57A8;letter-spacing:-.3px;cursor:pointer;font-family:inherit}
+.pt-dex:active{transform:scale(.985)}
+.pt-card{background:#fff;border:1px solid #EDE6F6;border-radius:16px;padding:12px 13px;display:flex;flex-direction:column;gap:9px}
+.pt-line{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.pt-big{font-size:20px;font-weight:900;color:#6D57A8;letter-spacing:-.7px;line-height:1}
+.pt-big em{font-style:normal;font-size:12px;font-weight:900;color:#8A72C0;margin-left:2px}
+.pt-adj{margin-left:auto;display:flex;gap:6px}
+.pt-adj button{height:33px;min-width:52px;border:1px solid #E0D6F4;background:#F8F4FF;border-radius:11px;
+  font-size:12.5px;font-weight:900;color:#6D57A8;cursor:pointer;font-family:inherit;letter-spacing:-.3px}
+.pt-adj button:active{transform:scale(.96)}
+.pt-adj button.minus{background:#fff;color:#8B7A63;border-color:#EDE4D8}
+.pt-note{font-size:11px;font-weight:800;color:#9C8EC0;line-height:1.45;letter-spacing:-.2px}
+.pt-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.pt-pin{border:0;background:transparent;padding:5px 4px;font-size:11.5px;font-weight:900;color:#8A72C0;
+  cursor:pointer;font-family:inherit;letter-spacing:-.2px}
+.pt-gift{border:1px solid #F6D9E4;background:#FFF1F6;color:#B4566F;border-radius:999px;padding:6px 10px;
+  font-size:11px;font-weight:900;cursor:pointer;font-family:inherit}
 /* ---------- 🛍️ 꾸미기 상점 ---------- */
 .av-ptbar{display:flex;align-items:center;gap:5px;flex-wrap:wrap;background:linear-gradient(100deg,#F4F1FE,#FFF2F7);
   border:1px solid #E7DEF8;border-radius:13px;padding:6px 9px;margin:1px 0 4px}
@@ -5522,7 +5562,7 @@ function applyPointBonus(kid, delta){
     }
   });
   toast(delta > 0
-    ? ('🎁 ' + nm + '에게 1P 선물을 보냈어요! 상점을 누르면 선물상자가 열려요')
+    ? ('🎁 ' + nm + '에게 1P 선물을 보냈어요! 프로필의 🎁 선물 도착! 을 누르면 선물상자가 열려요')
     : ('💎 ' + nm + ' 포인트를 1P 줄였어요'), delta > 0 ? 3400 : 2000);
   renderAvatarSheet(); renderKids();
 }
@@ -5884,7 +5924,7 @@ function p3Close(quiet){
   }
   if (kid && !quiet){
     var rem = giftPendAmt(kid);
-    if (rem > 0) toast('🎁 아직 선물상자가 ' + rem + '개 더 남아 있어요! 상점을 다시 눌러 열어 보세요', 3200);
+    if (rem > 0) toast('🎁 아직 선물상자가 ' + rem + '개 더 남아 있어요! 프로필의 🎁 선물 도착! 을 눌러 열어 보세요', 3200);
   }
   try { if (typeof avatarDraft !== 'undefined' && avatarDraft) renderAvatarSheet(); renderKids(); } catch(e){}
 }
@@ -7785,14 +7825,14 @@ function kidProfileHtml(id){
   var pkP = (typeof pkPartner === 'function') ? pkPartner(id) : '';   /* ⭐ 대표 파트너 포켓몬(있으면 그 얼굴을 쓴다) */
   var giftN = giftPendAmt(id);   /* 🎁 받지 않은 선물 — 있어도 상점 버튼은 그대로 남는다 */
   return '<div class="prof-top">'
-    + '<div class="prof-ava' + (pkP ? ' ' + pkAvaCls(pkP) : (hasP ? '' : ' none')) + '" data-act="av-open" data-m="' + id + '" data-kid="' + id + '" role="button" tabindex="0" title="' + (pkP ? '⭐ 대표 파트너 ' + esc((PK_INDEX[pkP] || {}).ko || '') + ' · ' : '') + '눌러서 꾸미기·상점 열기 (＋1P · －1P)" aria-label="' + esc(fam.name || id) + ' 꾸미기·상점 열기">'
+    + '<div class="prof-ava' + (pkP ? ' ' + pkAvaCls(pkP) : (hasP ? '' : ' none')) + '" data-act="av-open" data-m="' + id + '" data-kid="' + id + '" role="button" tabindex="0" title="' + (pkP ? '⭐ 대표 파트너 ' + esc((PK_INDEX[pkP] || {}).ko || '') + ' · ' : '') + '눌러서 포인트 · 대표 포켓몬 바꾸기 (＋1P · －1P)" aria-label="' + esc(fam.name || id) + ' 프로필 · 포인트 열기">'
     +   (pkP ? pkAvaHtml(id)
               : (hasP ? avatarFace(id)
-              : '<span class="pa-none"><b>' + esc(avInitial(id)) + '</b><small>옷 없음</small></span>'))
+              : '<span class="pa-none"><b>' + esc(avInitial(id)) + '</b><small>포켓몬</small></span>'))
     + '</div>'
     + '<div class="prof-id">'
     +   '<div class="prof-name">' + esc(fam.name || id) + gradeBadge(id)
-    +     '<span class="pt-badge" data-act="av-open" data-m="' + id + '" data-kid="' + id + '" role="button" tabindex="0" title="눌러서 포인트 주기 (＋1P · －1P) · 꾸미기·상점 열기">💎 ' + pointsOf(id) + 'P</span>'
+    +     '<span class="pt-badge" data-act="av-open" data-m="' + id + '" data-kid="' + id + '" role="button" tabindex="0" title="눌러서 포인트 주기 (＋1P · －1P)">💎 ' + pointsOf(id) + 'P</span>'
     +     pkPartnerBadge(id)
     +     (sAll ? '<span class="hfi">🙌</span>' : '') + '</div>'
     +   '<div class="prof-sub"><span class="pms' + (sAll ? ' on' : '') + '" title="오늘 📚 공부 체크리스트">'
@@ -9509,9 +9549,70 @@ function openCommuteSheet(){
 function closeCommuteSheet(){ var s = $('#sheet'); if (s) s.hidden = true; avatarDraft = null; resetParentAuth(); ppinClose(); avTell(); }
 
 /* ---------- 캐릭터 꾸미기 시트 ---------- */
-var avatarDraft = null;          // { kid, av:{preset,bg,deco} }
+var avatarDraft = null;          // { kid, av:{preset,bg,deco} } · 포인트 시트에서는 { kid, point:true }
 var avatarTab = 'preset';
+/* 2026-12-14 은혜님 요청 — 프로필 캐릭터·💎 P 배지를 누르면 옛 '꾸미기 · 상점'(소녀 아바타 프리뷰,
+   보유한 아이템, 내 도감 /130, 캐릭터·가구·소품·벽·테마·동물·꾸미기·배경 색 탭) 대신
+   '프로필 · 포인트' 시트만 연다(대표 포켓몬 + 도감에서 바꾸기 + 💎 보유 P ＋1P·－1P + 부모 PIN 변경).
+   · 아이들 기록 보호 — state.shop / state.pkmn 데이터는 읽기만 하고 하나도 지우지 않는다
+   · 옛 상점 렌더링(openAvatarSheetShop · renderAvatarSheet 본문)과 상점 코드는 그대로 보존했다
+   · 상점을 다시 꺼낼 때 이 값을 false 로 바꾸면 옛 시트가 그대로 돌아온다 */
+var SHOP_SHEET_HIDDEN = true;
 function openAvatarSheet(id, shopOnly){
+  if (!id) return;
+  if (SHOP_SHEET_HIDDEN){ openPointSheet(id); return; }
+  openAvatarSheetShop(id, shopOnly);
+}
+function openPointSheet(id){
+  if (!id) return;
+  avatarDraft = { kid: id, point: true };
+  setText('#sheetTitle', '프로필 · 포인트');
+  renderPointSheet();
+  var sh = $('#sheet'); if (sh) sh.hidden = false;
+  var shc = $('#sheet .sheet-card'); if (shc) shc.setAttribute('aria-label', '프로필과 포인트');
+  avTell();
+}
+/* 프로필 · 포인트 — 대표 포켓몬(📖 도감에서 바꾸기) + 💎 보유 P(＋1P · －1P) + 🔒 부모 PIN 변경 */
+function renderPointSheet(){
+  var body = $('#sheetBody'); if (!body || !avatarDraft) return;
+  var kid = avatarDraft.kid, pts = pointsOf(kid), nm = (FAMILY[kid] || {}).name || '';
+  var pkP = (typeof pkPartner === 'function') ? pkPartner(kid) : '';
+  var info = pkP ? (PK_INDEX[pkP] || null) : null;
+  var giftN = giftPendAmt(kid);
+  /* 대표 포켓몬이 없으면 임의로 채우지 않는다 — 이니셜 + 안내만(2026-12-14 은혜님 "봄이는 안해놨으니 아무것도 넣지말구") */
+  var hero = (pkP && info)
+    ? '<div class="pt-hero">'
+      + '<span class="pt-hero-ava ' + pkAvaCls(pkP) + '">' + pkAvaHtml(kid) + '</span>'
+      + '<div class="pt-hero-txt"><b>' + esc(nm) + gradeBadge(kid) + '</b>'
+      +   '<small>⭐ 대표 포켓몬 · ' + esc(info.ko || '') + (info.star ? ' ' + pkStarStr(info.star) : '') + '</small>'
+      + '</div></div>'
+    : '<div class="pt-hero">'
+      + '<span class="pt-hero-ava none"><span class="pt-ini">' + esc(avInitial(kid)) + '</span></span>'
+      + '<div class="pt-hero-txt"><b>' + esc(nm) + gradeBadge(kid) + '</b>'
+      +   '<small class="none">아직 대표 포켓몬이 없어요</small>'
+      + '</div></div>';
+  body.innerHTML =
+      '<div class="pt-sheet">'
+    + hero
+    + '<button class="pt-dex" type="button" data-act="pt-dex">📖 ' + (pkP ? '도감에서 대표 포켓몬 바꾸기' : '카드 도감에서 고르기') + '</button>'
+    + '<div class="pt-card">'
+    +   '<div class="pt-line"><span class="pt-big">💎 보유 ' + pts + '<em>P</em></span>'
+    +     '<span class="pt-adj">'
+    +       '<button type="button" class="plus" data-act="pt-bonus" data-d="1" title="엄마·아빠 PIN을 눌러야 선물할 수 있어요">＋1P</button>'
+    +       '<button type="button" class="minus" data-act="pt-bonus" data-d="-1" title="엄마·아빠 PIN을 눌러야 조정할 수 있어요">－1P</button>'
+    +     '</span></div>'
+    +   '<div class="pt-note">공부를 ✓ 완료한 날마다 하루 +1P씩 쌓여요!</div>'
+    +   (giftN > 0
+        ? '<div class="pt-line"><button type="button" class="pt-gift" data-act="gift-open">🎁 선물 도착! +' + giftN + 'P</button>'
+          + '<span class="pt-note">눌러서 선물상자를 열어요</span></div>'
+        : '')
+    +   '<div class="pt-foot"><button type="button" class="pt-pin" data-act="pt-parent">🔒 부모 PIN 변경</button>'
+    +     '<span class="pt-note">＋1P · －1P는 부모만</span></div>'
+    + '</div>'
+    + '</div>';
+}
+/* 옛 '꾸미기 · 상점' 시트 — 화면에서는 더 이상 열리지 않는다(코드·데이터 보존, 복구용) */
+function openAvatarSheetShop(id, shopOnly){
   if (!id) return;
   avatarDraft = { kid: id, av: avRec(id), pick: false };
   avatarTab = 'preset';
@@ -9539,6 +9640,7 @@ var AV_MYR_TABS = [ ['furn', '🛋️ 가구'], ['prop', '🧸 소품'], ['wall'
 function avIsMyrTab(t){ for (var i = 0; i < AV_MYR_TABS.length; i++) if (AV_MYR_TABS[i][0] === t) return true; return false; }
 function renderAvatarSheet(){
   var body = $('#sheetBody'); if (!body || !avatarDraft) return;
+  if (avatarDraft.point){ renderPointSheet(); return; }   /* 12-14 프로필 · 포인트 시트 */
   var av = avatarDraft.av, kid = avatarDraft.kid;
   var pts = pointsOf(kid), nm = (FAMILY[kid] || {}).name || '';
   /* 2026-11-27 은혜님 요청 — ✨ 꾸미기·🎨 배경 색을 맨 뒤로: 🧒 캐릭터 · 가구 · 소품 · 벽·테마 · 동물 · 꾸미기 · 배경 색 */
@@ -9727,6 +9829,10 @@ document.addEventListener('click', function(ev){
        — 부모 PIN 없이 아이가 확인 창만 거치고 직접 취소(1P 환불)한다 */
     if (!window.confirm(rMsg)) return;
     avRefund(rKid, rKind, rKey);
+    return;
+  }
+  if (act === 'pt-dex'){                      /* 📖 도감에서 대표 포켓몬 바꾸기 — 도감을 그대로 띄운다 */
+    if (avatarDraft && avatarDraft.kid && typeof pkOpenDex === 'function') pkOpenDex(avatarDraft.kid);
     return;
   }
   if (act === 'pt-bonus'){
@@ -11826,6 +11932,7 @@ function pkSetPartner(key){
   if (typeof renderKids === 'function') renderKids();
   pkRenderCard();
   pkRenderDex();
+  if (typeof avatarDraft !== 'undefined' && avatarDraft && avatarDraft.point) renderPointSheet();   /* 시트의 대표 포켓몬도 바로 바뀐다 */
   if (typeof toast === 'function') toast(next ? '⭐ ' + pkInfo(key).ko + '를 대표 파트너로 정했어요!' : '대표 파트너를 해제했어요', 2200);
 }
 function pkGiftYes(){
@@ -16391,13 +16498,13 @@ document.addEventListener('click', function(ev){
   var shop = t.closest('#pgdShop');
   if (shop){
     var k1 = PG.kid; pgClose();
-    try { if (typeof openAvatarSheet === 'function') openAvatarSheet(k1); } catch(e){}
+    try { if (typeof openAvatarSheetShop === 'function') openAvatarSheetShop(k1); else if (typeof openAvatarSheet === 'function') openAvatarSheet(k1); } catch(e){}
     return;
   }
   var bshop = t.closest('#pgdBldShop');
   if (bshop){
     var k2 = PG.kid; pgClose();
-    try { if (typeof openAvatarSheet === 'function'){ openAvatarSheet(k2); if (typeof avatarTab !== 'undefined') avatarTab = 'build'; if (typeof renderAvatarSheet === 'function') renderAvatarSheet(); } } catch(e){}
+    try { if (typeof openAvatarSheetShop === 'function'){ openAvatarSheetShop(k2); if (typeof avatarTab !== 'undefined') avatarTab = 'build'; if (typeof renderAvatarSheet === 'function') renderAvatarSheet(); } else if (typeof openAvatarSheet === 'function'){ openAvatarSheet(k2); } } catch(e){}
     return;
   }
   if (t.closest('#pgZoomIn')){ PG.autoCam = false; PG.Sgoal = clamp(PG.Sgoal * 1.22, 4, 62); return; }
