@@ -981,6 +981,9 @@ button{font:inherit;color:inherit}
 .rb-ico{width:31px;height:31px;flex:0 0 31px;border-radius:9px;background:#fff;border:1px solid #F0E2DA;
   display:grid;place-items:center;overflow:hidden}
 .rb-ico .avface{width:100%;height:100%;object-fit:cover;display:block}
+.rb-ico .pkav-img{width:100%;height:100%;object-fit:contain;display:block;padding:1px}
+.rb-ico .pkav-img.pkav-fb{object-fit:cover;object-position:center 22%;padding:0}
+.rb-ico .pkav-ini{font-size:12px;font-weight:900;color:#8C7DA8;line-height:1}
 .rb-ico.on{font-size:17px}
 .rb-txt{display:flex;flex-direction:column;min-width:0}
 .rb-txt b{font-size:15.5px;font-weight:900;color:#B26A5E;letter-spacing:-.3px;line-height:1.25}
@@ -7715,7 +7718,8 @@ function avatarFace(idOrAv){
 function remainBoxHtml(remain, total, kid){
   var id = kid || activeKid();
   var done = total > 0 && remain <= 0;
-  var ico = done ? '💖' : (avHasPreset(id) ? avatarFace(id) : '<span class="rb-emo">🌟</span>');
+  var pkP = (!done && typeof pkPartner === 'function') ? pkPartner(id) : '';   /* ⭐ 대표 파트너가 있으면 응원 박스에도 그 얼굴 */
+  var ico = done ? '💖' : (pkP ? pkAvaHtml(id) : (avHasPreset(id) ? avatarFace(id) : '<span class="rb-emo">🌟</span>'));
   var big, small;
   if (total === 0){ big = '0개 등록됨'; small = '하나씩 추가해 볼까요?'; }
   else if (done){ big = '모두 완료했어요!'; small = '다 했어요 🙌'; }
