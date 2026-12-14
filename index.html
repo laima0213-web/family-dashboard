@@ -7759,7 +7759,7 @@ function remainBoxHtml(remain, total, kid){
   var id = kid || activeKid();
   var done = total > 0 && remain <= 0;
   var pkP = (!done && typeof pkPartner === 'function') ? pkPartner(id) : '';   /* ⭐ 대표 파트너가 있으면 응원 박스에도 그 얼굴 */
-  var ico = done ? '💖' : (pkP ? pkAvaHtml(id) : (avHasPreset(id) ? avatarFace(id) : '<span class="rb-emo">🌟</span>'));
+  var ico = done ? '💖' : (pkP ? pkAvaHtml(id) : (avFaceOk(id) ? avatarFace(id) : '<span class="rb-emo">🌟</span>'));
   var big, small;
   if (total === 0){ big = '0개 등록됨'; small = '하나씩 추가해 볼까요?'; }
   else if (done){ big = '모두 완료했어요!'; small = '다 했어요 🙌'; }
@@ -7821,7 +7821,7 @@ function kidProfileHtml(id){
   var fam = FAMILY[id] || {};
   var its = studyItems(id), sDoneN = its.filter(function(x){ return x.done; }).length, sAll = studyDone(id);
   var wk = weekDone(id), st = streakOf(id);
-  var hasP = avHasPreset(id);
+  var hasP = avFaceOk(id);
   var pkP = (typeof pkPartner === 'function') ? pkPartner(id) : '';   /* ⭐ 대표 파트너 포켓몬(있으면 그 얼굴을 쓴다) */
   var giftN = giftPendAmt(id);   /* 🎁 받지 않은 선물 — 있어도 상점 버튼은 그대로 남는다 */
   return '<div class="prof-top">'
@@ -7856,7 +7856,7 @@ function renderKidDetail(){
   if (!prefs.kidOpen){ el.hidden = true; el.innerHTML = ''; return; }
   el.hidden = false;
   var hf = studyDone(id) ? '📘🙌' : '';
-  var hasPk = avHasPreset(id);
+  var hasPk = avFaceOk(id);
   var pkPk = (typeof pkPartner === 'function') ? pkPartner(id) : '';   /* ⭐ 오늘의 기록 헤더도 같은 파트너 얼굴 */
   el.innerHTML =
       '<div class="kd-top">'
@@ -9558,6 +9558,11 @@ var avatarTab = 'preset';
    · 옛 상점 렌더링(openAvatarSheetShop · renderAvatarSheet 본문)과 상점 코드는 그대로 보존했다
    · 상점을 다시 꺼낼 때 이 값을 false 로 바꾸면 옛 시트가 그대로 돌아온다 */
 var SHOP_SHEET_HIDDEN = true;
+/* 2026-12-14 — 옛 상점 시트를 화면에서 숨긴 뒤로는 옛 소녀 캐릭터 일러스트(state.shop/avatars 의 preset)를
+   프로필 얼굴로 쓰지 않는다. 대표 포켓몬이 없는 아이는 이니셜 + 빈 점선 칸만 보인다.
+   · 데이터(state.avatars · state.shop)는 읽기만 하고 하나도 지우거나 바꾸지 않는다
+   · 상점을 다시 꺼낼 때 SHOP_SHEET_HIDDEN 을 false 로 바꾸면 옛 얼굴도 그대로 돌아온다 */
+function avFaceOk(kid){ return !SHOP_SHEET_HIDDEN && avHasPreset(kid); }
 function openAvatarSheet(id, shopOnly){
   if (!id) return;
   if (SHOP_SHEET_HIDDEN){ openPointSheet(id); return; }
