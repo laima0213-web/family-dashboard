@@ -5072,6 +5072,7 @@ function swOpenEditor(id){
   swSheetKid = id || swKid;
   renderSwSheet();
   var sh = $('#swSheet'); if (sh) sh.hidden = false;
+  avTell();
 }
 function renderSwSheet(){
   var el = $('#swBody'); if (!el) return;
@@ -5093,6 +5094,7 @@ function renderSwSheet(){
 function swCloseEditor(){
   swSheetKid = '';
   var sh = $('#swSheet'); if (sh) sh.hidden = true;
+  avTell();
 }
 function swSave(){
   if (!state || !swSheetKid) return;
@@ -5387,10 +5389,12 @@ function ppinOpen(mode, after){
   e.box.hidden = false;
   if (e.msg) e.msg.textContent = '';
   ppinText(); ppinPaint();
+  avTell();
 }
 function ppinClose(){
   var e = ppinEls(); if (e.box) e.box.hidden = true;
   ppinState = { mode:'unlock', entry:'', first:'', after:null };
+  avTell();
 }
 function ppinShake(){
   var c = $('#ppinCard'); if (!c) return;
@@ -8566,10 +8570,12 @@ function smOpenModal(){
   renderStudyMonth();
   var box = $('#sm'); if (box) box.hidden = false;
   var card = $('#smCard'); if (card) card.scrollTop = 0;
+  avTell();
 }
 function smCloseModal(){
   smOpen = false;
   var box = $('#sm'); if (box) box.hidden = true;
+  avTell();
 }
 function smShiftMonth(delta){
   var ym = smMon || monthKeyOf();
@@ -9474,8 +9480,9 @@ function openCommuteSheet(){
       +   '<button class="btn primary" type="button" data-act="commute-custom">알리기</button></div>';
   }
   var sh = $('#sheet'); if (sh) sh.hidden = false;
+  avTell();
 }
-function closeCommuteSheet(){ var s = $('#sheet'); if (s) s.hidden = true; avatarDraft = null; resetParentAuth(); ppinClose(); }
+function closeCommuteSheet(){ var s = $('#sheet'); if (s) s.hidden = true; avatarDraft = null; resetParentAuth(); ppinClose(); avTell(); }
 
 /* ---------- 캐릭터 꾸미기 시트 ---------- */
 var avatarDraft = null;          // { kid, av:{preset,bg,deco} }
@@ -9488,6 +9495,7 @@ function openAvatarSheet(id, shopOnly){
   renderAvatarSheet();
   var sh = $('#sheet'); if (sh) sh.hidden = false;
   var shc = $('#sheet .sheet-card'); if (shc) shc.setAttribute('aria-label', '캐릭터 꾸미기와 상점');
+  avTell();
   avOwnFilter = 'all';
   codexSetsOpen = true;
   /* 📖 도감 세트 · 🔥 연속 공부 보상부터 정산 — 상점을 여는 순간 새 선물이 함께 도착한다 */
@@ -11223,6 +11231,7 @@ function pkShow(id){
     if (dex) dex.hidden = (id !== 'pkDex');
   }
   document.body.classList.add('pk-open');
+  avTell();
 }
 function pkHideAll(){
   ['pkPack', 'pkRip', 'pkReveal', 'pkDex', 'pkCard', 'pkGift'].forEach(function(x){
@@ -11232,6 +11241,7 @@ function pkHideAll(){
   PK.stage = '';
   PK.tearing = false;
   PK.giftList = []; PK.giftIdx = 0;
+  avTell();
 }
 
 /* ---------- 폰 뒤로가기 → 윤봄패밀리 홈 (popstate, 2026-12-06) ----------
@@ -11674,6 +11684,7 @@ function pkCloseCard(){
   if (c) c.hidden = true;
   var dex = document.getElementById('pkDex');
   if (!dex || dex.hidden) pkHideAll();
+  avTell();
 }
 function pkOpenCard(key){
   var info = pkInfo(key); if (!info) return;
@@ -11992,6 +12003,59 @@ document.addEventListener('click', function(ev){
   if (act === 'gift-close'){ pkGiftClose(false); return; }
 });
 
+
+/* ---------- 비서실(인앱 뷰어) 안에서의 뒤로가기 (2026-12-14) ----------
+   · 비서실은 history 칸을 대신 쌓고, 뒤로가기를 { type:'av_back' } 으로 넘겨 줍니다.
+   · 이 앱은 지금 열려 있는 것(카드·포켓몬·선물상자·PIN·시트·학습 달력·놀이터·마이홈)이
+     있는지 { type:'av_sub', active } 로 알려 주고, av_back 이 오면 위에 것부터 하나씩 닫습니다.
+   · 단독 실행에서는 위의 PK_HIST(popstate)가 그대로 동작하고 이 블록은 쉽니다. */
+var AV_IFRAME = (function(){ try { return window.top !== window.self; } catch(e){ return true; } })();
+function avVis(id){ var el = document.getElementById(id); return !!el && !el.hidden; }
+function avP3Box(){ var el = document.getElementById('p3'); return !!el && el.classList.contains('on'); }
+
+/* 아래(바닥) → 위(맨 위) 순서로 지금 열려 있는 층을 모은다 */
+function avLayers(){
+  var L = [];
+  if (avVis('myr')) L.push(function(){ try { window.__myhome.close(); } catch(e){} });
+  if (avVis('pg')) L.push(function(){ try { window.__pg.close(); } catch(e){} });
+  if (avVis('sm')) L.push(smCloseModal);
+  if (avVis('sheet')) L.push(closeCommuteSheet);
+  if (avVis('swSheet')) L.push(swCloseEditor);
+  if (avVis('ppin')) L.push(ppinClose);
+  if (avP3Box()) L.push(function(){ if (typeof p3Close === 'function') p3Close(); });
+  if (avVis('pkReveal') || avVis('pkRip') || avVis('pkGift') || avVis('pkDex') || avVis('pkPack')) L.push(function(){
+    var drew = (typeof PK !== 'undefined' && PK && (PK.stage === 'rip' || PK.stage === 'reveal'));
+    pkHideAll();
+    if (typeof renderKids === 'function') renderKids();
+    if (drew && typeof toast === 'function') toast('🃏 뽑은 카드는 이미 도감에 담겼어요!', 2600);
+  });
+  if (avVis('pkCard')) L.push(pkCloseCard);
+  return L;
+}
+function avCanGo(){ return AV_IFRAME && avLayers().length > 0; }
+function avTell(){
+  if (!AV_IFRAME) return;
+  try { window.parent.postMessage({ type:'av_sub', active: avCanGo() }, '*'); } catch(e){}
+}
+function avBack(){
+  var L = avLayers();
+  if (!L.length){ avTell(); return; }
+  try { L[L.length - 1](); } catch(e){}
+  avTell();
+}
+if (AV_IFRAME){
+  window.addEventListener('message', function(e){
+    if (e.source && window.parent && e.source !== window.parent) return;
+    if (e.data && e.data.type === 'av_back') avBack();
+  });
+  /* 여는 길이 많아, 상태만 살짝씩 훑어 바뀔 때만 비서실에 알립니다 */
+  var avLast = null;
+  setInterval(function(){
+    var s = avCanGo();
+    if (s !== avLast){ avLast = s; avTell(); }
+  }, 250);
+  avTell();
+}
 
 (function boot(){
   setLockMode('loading');
@@ -14938,6 +15002,7 @@ function pgOpen(kid){
   PG.on = true; PG.kid = kid;
   el.hidden = false;
   document.body.classList.add('pg-open');
+  avTell();
   if (!PG.ready) pgInit();
   pgResize();
   PG.S = PG.Sgoal = defaultScale();
@@ -14982,6 +15047,7 @@ function pgClose(){
   hidePropBar();
   moveToggle(false);
   if (PG.joy.on){ PG.joy.on = false; var j = $('pgJoy'); if (j) j.hidden = true; }
+  avTell();
 }
 function pgStart(){
   pgStop();
@@ -23506,6 +23572,7 @@ var MYR_ITEM = (function(){
     var el = $m('myr'); if (!el) return;
     el.hidden = false;
     document.body.classList.add('myr-open');
+    try { if (typeof avTell === 'function') avTell(); } catch(e){}
     var rr0 = room(true); settleRoom(rr0); SETTLED = rr0;
     ensureHero(rr0);
     preloadPets();
@@ -23534,6 +23601,7 @@ var MYR_ITEM = (function(){
     MY.on = false;
     var el = $m('myr'); if (el) el.hidden = true;
     document.body.classList.remove('myr-open');
+    try { if (typeof avTell === 'function') avTell(); } catch(e){}
     stop();
     rollClose();
     var tb = $m('myrSel'); if (tb) tb.hidden = true;
