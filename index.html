@@ -4560,7 +4560,11 @@ function tabDone(id, tab){
   return c.total > 0 && c.done === c.total;
 }
 function currentTab(id){ return (prefs && prefs.tabs && prefs.tabs[id]) || 'morning'; }
+/* 오늘 공부 완료 = 📚 오늘 문제집 체크리스트를 '모두' 체크 (항목이 하나도 없으면 미완료)
+   · 예전 '저녁 > 문제집 풀기'(wb) 체크가 남아 있는 날은 그대로 완료로 인정한다(기록 보존) */
 function studyDone(id){
+  var its = studyItems(id);
+  if (its.length > 0 && its.every(function(t){ return !!t.done; })) return true;
   return listOf(id,'evening').some(function(t){ return isWB(t) && t.done; });
 }
 function dayState(id, key){
@@ -4594,10 +4598,12 @@ function cycleDayState(id, key){
   });
   return next;
 }
-/* 오늘 도장 = 저녁 '문제집 풀기' 하나로 결정된다 */
+/* 오늘 도장 = 📚 오늘 공부 체크리스트를 모두 했는지로 결정된다 */
 function toggleStudyToday(id){
   var cur = studyDone(id);
   mutate(function(s){
+    var st = studyEnsure(s);
+    if (Array.isArray(st.items[id])) st.items[id].forEach(function(x){ x.done = !cur; });
     ((s.kids[id] || {}).evening || []).forEach(function(t){ if (isWB(t)) t.done = !cur; });
   });
   return !cur;
@@ -4816,8 +4822,7 @@ function renderWeather(){
    ============================================================ */
 function renderChips(){
   var el = $('#quickChips'); if (!el || !state) return;
-  var allM = KIDS.length > 0 && KIDS.every(function(id){ return tabDone(id, 'morning'); });
-  var allE = KIDS.length > 0 && KIDS.every(function(id){ return tabDone(id, 'evening'); });
+  var allStudy = KIDS.length > 0 && KIDS.every(function(id){ return studyDone(id); });
   var c = state.commute;
   var commuteWho = FAMILY[(CFG.adults && CFG.adults[0]) || 'dad'];
   var commuteTxt = c ? (c.k === 'now' ? (c.text || '🚗 지금 퇴근 출발!') : (c.icon || '🕐') + ' ' + esc((commuteWho && commuteWho.name) || '') + ' 퇴근 ' + esc(c.label || '')) : '';
@@ -4825,9 +4830,7 @@ function renderChips(){
       '<button class="cchip cchip-stat" type="button" data-act="st-stats" aria-label="주간 흐름·루틴 통계 열기">📊 주간·루틴 통계</button>'
     + '<button class="cchip" type="button" data-act="goto" data-t="want">🛒 이거 사주세요 <b>(' + pendingWants() + ')</b></button>'
     + (commuteTxt ? '<button class="cchip" type="button" data-act="status-open">' + commuteTxt + '</button>' : '')
-    + (allM && allE ? '<span class="cchip hf">🙌 아침·저녁 온 가족 하이파이브!</span>'
-      : allM ? '<span class="cchip hf">🙌 아침 온 가족 하이파이브!</span>'
-      : allE ? '<span class="cchip hf">🙌 저녁 온 가족 하이파이브!</span>' : '');
+    + (allStudy ? '<span class="cchip hf">🙌 온 가족 오늘 공부 완료!</span>' : '');
 }
 
 /* ============================================================
@@ -7752,8 +7755,7 @@ function routineBoxHtml(id){
 }
 function kidProfileHtml(id){
   var fam = FAMILY[id] || {};
-  var mc = cnt(id,'morning'), ec = cnt(id,'evening');
-  var mD = tabDone(id,'morning'), eD = tabDone(id,'evening');
+  var its = studyItems(id), sDoneN = its.filter(function(x){ return x.done; }).length, sAll = studyDone(id);
   var wk = weekDone(id), st = streakOf(id);
   var hasP = avHasPreset(id);
   var giftN = giftPendAmt(id);   /* 🎁 받지 않은 선물 — 있어도 상점 버튼은 그대로 남는다 */
@@ -7766,9 +7768,9 @@ function kidProfileHtml(id){
     +   '<div class="prof-name">' + esc(fam.name || id) + gradeBadge(id)
     +     '<span class="pt-badge" data-act="av-open" data-m="' + id + '" data-kid="' + id + '" role="button" tabindex="0" title="눌러서 포인트 주기 (＋1P · －1P) · 꾸미기·상점 열기">💎 ' + pointsOf(id) + 'P</span>'
     +     pkPartnerBadge(id)
-    +     (tabDone(id, currentTab(id)) ? '<span class="hfi">🙌</span>' : '') + '</div>'
-    +   '<div class="prof-sub"><span class="pms' + (mD ? ' on' : '') + '">☀️ ' + mc.done + '/' + mc.total + (mD ? '🙌' : '') + '</span>'
-    +     '<span class="pms' + (eD ? ' on' : '') + '">🌙 ' + ec.done + '/' + ec.total + (eD ? '🙌' : '') + '</span></div>'
+    +     (sAll ? '<span class="hfi">🙌</span>' : '') + '</div>'
+    +   '<div class="prof-sub"><span class="pms' + (sAll ? ' on' : '') + '" title="오늘 📚 공부 체크리스트">'
+    +     (its.length ? '📘 오늘 ' + sDoneN + '/' + its.length + (sAll ? ' 🙌' : '') : '📘 오늘 공부 없음') + '</span></div>'
     + '</div>'
     + '</div>'
     + '<div class="kdots">' + kidDotsHtml(id) + '</div>'
@@ -7787,7 +7789,7 @@ function renderKidDetail(){
   var id = activeKid(), fam = FAMILY[id] || {};
   if (!prefs.kidOpen){ el.hidden = true; el.innerHTML = ''; return; }
   el.hidden = false;
-  var hf = (tabDone(id,'morning') ? '☀️🙌 ' : '') + (tabDone(id,'evening') ? '🌙🙌' : '');
+  var hf = studyDone(id) ? '📘🙌' : '';
   var hasPk = avHasPreset(id);
   el.innerHTML =
       '<div class="kd-top">'
@@ -7799,11 +7801,8 @@ function renderKidDetail(){
     +   '<button class="kd-fold" type="button" data-act="kid-fold">접기 ▴</button>'
     + '</div>'
     + '<div class="kd-grid">'
-    +   '<div class="kd-col">'
-    +     '<div class="h2">✅ 오늘의 할 일 <small>' + esc(fam.name || '') + '</small></div>'
-    +     routineBoxHtml(id)
-    +   '</div>'
-    +   '<div class="kd-col" id="study"></div>'
+    /* 12-14 — 아침·저녁 '오늘의 할 일'은 화면에서 뺐다(DB state.kids 는 그대로 보존). 오늘의 기록은 📚 공부 + 독서리스트만 */
+    +   '<div class="kd-col kd-full" id="study"></div>'
     +   '<div class="kd-col kd-full" id="reading"></div>'
     + '</div>';
   renderStudy();
@@ -7815,7 +7814,7 @@ function renderKids(){
     el.innerHTML = kidProfileHtml(id);
     var on = (prefs.activeKid === id) && !!prefs.kidOpen;
     el.classList.toggle('on', on);
-    el.classList.toggle('kid-hf', tabDone(id, currentTab(id)));
+    el.classList.toggle('kid-hf', studyDone(id));
     el.setAttribute('aria-pressed', on ? 'true' : 'false');
     el.setAttribute('aria-label', ((FAMILY[id] || {}).name || '') + ' 프로필 · 누르면 오늘 기록');
   });
@@ -9452,14 +9451,12 @@ function afterRoutine(){
 function checkHighFive(){
   var msgs = [];
   KIDS.forEach(function(id){
-    ['morning', 'evening'].forEach(function(tab){
-      var key = id + ':' + tab;
-      if (!tabDone(id, tab)) return;                 // 아침·저녁 각각 따로
-      if (state.hf[key] === todayKey()) return;
-      mutate(function(s){ s.hf[key] = todayKey(); });
-      confetti(26); beep(2);
-      msgs.push('🙌 ' + FAMILY[id].name + (tab === 'morning' ? ' 아침' : ' 저녁') + ' 루틴 완료! 하이파이브');
-    });
+    var key = id + ':study';
+    if (!studyDone(id)) return;                      // 📚 오늘 공부 체크리스트를 모두 했을 때
+    if (state.hf[key] === todayKey()) return;
+    mutate(function(s){ s.hf[key] = todayKey(); });
+    confetti(26); beep(2);
+    msgs.push('🙌 ' + FAMILY[id].name + ' 오늘 공부 완료! 하이파이브');
   });
   if (msgs.length) toast(msgs.join('  ·  '), 2800);
 }
@@ -9992,7 +9989,7 @@ document.addEventListener('click', function(ev){
         return x.id === tgId ? { id:x.id, subjectName:x.subjectName, text:x.text, done:!x.done } : x;
       });
     });
-    renderStudy(); return;
+    afterRoutine(); checkHighFive(); return;   /* 도장판·밀림 체크·1일 1P·연속 공부가 바로 따라 바뀐다 */
   }
   if (act === 'study-edit'){
     var editRowId = el.dataset.id;
@@ -10246,26 +10243,31 @@ document.addEventListener('click', function(ev){
     if (ck === todayKey()){
       /* 오늘 칸은 ·(미완료) → ★(완료) → 🌿(쉬어가기) → · 로 돈다 */
       var tSt = dayState(cm, ck);
-      var hasWB = listOf(cm,'evening').some(function(t){ return isWB(t); });
+      var sN = studyItems(cm).length;
       if (tSt === 'rest'){
         mutate(function(s){ if (s.days[ck]) delete s.days[ck][cm]; });
         toast('📘 ' + cname + ' 오늘 쉬어가기 해제');
       } else if (tSt === 'done'){
+        /* ★ → 🌿 : 오늘 공부 체크를 풀고 쉬어가기로 */
         mutate(function(s){
+          var st = studyEnsure(s);
+          (st.items[cm] || []).forEach(function(x){ x.done = false; });
           ((s.kids[cm] || {}).evening || []).forEach(function(t){ if (isWB(t)) t.done = false; });
           if (!s.days[ck]) s.days[ck] = {};
           s.days[ck][cm] = 'rest';
         });
         toast('🌿 ' + cname + ' 오늘 쉬어가기 🌿');
-      } else if (!hasWB){
-        toast('📘 ' + cname + ' 오늘 문제집이 아직 없어요');
+      } else if (!sN){
+        toast('📘 ' + cname + ' 오늘 공부할 문제집이 아직 없어요');
         return;
       } else {
+        /* · → ★ : 오늘 📚 공부 체크리스트를 모두 체크 */
         mutate(function(s){
-          ((s.kids[cm] || {}).evening || []).forEach(function(t){ if (isWB(t)) t.done = true; });
+          var st = studyEnsure(s);
+          (st.items[cm] || []).forEach(function(x){ x.done = true; });
           if (s.days[ck]) delete s.days[ck][cm];
         });
-        toast('📘 ' + cname + ' 오늘 문제집 완료 · 도장 켜짐 ★');
+        toast('📘 ' + cname + ' 오늘 공부 완료 · 도장 켜짐 ★');
       }
     } else {
       var nx = cycleDayState(cm, ck);
