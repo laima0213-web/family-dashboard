@@ -1233,13 +1233,13 @@ button{font:inherit;color:inherit}
     grid-template-areas:
       "k1 k1 k1 k1 k1 k1 k2 k2 k2 k2 k2 k2"
       "cl cl cl cl wk wk wk wk rw rw rw rw"
-      "kd kd kd kd kd kd kd kd kd kd kd kd"
+      "kd kd kd kd kd kd kd rd rd rd rd rd"
       "br br br br br br ca ca ca ca ca ca"
       "ml ml ml ml ml ml wt wt wt wt wt wt";}
   #kidA{grid-area:k1} #kidB{grid-area:k2} #clean{grid-area:cl}
   #kidDetail{grid-area:kd}
   #meal{grid-area:ml}
-  #reward{grid-area:rw} #want{grid-area:wt}
+  #reward{grid-area:rw} #want{grid-area:wt} #reading{grid-area:rd}
   #cal{grid-area:ca} #week{grid-area:wk} #brush{grid-area:br}
   .br-coin{width:21px;height:21px;font-size:8px}
   .br-x{font-size:14px}
@@ -2859,6 +2859,7 @@ body.pk-open{overflow:hidden}
     </div>
     <section class="card kd" id="kidDetail" aria-label="선택한 아이 오늘 기록"></section>
     <section class="card" id="week" aria-label="이번 주 밀림 체크"></section>
+    <section class="card" id="reading" aria-label="이번 달의 독서리스트"></section>
     <section class="card" id="reward" aria-label="한 달 보상 도장판"></section>
     <section class="card" id="brush" aria-label="오늘도 치카 100원 달력판"></section>
     <section class="card" id="clean" aria-label="치즈집 청소"></section>
@@ -7801,10 +7802,10 @@ function renderKidDetail(){
     +   '<button class="kd-fold" type="button" data-act="kid-fold">접기 ▴</button>'
     + '</div>'
     + '<div class="kd-grid">'
-    /* 12-14 — 아침·저녁 '오늘의 할 일'은 화면에서 뺐다(DB state.kids 는 그대로 보존). 오늘의 기록은 📚 공부 + 독서리스트만 */
+    /* 12-14 — 아침·저녁 '오늘의 할 일'은 화면에서 뺐다(DB state.kids 는 그대로 보존). 오늘의 기록은 📖 오늘의 공부 체크리스트만 */
     +   '<div class="kd-col kd-full" id="study"></div>'
-    +   '<div class="kd-col kd-full" id="reading"></div>'
     + '</div>';
+  /* 12-14 — 📚 이번 달의 독서리스트는 오늘의 기록에서 빼서 📅 이번 주 밀림 체크 아래 독립 카드(#reading)로 옮겼다 */
   renderStudy();
   renderReading();
 }
