@@ -1649,6 +1649,25 @@ button.st{padding:0}
 .pa-none small{font-size:7.5px;font-weight:900;color:#A99EB8;letter-spacing:-.4px}
 .kd-ava.none{background:linear-gradient(150deg,#F7F2FF,#F1FAF4);border:1px dashed #DED3F2;border-radius:8px}
 .kd-ava .kd-ini{font-size:12px;font-weight:900;color:#8C7DA8}
+/* ---------- 12-14 대표 파트너 포켓몬 프로필 — 공식 캐릭터 일러스트 + 등급별 파스텔 링 ---------- */
+.prof-ava.pkav,.kd-ava.pkav{position:relative;--pkring:#D9E7F5;background:linear-gradient(160deg,#F5FBFF,#EDF8F2);border-color:transparent;
+  box-shadow:0 0 0 2px var(--pkring),0 3px 9px rgba(120,110,90,.12)}
+.kd-ava.pkav{border-radius:8px;overflow:hidden;box-shadow:0 0 0 1.5px var(--pkring),0 2px 5px rgba(120,110,90,.12)}
+.prof-ava.pkav .pkav-img,.kd-ava.pkav .pkav-img{width:100%;height:100%;object-fit:contain;object-position:center;display:block;
+  padding:1px;filter:drop-shadow(0 1px 2px rgba(70,60,90,.16))}
+.prof-ava.pkav .pkav-img.pkav-fb,.kd-ava.pkav .pkav-img.pkav-fb{object-fit:cover;object-position:center 22%;padding:0;border-radius:inherit}
+.prof-ava.pkav .pkav-ini,.kd-ava.pkav .pkav-ini{display:block;font-size:17px;font-weight:900;color:#8C7DA8;line-height:1.1}
+.kd-ava.pkav .pkav-ini{font-size:12px}
+/* ★1 일반 — 민트크림 */
+.prof-ava.pkav.st1,.kd-ava.pkav.st1{--pkring:#D6EAD8;background:linear-gradient(160deg,#F7FCF6,#EFF8FF)}
+/* ★2 레어 — 하늘 */
+.prof-ava.pkav.st2,.kd-ava.pkav.st2{--pkring:#AFD9F4;background:linear-gradient(160deg,#F0FAFF,#E4F0FF)}
+/* ★3 슈퍼레어 — 시원한 민트빛 링 */
+.prof-ava.pkav.st3,.kd-ava.pkav.st3{--pkring:#6FD3F1;background:linear-gradient(160deg,#E8FAFF,#E6EFFF);
+  box-shadow:0 0 0 2px var(--pkring),0 0 12px rgba(110,210,245,.38)}
+/* ★4 전설 — 금빛 링 */
+.prof-ava.pkav.st4,.kd-ava.pkav.st4{--pkring:#FFC93C;background:linear-gradient(160deg,#FFFAE3,#FFEFC7);
+  box-shadow:0 0 0 2px var(--pkring),0 0 14px rgba(255,200,70,.45)}
 .rb-ico .rb-emo{font-size:16px;line-height:1}
 .av-nopv{width:100%;border:1.5px dashed #E6DAF5;background:linear-gradient(120deg,#FBF7FF,#F7FCFF);
   border-radius:18px;padding:15px 12px;display:flex;flex-direction:column;align-items:center;gap:4px;
@@ -7759,11 +7778,13 @@ function kidProfileHtml(id){
   var its = studyItems(id), sDoneN = its.filter(function(x){ return x.done; }).length, sAll = studyDone(id);
   var wk = weekDone(id), st = streakOf(id);
   var hasP = avHasPreset(id);
+  var pkP = (typeof pkPartner === 'function') ? pkPartner(id) : '';   /* ⭐ 대표 파트너 포켓몬(있으면 그 얼굴을 쓴다) */
   var giftN = giftPendAmt(id);   /* 🎁 받지 않은 선물 — 있어도 상점 버튼은 그대로 남는다 */
   return '<div class="prof-top">'
-    + '<div class="prof-ava' + (hasP ? '' : ' none') + '" data-act="av-open" data-m="' + id + '" data-kid="' + id + '" role="button" tabindex="0" title="눌러서 꾸미기·상점 열기 (＋1P · －1P)" aria-label="' + esc(fam.name || id) + ' 꾸미기·상점 열기">'
-    +   (hasP ? avatarFace(id)
-              : '<span class="pa-none"><b>' + esc(avInitial(id)) + '</b><small>옷 없음</small></span>')
+    + '<div class="prof-ava' + (pkP ? ' ' + pkAvaCls(pkP) : (hasP ? '' : ' none')) + '" data-act="av-open" data-m="' + id + '" data-kid="' + id + '" role="button" tabindex="0" title="' + (pkP ? '⭐ 대표 파트너 ' + esc((PK_INDEX[pkP] || {}).ko || '') + ' · ' : '') + '눌러서 꾸미기·상점 열기 (＋1P · －1P)" aria-label="' + esc(fam.name || id) + ' 꾸미기·상점 열기">'
+    +   (pkP ? pkAvaHtml(id)
+              : (hasP ? avatarFace(id)
+              : '<span class="pa-none"><b>' + esc(avInitial(id)) + '</b><small>옷 없음</small></span>'))
     + '</div>'
     + '<div class="prof-id">'
     +   '<div class="prof-name">' + esc(fam.name || id) + gradeBadge(id)
@@ -7792,10 +7813,11 @@ function renderKidDetail(){
   el.hidden = false;
   var hf = studyDone(id) ? '📘🙌' : '';
   var hasPk = avHasPreset(id);
+  var pkPk = (typeof pkPartner === 'function') ? pkPartner(id) : '';   /* ⭐ 오늘의 기록 헤더도 같은 파트너 얼굴 */
   el.innerHTML =
       '<div class="kd-top">'
-    +   '<span class="kd-ava' + (hasPk ? '' : ' none') + '">'
-    +     (hasPk ? avatarFace(id) : '<b class="kd-ini">' + esc(avInitial(id)) + '</b>')
+    +   '<span class="kd-ava' + (pkPk ? ' ' + pkAvaCls(pkPk) : (hasPk ? '' : ' none')) + '">'
+    +     (pkPk ? pkAvaHtml(id) : (hasPk ? avatarFace(id) : '<b class="kd-ini">' + esc(avInitial(id)) + '</b>'))
     +   '</span>'
     +   '<span class="kd-title">' + esc(fam.name || id) + gradeBadge(id) + ' 오늘의 기록</span>'
     +   (hf ? '<span class="kd-hf">' + hf + '</span>' : '')
@@ -11001,6 +11023,17 @@ var PK_PACK_BY = {}, PK_INDEX = [];
   });
 })();
 var PK_STAR_TXT = { 1: '일반', 2: '레어', 3: '슈퍼레어', 4: '전설' };
+/* ============================================================
+   🧭 도감 카드 ↔ 전국도감 번호 (PK_DEX_MAP) — 2026-12-14
+   · 카드 영어 이름(c[2], ' ex' 떼고) → 전국도감 번호 1~1025
+   · PokeAPI pokemon-species 1025종과 1:1 대조해 만든 정적 맵 (293종 · 476장)
+   · 트레이너·아이템·에너지 카드(포켓몬이 아닌 카드)는 맵에 없다
+     → 그 카드를 대표 파트너로 고르면 카드 그림(assets/pkmn/…)으로 폴백한다
+   · 공식 캐릭터 일러스트: PK_ART_BASE + {번호}.png (PokeAPI 공식 아트워크)
+   ============================================================ */
+var PK_ART_BASE = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/';
+var PK_DEX_MAP = {"Bulbasaur":1,"Ivysaur":2,"Venusaur":3,"Charmander":4,"Charmeleon":5,"Charizard":6,"Squirtle":7,"Wartortle":8,"Blastoise":9,"Caterpie":10,"Metapod":11,"Butterfree":12,"Weedle":13,"Kakuna":14,"Beedrill":15,"Pidgey":16,"Pidgeotto":17,"Pidgeot":18,"Rattata":19,"Raticate":20,"Spearow":21,"Fearow":22,"Ekans":23,"Arbok":24,"Pikachu":25,"Raichu":26,"Sandshrew":27,"Sandslash":28,"Nidoran♀":29,"Nidorina":30,"Nidoqueen":31,"Nidoran♂":32,"Nidorino":33,"Nidoking":34,"Clefairy":35,"Clefable":36,"Vulpix":37,"Ninetales":38,"Jigglypuff":39,"Wigglytuff":40,"Zubat":41,"Golbat":42,"Oddish":43,"Gloom":44,"Vileplume":45,"Paras":46,"Parasect":47,"Venonat":48,"Venomoth":49,"Diglett":50,"Dugtrio":51,"Meowth":52,"Persian":53,"Psyduck":54,"Golduck":55,"Mankey":56,"Primeape":57,"Growlithe":58,"Arcanine":59,"Poliwag":60,"Poliwhirl":61,"Poliwrath":62,"Abra":63,"Kadabra":64,"Alakazam":65,"Machop":66,"Machoke":67,"Machamp":68,"Bellsprout":69,"Weepinbell":70,"Victreebel":71,"Tentacool":72,"Tentacruel":73,"Geodude":74,"Graveler":75,"Golem":76,"Ponyta":77,"Rapidash":78,"Slowpoke":79,"Slowbro":80,"Magnemite":81,"Magneton":82,"Farfetch'd":83,"Doduo":84,"Dodrio":85,"Seel":86,"Dewgong":87,"Grimer":88,"Muk":89,"Shellder":90,"Cloyster":91,"Gastly":92,"Haunter":93,"Gengar":94,"Onix":95,"Drowzee":96,"Hypno":97,"Krabby":98,"Kingler":99,"Voltorb":100,"Electrode":101,"Exeggcute":102,"Exeggutor":103,"Cubone":104,"Marowak":105,"Hitmonlee":106,"Hitmonchan":107,"Lickitung":108,"Koffing":109,"Weezing":110,"Rhyhorn":111,"Rhydon":112,"Chansey":113,"Tangela":114,"Kangaskhan":115,"Horsea":116,"Seadra":117,"Goldeen":118,"Seaking":119,"Staryu":120,"Starmie":121,"Mr. Mime":122,"Scyther":123,"Jynx":124,"Electabuzz":125,"Magmar":126,"Pinsir":127,"Tauros":128,"Magikarp":129,"Gyarados":130,"Lapras":131,"Ditto":132,"Eevee":133,"Vaporeon":134,"Jolteon":135,"Flareon":136,"Porygon":137,"Omanyte":138,"Omastar":139,"Kabuto":140,"Kabutops":141,"Aerodactyl":142,"Snorlax":143,"Articuno":144,"Zapdos":145,"Moltres":146,"Dratini":147,"Dragonair":148,"Dragonite":149,"Mewtwo":150,"Mew":151,"Cleffa":173,"Togepi":175,"Togetic":176,"Bellossom":182,"Paldean Wooper":194,"Espeon":196,"Umbreon":197,"Scizor":212,"Shuckle":213,"Houndour":228,"Houndoom":229,"Entei":244,"Larvitar":246,"Pupitar":247,"Tyranitar":248,"Zigzagoon":263,"Linoone":264,"Nosepass":299,"Mawile":303,"Carvanha":318,"Sharpedo":319,"Swablu":333,"Altaria":334,"Lunatone":337,"Solrock":338,"Baltoy":343,"Claydol":344,"Absol":359,"Combee":415,"Vespiquen":416,"Bonsly":438,"Togekiss":468,"Probopass":476,"Darkrai":491,"Victini":494,"Snivy":495,"Servine":496,"Serperior":497,"Pansage":511,"Simisage":512,"Panpour":515,"Simipour":516,"Munna":517,"Musharna":518,"Pidove":519,"Tranquill":520,"Unfezant":521,"Drilbur":529,"Excadrill":530,"Audino":531,"Timburr":532,"Gurdurr":533,"Conkeldurr":534,"Tympole":535,"Palpitoad":536,"Seismitoad":537,"Throh":538,"Venipede":543,"Whirlipede":544,"Scolipede":545,"Petilil":548,"Lilligant":549,"Sandile":551,"Krokorok":552,"Krookodile":553,"Darumaka":554,"Darmanitan":555,"Maractus":556,"Dwebble":557,"Crustle":558,"Tirtouga":564,"Carracosta":565,"Minccino":572,"Cinccino":573,"Solosis":577,"Duosion":578,"Reuniclus":579,"Emolga":587,"Karrablast":588,"Escavalier":589,"Foongus":590,"Amoonguss":591,"Alomomola":594,"Tynamo":602,"Eelektrik":603,"Eelektross":604,"Elgyem":605,"Beheeyem":606,"Litwick":607,"Lampent":608,"Chandelure":609,"Axew":610,"Fraxure":611,"Haxorus":612,"Cubchoo":613,"Beartic":614,"Cryogonal":615,"Stunfisk":618,"Golett":622,"Golurk":623,"Pawniard":624,"Bisharp":625,"vullaby":629,"mandibuzz":630,"Heatmor":631,"Larvesta":636,"Volcarona":637,"Cobalion":638,"Thundurus":642,"Zekrom":644,"Landorus":645,"Kyurem":646,"Meloetta":648,"Genesect":649,"Bunnelby":659,"Diggersby":660,"Inkay":686,"Malamar":687,"Phantump":708,"Trevenant":709,"Rockruff":744,"Lycanroc":745,"Toxel":848,"Toxtricity":849,"Eiscue":875,"Lechonk":915,"Oinkologne":916,"Tadbulb":938,"Bellibolt":939,"Capsakid":951,"Scovillain":952,"Finizen":963,"Palafin":964,"Varoom":965,"Revavroom":966,"Glimmet":969,"Glimmora":970,"Greavard":971,"Houndstone":972,"Flamigo":973,"Paldean Clodsire":980,"Kingambit":983};
+
 var PK_SHORT = { p151: '151', pobs: '흑염', pbb: '블랙볼트' };
 var PK = { kid: null, stage: '', pack: '', drawn: [], newly: [], revealed: {}, tearing: false,
            f: { pack: 'all', own: 'all', star: 0 }, cur: '', giftAsk: false, giftList: [], giftIdx: 0,
@@ -11213,6 +11246,48 @@ function pkPartnerBadge(kid){
     if (!k || !PK_INDEX[k]) return '';
     return '<span class="pk-pbadge" title="내 대표 파트너 카드">⭐ ' + esc(PK_INDEX[k].ko) + '</span>';
   } catch(e){ return ''; }
+}
+/* ---------- 대표 파트너 포켓몬 = 프로필 얼굴 (2026-12-14) ----------
+   · 전국도감 번호가 있으면 PokeAPI 공식 캐릭터 일러스트를 얼굴로 쓴다
+   · 트레이너·아이템·에너지 카드는 번호가 없어서 카드 그림(assets/pkmn/…)으로 폴백
+   · 그림이 안 열리면(오프라인 등) 카드 그림 → 그래도 안 되면 이름 첫 글자로 안전하게 내려간다 */
+function pkDexId(key){
+  var info = PK_INDEX[key];
+  if (!info || !info.en) return 0;
+  var n = PK_DEX_MAP[info.en] || 0;
+  if (!n) n = PK_DEX_MAP[info.en.replace(/\s+ex$/i, '')] || 0;
+  return n || 0;
+}
+/* 프로필 아바타 칸에 붙는 등급 색 클래스 (★1~★4 파스텔 링) */
+function pkAvaCls(key){
+  var info = PK_INDEX[key] || {};
+  return 'pkav st' + (info.star || 1) + (pkDexId(key) ? '' : ' pkav-fb');
+}
+/* 대표 파트너 얼굴 이미지 */
+function pkAvaHtml(kid){
+  var k = pkPartner(kid);
+  if (!k) return '';
+  var info = PK_INDEX[k];
+  if (!info) return '';
+  var dex = pkDexId(k);
+  var src = dex ? (PK_ART_BASE + dex + '.png') : pkImg(info.set, info.lid);
+  return '<img class="pkav-img' + (dex ? '' : ' pkav-fb') + '" src="' + src + '" alt="' + esc(info.ko) + '" draggable="false"'
+    + ' data-fb="' + pkImg(info.set, info.lid) + '" data-ini="' + esc(avInitial(kid)) + '"'
+    + ' onerror="pkFaceFallback(this)">';
+}
+/* 그림 로딩 실패 → 카드 그림 → 이름 첫 글자 */
+function pkFaceFallback(img){
+  try {
+    var fb = img.getAttribute('data-fb');
+    if (fb && img.getAttribute('data-fbm') !== '1'){
+      img.setAttribute('data-fbm', '1');
+      img.classList.add('pkav-fb');
+      img.src = fb;
+      return;
+    }
+    var ini = img.getAttribute('data-ini') || '★';
+    if (img.parentNode) img.parentNode.innerHTML = '<b class="pkav-ini">' + ini + '</b>';
+  } catch(e){}
 }
 function pkKidName(kid){ return ((typeof FAMILY !== 'undefined' && FAMILY[kid]) || {}).name || '우리 아이'; }
 function pkOtherKid(kid){
