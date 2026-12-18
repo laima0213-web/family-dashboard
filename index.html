@@ -8011,7 +8011,7 @@ function renderReward(){
    14-b. 렌더링 — 🏆 오늘도 치카 100원! (양치 100원 달력판)
      · state.brush[YYYY-MM][kid] = { "2": "O", "3": "X" }
        O = 성공(100원) · X = 실패 · 칸이 없으면 미체크
-     · 2026-11 부터 시작 · 보기는 누구나, 칸 수정은 엄마·아빠 PIN
+     · 2026-11 부터 시작 · 보기는 누구나 · 오늘 칸은 PIN 없이 바로, 지난 날짜 칸만 엄마·아빠 PIN
    ============================================================ */
 var BRUSH_START = '2026-11';          /* 처음 시작한 달 — 이 앞으로는 못 감 */
 var brushMon = '';                    /* 보고 있는 달 ('' = 이번 달) */
@@ -8077,14 +8077,14 @@ function renderBrush(){
     var cls = 'br-c' + (st === 'O' ? ' ok' : st === 'X' ? ' miss' : '') + (key === tk ? ' today' : '');
     var lbl = monNum + '월 ' + day + '일 ' + (st === 'O' ? '성공 100원' : st === 'X' ? '실패' : '미체크');
     cells += '<button class="' + cls + '" type="button" data-act="brush-cell" data-m="' + kid
-      + '" data-ym="' + mk + '" data-d="' + day + '" aria-label="' + lbl + ' · 엄마·아빠가 눌러 수정">'
+      + '" data-ym="' + mk + '" data-d="' + day + '" aria-label="' + lbl + (key === tk ? ' · 오늘 체크' : ' · 엄마·아빠가 눌러 수정') + '">'
       + '<span class="br-d">' + day + '</span>'
       + '<span class="br-coin">100<i class="br-x">✕</i></span></button>';
   }
 
   var okN = brushOkN(map), monWon = okN * 100;
   el.innerHTML =
-      '<div class="h2">🏆 오늘도 치카 100원!<small>🔒 칸 수정은 엄마·아빠</small></div>'
+      '<div class="h2">🏆 오늘도 치카 100원!<small>오늘은 바로 체크 · 🔒 지난 칸</small></div>'
     + '<div class="br-top"><div class="br-tabs">'
     +   KIDS.map(function(id){
           return '<button class="br-tab' + (id === kid ? ' on' : '') + '" type="button" data-act="brush-kid" data-m="' + id + '">'
@@ -8103,7 +8103,7 @@ function renderBrush(){
     + '<div class="br-tot">'
     +   '<div><span>이번 달 합계</span><b>' + won(monWon) + '</b></div>'
     + '</div>'
-    + '<div class="br-hint">칸을 톡 누르면 성공(O) → 실패(✕) → 되돌리기 · 성공 1번 = 100원</div>';
+    + '<div class="br-hint">칸을 톡 누르면 성공(O) → 실패(✕) → 되돌리기 · 오늘은 누구나, 지난 날짜는 엄마·아빠 · 성공 1번 = 100원</div>';
 }
 
 /* ============================================================
@@ -10225,17 +10225,19 @@ document.addEventListener('click', function(ev){
     return;
   }
   if (act === 'prev-done'){
-    /* 📌 전날 미완료 할 일 — 누르면 어제 그 항목을 완료로 (잎 경로만 바뀜) */
-    var pkKey = el.dataset.k, pkIdx = Number(el.dataset.i), kidP = activeKid();
-    var pRes = prevMarkDone(pkKey, kidP, pkIdx, el.dataset.id || '');
-    if (!pRes.ok){ toast('어제 기록을 찾지 못했어요'); return; }
-    if (pRes.allDone){
-      toast('📘 ' + cleanMd(pkKey) + ' 공부 완료 · 밀림 체크 ★');
-      confetti(18);
-    } else {
-      toast('✓ ' + cleanMd(pkKey) + ' ' + (pRes.text || '') + ' 완료로 반영했어요');
-    }
-    renderKids(); renderWeek(); renderReward();
+    /* 📌 전날 미완료 할 일 — 어제 기록 수정이라 엄마·아빠 PIN 뒤에만 반영 (잎 경로만 바뀜) */
+    var pkKey = el.dataset.k, pkIdx = Number(el.dataset.i), pkId = el.dataset.id || '', kidP = activeKid();
+    requireParentPin(function(){
+      var pRes = prevMarkDone(pkKey, kidP, pkIdx, pkId);
+      if (!pRes.ok){ toast('어제 기록을 찾지 못했어요'); return; }
+      if (pRes.allDone){
+        toast('📘 ' + cleanMd(pkKey) + ' 공부 완료 · 밀림 체크 ★');
+        confetti(18);
+      } else {
+        toast('✓ ' + cleanMd(pkKey) + ' ' + (pRes.text || '') + ' 완료로 반영했어요');
+      }
+      renderKids(); renderWeek(); renderReward();
+    });
     return;
   }
   if (act === 'study-toggle'){
@@ -10304,7 +10306,13 @@ document.addEventListener('click', function(ev){
   }
   if (act === 'sm-wprev'){ smShiftWeek(-1); return; }
   if (act === 'sm-wnext'){ smShiftWeek(1); return; }
-  if (act === 'sm-cell'){ smCellToggle(smKidId(), el.dataset.row, el.dataset.col); return; }
+  if (act === 'sm-cell'){
+    var smRow = el.dataset.row, smCol = el.dataset.col, smKidC = smKidId();
+    /* 오늘 칸은 아이들도 바로, 지난 날짜 칸은 엄마·아빠 PIN */
+    if (smCol === todayKey()) smCellToggle(smKidC, smRow, smCol);
+    else requireParentPin(function(){ smCellToggle(smKidC, smRow, smCol); });
+    return;
+  }
   if (act === 'sm-kid'){
     var smk = el.dataset.k;
     if (KIDS.indexOf(smk) > -1){ smKid = smk; renderStudyMonth(); }
@@ -10476,7 +10484,8 @@ document.addEventListener('click', function(ev){
   if (act === 'cal-nextm'){ calShiftMonth(1); return; }
   if (act === 'cal-today'){ calSel = null; calView = null; schedEditId = null; renderCal(); return; }
 
-  /* 🏆 오늘도 치카 100원! — 보기(탭·달 넘기기)는 누구나, 칸 토글만 엄마·아빠 PIN */
+  /* 🏆 오늘도 치카 100원! — 보기(탭·달 넘기기)는 누구나,
+     오늘 칸은 아이들도 PIN 없이 바로 체크/해제 · 지난 날짜 칸만 엄마·아빠 PIN */
   if (act === 'brush-kid'){ brushKidMon = el.dataset.m; renderBrush(); return; }
   if (act === 'brush-prev'){ brushShift(-1); return; }
   if (act === 'brush-next'){ brushShift(1); return; }
@@ -10484,12 +10493,15 @@ document.addEventListener('click', function(ev){
   if (act === 'brush-cell'){
     var brKid = el.dataset.m, brYm = el.dataset.ym, brDay = Number(el.dataset.d);
     var brName = (FAMILY[brKid] || {}).name || '';
-    requireParentPin(function(){
+    var brKey = brYm + '-' + (brDay < 10 ? '0' + brDay : '' + brDay);
+    var brDo = function(){
       var nx = brushCycle(brKid, brYm, brDay);
       renderBrush();
       toast('🪥 ' + brName + ' ' + Number(brYm.slice(5,7)) + '/' + brDay + ' · '
         + (nx === 'O' ? '성공 +100원' : nx === 'X' ? '실패 ✕' : '미체크로 되돌렸어요'), 2000);
-    });
+    };
+    if (brKey === todayKey()) brDo();                 /* 오늘 칸 — PIN 없이 바로 */
+    else requireParentPin(brDo);                      /* 지난 날짜·다른 달 — 엄마·아빠 PIN */
     return;
   }
 
@@ -10526,11 +10538,15 @@ document.addEventListener('click', function(ev){
         });
         toast('📘 ' + cname + ' 오늘 공부 완료 · 도장 켜짐 ★');
       }
+      renderKids(); renderReward(); renderWeek();
     } else {
-      var nx = cycleDayState(cm, ck);
-      toast('✎ ' + cleanMd(ck) + ' ' + cname + ' · ' + (nx === 'done' ? '완료 ★' : nx === 'miss' ? '밀림 ✕' : nx === 'rest' ? '쉬어가기 🌿' : '기록 지움'));
+      /* 지난 날짜 기록 수정은 엄마·아빠 PIN */
+      requireParentPin(function(){
+        var nx = cycleDayState(cm, ck);
+        toast('✎ ' + cleanMd(ck) + ' ' + cname + ' · ' + (nx === 'done' ? '완료 ★' : nx === 'miss' ? '밀림 ✕' : nx === 'rest' ? '쉬어가기 🌿' : '기록 지움'));
+        renderKids(); renderReward(); renderWeek();
+      });
     }
-    renderKids(); renderReward(); renderWeek();
     return;
   }
   if (act === 'pen-del'){
