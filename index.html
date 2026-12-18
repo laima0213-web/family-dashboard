@@ -4742,11 +4742,16 @@ function lastWeekMiss(id){
   }
   return c;
 }
+/* 치즈집 청소 기록 — 항상 날짜 오름차순(YYYY-MM-DD 문자열 비교라 달·해가 바뀌어도 동일). 데이터 저장 순서와 무관하게 매번 정렬한다 */
+function cleanDateAsc(a, b){
+  var da = String(a.date || ''), db = String(b.date || '');
+  if (da < db) return -1;
+  if (da > db) return 1;
+  var ia = String(a.id || ''), ib = String(b.id || '');
+  return ia < ib ? -1 : (ia > ib ? 1 : 0);
+}
 function sortedClean(){
-  return (state.clean || []).slice().sort(function(a,b){
-    var d = String(a.date || '').localeCompare(String(b.date || ''));
-    return d !== 0 ? d : String(a.id || '').localeCompare(String(b.id || ''));
-  });
+  return (state.clean || []).slice().sort(cleanDateAsc);
 }
 /* 치즈집 청소 — 기기별로 고른 날짜 (동기화하지 않음). null 이면 오늘 */
 var cleanDate = null;
@@ -7925,11 +7930,11 @@ function renderClean(){
   var today = todayKey(), sel = cleanSelDate(), isToday = (sel === today);
   var mon = sel.slice(0,7), monNum = Number(sel.slice(5,7));
   var todayNames = KIDS.filter(function(id){ return cleanOnDate(id, today); }).map(function(id){ return FAMILY[id].name; });
-  var recent = sortedClean().slice(-3).reverse()
+  var recent = sortedClean().slice(-3)
     .map(function(e){ return cleanMd(e.date) + ' ' + (FAMILY[e.who] ? FAMILY[e.who].name : e.who); }).join(' · ') || '아직 없음';
   var all = sortedClean();
   var inMonth = all.filter(function(e){ return String(e.date || '').slice(0,7) === mon; });
-  var shown = (cleanAllMonths ? all : inMonth).slice().reverse();   // 최신 기록이 위로
+  var shown = (cleanAllMonths ? all : inMonth).slice();   // 항상 날짜 오름차순 — 오래된 날짜가 앞, 최신 기록이 뒤
   var chips = shown.map(function(e){
     var nm = FAMILY[e.who] ? FAMILY[e.who].name : e.who;
     return '<span class="cl-chip">'
