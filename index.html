@@ -1108,6 +1108,32 @@ button{font:inherit;color:inherit}
 .pen-ok{font-size:11px;color:#7E9A82;margin-top:5px;font-weight:800}
 .pen-log{font-size:10.5px;color:#A0897C;margin-top:4px;line-height:1.35}
 
+/* ---------- 📌 전날 미완료 할 일 (12-18) ---------- */
+#prev .h2{gap:6px;margin-bottom:8px}
+.pu-who{flex:0 0 auto;font-size:10.5px;font-weight:900;color:#A9762F;background:#FFF5D8;border:1px solid #F0DFA8;
+  border-radius:999px;padding:1px 6px;line-height:1.5;letter-spacing:0}
+.pu-cnt{flex:0 0 auto;font-size:10.5px;font-weight:900;color:#fff;background:#E08E6B;border-radius:999px;
+  padding:1px 7px;line-height:1.5;letter-spacing:0}
+.pu-row{display:flex;align-items:center;gap:8px;width:100%;text-align:left;
+  background:#FFF9F4;border:1px solid #F6E3D6;border-radius:12px;padding:8px 9px;cursor:pointer;font-family:inherit}
+.pu-row + .pu-row{margin-top:6px}
+.pu-row:active{transform:scale(.99)}
+.pu-chk{flex:0 0 22px;width:22px;height:22px;border-radius:7px;border:2px solid #D8C2AE;background:#fff;
+  display:grid;place-items:center;box-shadow:0 1px 0 rgba(180,150,120,.25)}
+.pu-row-txt{flex:1;min-width:0;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pu-date{font-size:10.5px;font-weight:900;color:#B7603F;background:#FFE9DC;border:1px solid #F6D5C2;
+  border-radius:999px;padding:1px 6px;white-space:nowrap;line-height:1.5}
+.pu-task{font-size:13px;font-weight:900;color:#5A4B3F;letter-spacing:-.3px;line-height:1.35;overflow-wrap:anywhere}
+.pu-go{flex:0 0 auto;font-size:10.5px;font-weight:900;color:#4E9A66;background:#E7F6E8;border:1px solid #CFE8D2;
+  border-radius:999px;padding:3px 8px;white-space:nowrap}
+.pu-empty{font-size:12px;font-weight:800;color:#7E9A82;background:#F6FBF6;border:1px dashed #D8EBD9;
+  border-radius:11px;padding:9px 10px;text-align:center;line-height:1.4}
+@media (max-width:374px){
+  #prev .h2 small{display:none}
+  .pu-row{padding:7px 8px;gap:6px}
+  .pu-task{font-size:12.5px}
+}
+
 /* ---------- 타이머 ---------- */
 .chips2{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
 .tchip{border:1px solid #E7DCCB;background:#fff;border-radius:999px;height:24px;padding:0 9px;font-size:11.5px;
@@ -2920,6 +2946,7 @@ body.pk-open{overflow:hidden}
       <section class="card kid k2 prof" id="kidB" data-act="kid-pick" data-m="k2" role="button" tabindex="0" aria-label="둘째 프로필"></section>
     </div>
     <section class="card kd" id="kidDetail" aria-label="선택한 아이 오늘 기록"></section>
+    <section class="card" id="prev" aria-label="전날 미완료 할 일"></section>
     <section class="card" id="week" aria-label="이번 주 밀림 체크"></section>
     <section class="card" id="reading" aria-label="이번 달의 독서리스트"></section>
     <section class="card" id="reward" aria-label="한 달 보상 도장판"></section>
@@ -7886,6 +7913,7 @@ function renderKids(){
     el.setAttribute('aria-label', ((FAMILY[id] || {}).name || '') + ' 프로필 · 누르면 오늘 기록');
   });
   renderKidDetail();
+  renderPrevUnfin();
   renderChips();
 }
 
@@ -8076,6 +8104,83 @@ function renderBrush(){
     +   '<div><span>이번 달 합계</span><b>' + won(monWon) + '</b></div>'
     + '</div>'
     + '<div class="br-hint">칸을 톡 누르면 성공(O) → 실패(✕) → 되돌리기 · 성공 1번 = 100원</div>';
+}
+
+/* ============================================================
+   14-c. 📌 전날 미완료 할 일 (12-18)
+     · 어제 예정돼 있었지만 체크되지 않은 문제집만 보여 준다
+       (어제 기록 = state.study.history[어제][아이]) — 오늘의 달성률은 넣지 않는다
+     · 줄을 누르면 그 항목을 어제 완료로 표시하고, 어제 항목이 다 차면
+       state.days[어제][아이] = 'done' 으로 이번 주 밀림 체크도 ★ 가 된다
+     · 저장은 mutate 의 잎 경로만 쓴다 (study/history/…/n, days/…/아이)
+   ============================================================ */
+function prevDayKey(){ return ymd(addDays(new Date(), -1)); }
+function prevUnfinished(kid){
+  var key = prevDayKey(), st = dayState(kid, key);
+  var out = { key: key, state: st, items: [] };
+  /* 🌿 쉬어간 날·이미 ★ 인 날은 미완료가 없다 */
+  if (!state || st === 'rest' || st === 'done') return out;
+  var day = (state.study && state.study.history) ? state.study.history[key] : null;
+  var arr = (day && Array.isArray(day[kid])) ? day[kid] : [];
+  arr.forEach(function(x, i){
+    if (!x || typeof x.text !== 'string' || !x.text.trim() || x.done) return;
+    out.items.push({ i: i, id: (typeof x.id === 'string') ? x.id : '', text: x.text, subjectName: x.subjectName || '' });
+  });
+  return out;
+}
+/* 어제 항목 하나를 완료로 — 다 채우면 어제를 ★ 로 (오늘 기록은 그대로) */
+function prevMarkDone(key, kid, idx, itemId){
+  if (!state || !/^\d{4}-\d{2}-\d{2}$/.test(String(key || ''))) return { ok: false, allDone: false };
+  var day = (state.study && state.study.history) ? state.study.history[key] : null;
+  var arr = (day && Array.isArray(day[kid])) ? day[kid] : null;
+  if (!arr) return { ok: false, allDone: false };
+  var at = -1;
+  if (itemId){ for (var i = 0; i < arr.length; i++){ if (arr[i] && arr[i].id === itemId){ at = i; break; } } }
+  if (at < 0 && typeof idx === 'number' && idx > -1 && arr[idx]) at = idx;
+  if (at < 0) return { ok: false, allDone: false };
+  var txt = arr[at].text, allDone = false;
+  mutate(function(s){
+    if (!s.study || !s.study.history || !s.study.history[key]) return;
+    var h = s.study.history[key][kid];
+    if (!Array.isArray(h) || !h[at]) return;
+    h[at] = { id: h[at].id, subjectName: h[at].subjectName || '', text: h[at].text, done: true };
+    allDone = h.every(function(x){ return !x || x.done; });
+    if (allDone){
+      if (!s.days) s.days = {};
+      if (!s.days[key]) s.days[key] = {};
+      s.days[key][kid] = 'done';
+    }
+  });
+  return { ok: true, allDone: allDone, text: txt };
+}
+function renderPrevUnfin(){
+  var el = $('#prev'); if (!el || !state) return;
+  var kid = activeKid();
+  var p = prevUnfinished(kid);
+  var md = cleanMd(p.key), n = p.items.length;
+  var who = (FAMILY[kid] || {}).name || '';
+  var head = '<div class="h2">📌 전날 미완료 할 일'
+    + (who ? '<span class="pu-who">' + esc(who) + '</span>' : '')
+    + (n ? '<span class="pu-cnt">' + n + '개</span>' : '')
+    + '<small>' + (n ? '눌러서 어제 완료로 반영' : '어제 ' + md) + '</small></div>';
+  var body;
+  if (!n){
+    body = '<div class="pu-empty">'
+      + (p.state === 'rest' ? '어제(' + md + ')는 🌿 쉬어가기였어요' : '전날 미완료가 없어요 ✨')
+      + '</div>';
+  } else {
+    body = p.items.map(function(it){
+      var lbl = md + ' ' + (it.subjectName ? it.subjectName + ' ' : '') + it.text;
+      return '<button class="pu-row" type="button" data-act="prev-done" data-k="' + esc(p.key) + '"'
+        + ' data-i="' + it.i + '"' + (it.id ? ' data-id="' + esc(it.id) + '"' : '')
+        + ' aria-label="' + esc(lbl) + ' · 어제 완료로 체크">'
+        + '<span class="pu-chk" aria-hidden="true"></span>'
+        + '<span class="pu-row-txt"><span class="pu-date">' + md + '</span>'
+        + '<span class="pu-task">' + esc(it.text) + '</span></span>'
+        + '<span class="pu-go">어제 완료 ✓</span></button>';
+    }).join('');
+  }
+  el.innerHTML = head + body;
 }
 
 /* ============================================================
@@ -9433,7 +9538,7 @@ function renderAll(){
   if (!state) return;
   renderClock(); renderWeather(); setSync(syncKind);
   renderKids(); renderClean(); renderReward(); renderWeek(); renderBrush();
-  renderWant(); renderStudy(); renderReading(); renderCal(); renderMeal();
+  renderPrevUnfin(); renderWant(); renderStudy(); renderReading(); renderCal(); renderMeal();
   setText('#appTitle', CFG.appTitle);
   var fs = $('#footStore');
   if (fs) fs.textContent = DB.isRemote()
@@ -10117,6 +10222,20 @@ document.addEventListener('click', function(ev){
       });
       renderStudy();
     });
+    return;
+  }
+  if (act === 'prev-done'){
+    /* 📌 전날 미완료 할 일 — 누르면 어제 그 항목을 완료로 (잎 경로만 바뀜) */
+    var pkKey = el.dataset.k, pkIdx = Number(el.dataset.i), kidP = activeKid();
+    var pRes = prevMarkDone(pkKey, kidP, pkIdx, el.dataset.id || '');
+    if (!pRes.ok){ toast('어제 기록을 찾지 못했어요'); return; }
+    if (pRes.allDone){
+      toast('📘 ' + cleanMd(pkKey) + ' 공부 완료 · 밀림 체크 ★');
+      confetti(18);
+    } else {
+      toast('✓ ' + cleanMd(pkKey) + ' ' + (pRes.text || '') + ' 완료로 반영했어요');
+    }
+    renderKids(); renderWeek(); renderReward();
     return;
   }
   if (act === 'study-toggle'){
