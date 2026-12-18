@@ -1266,6 +1266,76 @@ button{font:inherit;color:inherit}
 .sheet-row input[type=time]{flex:1;min-width:0;height:32px;border:1px solid #E7DCCB;border-radius:10px;padding:0 8px;
   font-size:13px;font-family:inherit;background:#fff;color:var(--ink)}
 
+/* ---------- 🌤️ 날씨 상세 시트 (상단 날씨 알약 → 아래에서 올라옴 · 2026-12-19) ---------- */
+button.wx{cursor:pointer;font:inherit;color:inherit;text-align:left}
+button.wx:active{transform:scale(.96)}
+.sheet.wxs{z-index:82}
+.wxs-card{max-height:92vh;padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px));border-radius:26px 26px 0 0;
+  background:#FFFDF9;box-shadow:0 -8px 28px rgba(100,80,60,.22);overflow-y:auto;overflow-x:hidden;animation:wxsUp .24s ease-out}
+@keyframes wxsUp{from{transform:translateY(26px);opacity:.45}to{transform:translateY(0);opacity:1}}
+.wxs-head{display:flex;align-items:center;gap:7px}
+.wxs-head h2{font-size:17px;letter-spacing:-.5px;line-height:1.2;display:flex;align-items:center;gap:6px}
+.wxs-head h2 .em{font-size:17px;line-height:1}
+.wxs-close{margin-left:auto;width:28px;height:28px;border-radius:10px;background:#F4EEE4;color:#8A7C6B;font-size:12.5px;display:grid;place-items:center;line-height:1;border:0;padding:0;cursor:pointer}
+.wxs-summary{display:flex;align-items:center;flex-wrap:wrap;gap:4px 5px;margin-top:7px;font-size:12.5px;color:#6E6255;line-height:1.5}
+.wxs-summary b{font-size:14.5px;color:var(--ink);letter-spacing:-.4px}
+.wxs-summary .dot{color:#CBBDAA;margin:0 1px}
+.wxs-summary .air{font-size:10.5px;padding:1px 6px;border-radius:999px;line-height:1.5}
+.wxs-summary .air.good{background:#E4F1FD;color:#3E7CB1}
+.wxs-summary .air.ok{background:#E7F6E8;color:#4E9A66}
+.wxs-summary .air.bad{background:#FFE8E1;color:#C1604A}
+.wxs-summary .air.vbad{background:#FBE0DC;color:#A9442F}
+.wxs-tabs{display:flex;gap:6px;margin-top:11px}
+.wxs-tab{height:30px;padding:0 14px;border-radius:999px;font-size:12.5px;display:flex;align-items:center;background:#FFFDF9;border:1.2px solid #EFE5D5;color:#A0937F;cursor:pointer;white-space:nowrap}
+.wxs-tab.on{background:#fff;border:1.7px solid #5E4D3D;color:#3D3229;box-shadow:0 2px 6px rgba(140,120,90,.14)}
+.wxs-hwrap{position:relative;margin-top:6px;overflow:hidden}
+.wxs-hscroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
+.wxs-hscroll::-webkit-scrollbar{display:none}
+.wxs-hours{position:relative;height:150px}
+.wxs-hours svg{position:absolute;left:0;top:0;overflow:visible}
+.wxs-h-temp{position:absolute;width:43px;text-align:center;font-size:13px;color:#463C34;line-height:16px;height:16px}
+.wxs-h-blue{color:#4C8BC9}
+.wxs-h-ico{position:absolute;width:43px;height:28px;display:flex;align-items:center;justify-content:center}
+.wxwi{display:inline-block;line-height:0}
+.wxwi svg{display:block;width:100%;height:100%}
+.wxs-h-time{position:absolute;width:43px;text-align:center;font-size:11.5px;color:#95897B;line-height:16px;height:16px}
+.wxs-h-mm{position:absolute;width:43px;text-align:center;font-size:9.5px;color:#6E9BC6;line-height:13px;height:13px}
+.wxs-unit{position:absolute;right:28px;top:0;font-size:10px;color:#BCAF9F;pointer-events:none;z-index:2;background:rgba(255,253,249,.85);padding:0 3px;border-radius:6px}
+.wxs-h-fade{position:absolute;right:0;top:0;bottom:0;width:24px;background:linear-gradient(90deg,rgba(255,253,249,0),rgba(255,253,249,.96) 68%,#FFFDF9);pointer-events:none;transition:opacity .2s}
+.wxs-h-fade.off{opacity:0}
+.wxs-h-next{position:absolute;right:2px;top:62px;width:20px;height:20px;border-radius:50%;background:#fff;border:1px solid #EFE5D5;box-shadow:0 2px 6px rgba(150,130,100,.18);display:grid;place-items:center;color:#8A7C6B;font-size:13px;line-height:1;z-index:3;cursor:pointer;padding:0;transition:opacity .2s}
+.wxs-h-next.off{opacity:0;pointer-events:none}
+.wxs-wk-head{display:flex;align-items:center;margin-top:10px;padding:11px 2px 6px;border-top:1px solid #F4ECDE}
+.wxs-wk-head h3{font-size:15px;letter-spacing:-.4px;display:flex;align-items:center;gap:5px}
+.wxs-wk-head .info{width:14px;height:14px;border-radius:50%;border:1.4px solid #B9AC9A;color:#A2937F;font-size:8.5px;display:grid;place-items:center;line-height:1;font-style:normal}
+.wxs-wk-head .basis{margin-left:auto;font-size:11.5px;color:#6E9BC6}
+.wxs-week{display:flex;flex-direction:column}
+.wxs-wk-row{display:grid;grid-template-columns:56px 1fr 1fr 32px 32px;column-gap:5px;align-items:center;height:43px;padding:0 7px;border-bottom:1px solid #F4ECDE}
+.wxs-wk-row:last-child{border-bottom:0}
+.wxs-wk-row.today{height:52px;background:#FFF6E6;border-radius:14px;border-bottom-color:transparent;margin-bottom:2px;box-shadow:inset 0 0 0 1px #F8E9CF}
+.wxs-wk-day{display:flex;flex-direction:column;line-height:1.25}
+.wxs-wk-day b{font-size:14px;letter-spacing:-.3px}
+.wxs-wk-day span{font-size:10.5px;color:#9C8F80}
+.wxs-wk-day.red b,.wxs-wk-day.red span{color:#E0625A}
+.wxs-wk-half{display:flex;align-items:center}
+.wxs-wk-col{display:flex;flex-direction:column}
+.wxs-lbl{display:none;font-size:9.5px;color:#9A8D7E;line-height:11px;height:11px;margin-bottom:2px}
+.wxs-wk-row.today .wxs-lbl{display:block}
+.wxs-hp{display:flex;align-items:center;gap:5px}
+.wxs-pct{font-size:11.5px;color:#4C8BC9;width:26px;text-align:right}
+.wxs-tmin{font-size:14.5px;color:#3F83C8;text-align:center;letter-spacing:-.4px}
+.wxs-tmax{font-size:14.5px;color:#E0625A;text-align:center;letter-spacing:-.4px}
+.wxs-foot{margin-top:9px;text-align:center;font-size:10.5px;color:#BCAF9F}
+.wxs-msg{padding:26px 8px 22px;text-align:center;font-size:12.5px;color:#8B7A63;line-height:1.6}
+.wxs-msg button{margin-top:10px;height:34px;padding:0 16px;border-radius:999px;border:1.5px solid #EADFCF;background:#FFF9EE;color:#6E6255;font-size:12.5px;cursor:pointer}
+@media (max-width:374px){
+  .wxs-card{padding-left:12px;padding-right:12px}
+  .wxs-wk-row{grid-template-columns:50px 1fr 1fr 30px 30px;column-gap:3px;padding:0 5px}
+  .wxs-pct{width:24px;font-size:11px}
+  .wxs-tmin,.wxs-tmax{font-size:13.5px}
+  .wxs-tab{padding:0 11px}
+}
+
 @media (max-width:1023px){
   .wx-desc{display:none}
   .wx-air{font-size:10.5px}
@@ -3000,7 +3070,7 @@ body.pk-open{overflow:hidden}
     </div>
     <div class="clock" id="clock"><span class="ck-l">지금은</span><span class="ck-t" id="clockText">--:--</span></div>
     <div class="tb-r">
-      <div class="wx" id="weather"></div>
+      <button type="button" class="wx" id="weather" data-wx="open" aria-label="날씨 자세히 보기" title="눌러서 시간대별·주간 날씨 보기"></button>
       <span class="sync local" id="syncChip" title=""><i></i><b>연결</b></span>
     </div>
     <div class="quickrow" id="quickChips"></div>
@@ -3180,6 +3250,25 @@ body.pk-open{overflow:hidden}
     <span class="pgb-name" id="pgprName">🌳 소품</span>
     <button type="button" data-pgp="home" class="home">🏠 원래 자리</button>
     <button type="button" data-pgp="close" class="x" aria-label="닫기">✕</button>
+  </div>
+</div>
+
+<!-- 🌤️ 날씨 상세 시트 — 상단 날씨 알약을 누르면 시간대별·주간예보 (Open-Meteo 실시간) -->
+<div class="sheet wxs" id="wxSheet" hidden>
+  <div class="sheet-bd" data-wx="close"></div>
+  <div class="sheet-card wxs-card" id="wxCard" role="dialog" aria-modal="true" aria-label="날씨 상세">
+    <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true"><defs>
+      <radialGradient id="wxgSun" cx="35%" cy="30%" r="80%">
+        <stop offset="0" stop-color="#FFEB9F"/><stop offset=".65" stop-color="#FFD56A"/><stop offset="1" stop-color="#FFBE45"/>
+      </radialGradient>
+      <linearGradient id="wxgCloud" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#F1F5F9"/><stop offset="1" stop-color="#D8E1EC"/>
+      </linearGradient>
+      <linearGradient id="wxgCloudBlue" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#F3F7FB"/><stop offset=".55" stop-color="#DDE6F0"/><stop offset="1" stop-color="#BFCDDE"/>
+      </linearGradient>
+    </defs></svg>
+    <div id="wxBody"></div>
   </div>
 </div>
 
@@ -4985,7 +5074,9 @@ function setSync(kind, note){
 const WMO = {0:['맑음','☀️'],1:['대체로 맑음','🌤️'],2:['구름 조금','⛅'],3:['흐림','☁️'],45:['안개','🌫️'],48:['안개','🌫️'],
   51:['이슬비','🌦️'],53:['이슬비','🌦️'],55:['이슬비','🌦️'],61:['비','🌧️'],63:['비','🌧️'],65:['비','🌧️'],
   71:['눈','🌨️'],73:['눈','❄️'],75:['눈','❄️'],80:['소나기','🌦️'],81:['소나기','🌦️'],82:['소나기','⛈️'],
-  95:['천둥번개','⛈️'],96:['천둥번개','⛈️']};
+  95:['천둥번개','⛈️'],96:['천둥번개','⛈️'],99:['천둥번개','⛈️'],
+  56:['어는 이슬비','🌦️'],57:['어는 이슬비','🌦️'],66:['어는 비','🌧️'],67:['어는 비','🌧️'],
+  77:['눈알갱이','❄️'],85:['소나기눈','🌨️'],86:['소나기눈','🌨️']};
 function pmGrade(v, isPm25){
   if (typeof v !== 'number' || isNaN(v)) return null;
   var lim = isPm25 ? [15,35,75] : [30,80,150];
@@ -5000,11 +5091,11 @@ function renderWeather(){
   if (w.temp === null || w.temp === undefined){
     el.innerHTML = '<span class="wx-ico">🌤️</span><span class="wx-temp">—°</span>'
       + '<span class="wx-desc">날씨 불러오는 중</span><span class="wx-loc">' + esc(CFG.weather.label) + '</span>';
-    el.title = '날씨를 불러오는 중이에요';
+    el.title = '눌러서 시간대별·주간 날씨 보기 · 날씨를 불러오는 중이에요';
     return;
   }
   var g = pmGrade(w.pm10, false);
-  el.title = (w.live ? '실시간 · ' + w.at + ' 기준' : '예시 값 · 인터넷 연결 시 실시간으로 바뀜') + ' · ' + CFG.weather.label;
+  el.title = (w.live ? '실시간 · ' + w.at + ' 기준' : '예시 값 · 인터넷 연결 시 실시간으로 바뀜') + ' · ' + CFG.weather.label + ' · 눌러서 자세히 보기';
   el.innerHTML = '<span class="wx-ico">' + (w.icon || '🌤️') + '</span>'
     + '<span class="wx-temp">' + Math.round(w.temp) + '°</span>'
     + '<span class="wx-desc">' + esc(w.label || '') + '</span>'
@@ -11420,6 +11511,7 @@ function ensureWeather(){
   if (w.at && (Date.now() - w.at) < 20*60*1000){ renderWeather(); return; }
   loadWeather();
 }
+
 async function loadWeather(){
   if (!/^https?:$/.test(location.protocol)){ renderWeather(); return; }
   try {
@@ -11454,6 +11546,395 @@ async function loadWeather(){
     renderWeather();
   }
 }
+
+/* ============================================================
+   24-b. 🌤️ 날씨 상세 시트 — 시간대별(24시간) · 주간예보(10일) · 미세먼지
+   · 상단 날씨 알약(data-wx="open") → 아래에서 올라오는 시트 (2026-12-19)
+   · Open-Meteo 실시간 · CFG.weather(양산 동면) 좌표 그대로 사용
+   · 저장은 이 화면 안의 WX 변수만 — Firebase · state · prefs 는 건드리지 않는다
+   ============================================================ */
+var WX = { open:false, tab:'temp', loading:false, err:'', data:null, at:0, seq:0, hist:0, guard:0 };
+var WX_TABS = [['temp','날씨'],['precip','강수'],['wind','바람'],['humid','습도']];
+var WX_ICON = {
+  sun: '<svg viewBox="0 0 48 48"><g stroke="#FFC24B" stroke-width="3.2" stroke-linecap="round" transform="translate(24 24)">'
+    + '<line y1="-13.5" y2="-17.5"/><line y1="-13.5" y2="-17.5" transform="rotate(45)"/><line y1="-13.5" y2="-17.5" transform="rotate(90)"/>'
+    + '<line y1="-13.5" y2="-17.5" transform="rotate(135)"/><line y1="-13.5" y2="-17.5" transform="rotate(180)"/><line y1="-13.5" y2="-17.5" transform="rotate(225)"/>'
+    + '<line y1="-13.5" y2="-17.5" transform="rotate(270)"/><line y1="-13.5" y2="-17.5" transform="rotate(315)"/></g>'
+    + '<circle cx="24" cy="24" r="9.5" fill="url(#wxgSun)"/></svg>',
+  cloud: '<svg viewBox="0 0 48 48"><g fill="url(#wxgCloudBlue)">'
+    + '<circle cx="16.5" cy="26.5" r="8.5"/><circle cx="25" cy="21.5" r="10.5"/><circle cx="33" cy="26.5" r="8"/>'
+    + '<rect x="12" y="25" width="26" height="10" rx="5"/></g></svg>',
+  partly: '<svg viewBox="0 0 48 48"><g stroke="#FFC24B" stroke-width="2.8" stroke-linecap="round" transform="translate(31 16)">'
+    + '<line y1="-9.5" y2="-12.5" transform="rotate(0)"/><line y1="-9.5" y2="-12.5" transform="rotate(45)"/><line y1="-9.5" y2="-12.5" transform="rotate(90)"/>'
+    + '<line y1="-9.5" y2="-12.5" transform="rotate(135)"/><line y1="-9.5" y2="-12.5" transform="rotate(180)"/><line y1="-9.5" y2="-12.5" transform="rotate(225)"/>'
+    + '<line y1="-9.5" y2="-12.5" transform="rotate(270)"/><line y1="-9.5" y2="-12.5" transform="rotate(315)"/></g>'
+    + '<circle cx="31" cy="16" r="7.2" fill="url(#wxgSun)"/>'
+    + '<g fill="url(#wxgCloud)"><circle cx="16" cy="30" r="7.5"/><circle cx="24" cy="25.5" r="9.5"/><circle cx="31.5" cy="30" r="7"/>'
+    + '<rect x="12" y="29" width="24" height="8.5" rx="4.25"/></g></svg>',
+  snow: '<svg viewBox="0 0 48 48"><g fill="url(#wxgCloudBlue)">'
+    + '<circle cx="17" cy="20" r="7.5"/><circle cx="24.5" cy="15.5" r="9"/><circle cx="32" cy="20" r="7"/><rect x="12.5" y="19" width="24" height="8.5" rx="4.25"/></g>'
+    + '<g stroke="#6F9BCB" stroke-width="2" stroke-linecap="round">'
+    + '<g transform="translate(14 38)"><line y1="-4" y2="4"/><line x1="-3.5" y1="-2" x2="3.5" y2="2"/><line x1="3.5" y1="-2" x2="-3.5" y2="2"/></g>'
+    + '<g transform="translate(24 41)"><line y1="-4" y2="4"/><line x1="-3.5" y1="-2" x2="3.5" y2="2"/><line x1="3.5" y1="-2" x2="-3.5" y2="2"/></g>'
+    + '<g transform="translate(34 38)"><line y1="-4" y2="4"/><line x1="-3.5" y1="-2" x2="3.5" y2="2"/><line x1="3.5" y1="-2" x2="-3.5" y2="2"/></g></g></svg>',
+  rain: '<svg viewBox="0 0 48 48"><g fill="url(#wxgCloudBlue)">'
+    + '<circle cx="17" cy="20" r="7.5"/><circle cx="24.5" cy="15.5" r="9"/><circle cx="32" cy="20" r="7"/><rect x="12.5" y="19" width="24" height="8.5" rx="4.25"/></g>'
+    + '<g stroke="#6F9BCB" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="32.5" x2="16.5" y2="38.5"/><line x1="25" y1="32.5" x2="23.5" y2="38.5"/><line x1="32" y1="32.5" x2="30.5" y2="38.5"/></g></svg>',
+  thunder: '<svg viewBox="0 0 48 48"><g fill="url(#wxgCloudBlue)">'
+    + '<circle cx="17" cy="20" r="7.5"/><circle cx="24.5" cy="15.5" r="9"/><circle cx="32" cy="20" r="7"/><rect x="12.5" y="19" width="24" height="8.5" rx="4.25"/></g>'
+    + '<path d="M25.5 28.5 L20.5 37.5 H24.8 L22.6 44.5 L30 34.5 H25.8 L28 28.5 Z" fill="#F4C24F"/></svg>',
+  fog: '<svg viewBox="0 0 48 48"><g fill="url(#wxgCloudBlue)">'
+    + '<circle cx="17" cy="19" r="7.5"/><circle cx="24.5" cy="14.5" r="9"/><circle cx="32" cy="19" r="7"/><rect x="12.5" y="18" width="24" height="8.5" rx="4.25"/></g>'
+    + '<g stroke="#9DB6CF" stroke-width="2.2" stroke-linecap="round"><line x1="14" y1="32" x2="34" y2="32"/><line x1="17" y1="37.5" x2="31" y2="37.5"/><line x1="20" y1="43" x2="30" y2="43"/></g></svg>'
+};
+function wxIconName(code){
+  code = Number(code);
+  if (code === 0) return 'sun';
+  if (code === 1 || code === 2) return 'partly';
+  if (code === 3) return 'cloud';
+  if (code === 45 || code === 48) return 'fog';
+  if (code >= 51 && code <= 67) return 'rain';
+  if (code >= 71 && code <= 77) return 'snow';
+  if (code >= 80 && code <= 82) return 'rain';
+  if (code === 85 || code === 86) return 'snow';
+  if (code >= 95) return 'thunder';
+  return 'cloud';
+}
+function wxSev(code){
+  code = Number(code) || 0;
+  if (code >= 95) return 90;
+  if (code === 85 || code === 86) return 82;
+  if (code >= 71 && code <= 77) return 80;
+  if (code >= 80 && code <= 82) return 75;
+  if (code >= 61 && code <= 67) return 70;
+  if (code >= 51 && code <= 57) return 50;
+  if (code === 45 || code === 48) return 40;
+  if (code === 3) return 30;
+  if (code === 2) return 20;
+  if (code === 1) return 10;
+  return 0;
+}
+function wxRepCode(codes){
+  var best = codes.length ? Number(codes[0]) : 0, bs = -1;
+  for (var i = 0; i < codes.length; i++){
+    var c = Number(codes[i]); if (isNaN(c)) continue;
+    var s = wxSev(c);
+    if (s > bs){ bs = s; best = c; }
+  }
+  return best;
+}
+function wxIco(name, size){
+  return '<span class="wxwi" style="width:' + size + 'px;height:' + size + 'px">' + (WX_ICON[name] || WX_ICON.cloud) + '</span>';
+}
+function wxDeg(v){
+  if (typeof v !== 'number' || isNaN(v)) return '—';
+  var n = Math.round(v) || 0;
+  return String(n);
+}
+function wxNum1(v){
+  if (typeof v !== 'number' || isNaN(v)) return '—';
+  return (Math.round(v * 10) / 10).toFixed(1);
+}
+function wxRegionText(label){
+  var s = String(label || '').trim() || '양산 동면';
+  if (s === '양산 동면') return '양산시 동면';
+  return s;
+}
+function wxBuildUrls(){
+  var w = (typeof CFG !== 'undefined' && CFG && CFG.weather) ? CFG.weather : {};
+  var lat = (w.lat == null ? 35.335 : w.lat), lon = (w.lon == null ? 129.048 : w.lon);
+  var q = 'latitude=' + encodeURIComponent(lat) + '&longitude=' + encodeURIComponent(lon);
+  return {
+    forecast: 'https://api.open-meteo.com/v1/forecast?' + q
+      + '&hourly=temperature_2m,precipitation_probability,precipitation,weather_code,wind_speed_10m,relative_humidity_2m'
+      + '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max'
+      + '&current=temperature_2m,apparent_temperature,weather_code'
+      + '&forecast_days=10&timezone=Asia%2FSeoul',
+    air: 'https://air-quality-api.open-meteo.com/v1/air-quality?' + q + '&current=pm10,pm2_5&timezone=Asia%2FSeoul'
+  };
+}
+function wxHistPush(){
+  if (typeof AV_IFRAME !== 'undefined' && AV_IFRAME) return;   /* 비서실 안에서는 av_back 이 닫는다 */
+  if (WX.hist > 0) return;
+  try { history.pushState({ wxSheet: 1 }, ''); WX.hist = 1; } catch(e){}
+}
+function wxStartIndex(times, curTime){
+  var key = String(curTime || '').slice(0, 13) + ':00';
+  var i = times.indexOf(key);
+  if (i >= 0 && i + 1 < times.length) return i + 1;          /* 지금 시각 다음 시간부터 (시안처럼) */
+  var d = new Date();
+  var k2 = d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + 'T' + pad2(d.getHours()) + ':00';
+  var k = times.indexOf(k2);
+  if (k >= 0 && k + 1 < times.length) return k + 1;
+  return 0;
+}
+function wxHalf(hr, dateStr, h0, h1){
+  var times = hr.time || [], pops = hr.precipitation_probability || [], codes = hr.weather_code || [];
+  var maxP = 0, any = false, cs = [];
+  for (var i = 0; i < times.length; i++){
+    if (String(times[i]).slice(0, 10) !== dateStr) continue;
+    var h = parseInt(String(times[i]).slice(11, 13), 10);
+    if (h < h0 || h >= h1) continue;
+    any = true;
+    var p = pops[i];
+    if (typeof p === 'number' && p > maxP) maxP = p;
+    cs.push(codes[i]);
+  }
+  return { pop: any ? Math.round(maxP) : 0, code: wxRepCode(cs) };
+}
+function wxHoursBuild(tab, HRS){
+  var COL = 43, H = 150, TIME_TOP = 127;
+  var n = Math.max(1, HRS.length);
+  var total = n * COL;
+  if (!HRS.length) return { html: '', total: total, unit: '' };
+  var i, cx, items = '', svg = '';
+  if (tab === 'temp'){
+    var vals = [];
+    HRS.forEach(function(h){ if (typeof h.temp === 'number') vals.push(h.temp); });
+    var tMax = vals.length ? Math.max.apply(null, vals) : 0;
+    var tMin = vals.length ? Math.min.apply(null, vals) : 0;
+    var DOT_TOP = 28, DOT_RANGE = 46, ICON_TOP = 96, ICON_SIZE = 28;
+    var pts = [], guides = '', dots = '';
+    for (i = 0; i < HRS.length; i++){
+      var h = HRS[i]; cx = i * COL + COL / 2;
+      var t = (typeof h.temp === 'number') ? h.temp : tMin;
+      var y = (tMax === tMin) ? DOT_TOP + DOT_RANGE / 2 : DOT_TOP + (tMax - t) / (tMax - tMin) * DOT_RANGE;
+      pts.push(cx + ',' + y.toFixed(1));
+      guides += '<line x1="' + cx + '" y1="' + (y + 7).toFixed(1) + '" x2="' + cx + '" y2="' + (ICON_TOP - 2) + '" stroke="#EADFCB" stroke-width="1"/>';
+      dots += '<circle cx="' + cx + '" cy="' + y.toFixed(1) + '" r="4" fill="#8FB7DD" stroke="#FFFDF9" stroke-width="1.8"/>';
+      items += '<div class="wxs-h-temp" style="left:' + (i * COL) + 'px;top:' + (y - 22).toFixed(1) + 'px">' + wxDeg(h.temp) + '°</div>'
+        + '<div class="wxs-h-ico" style="left:' + (i * COL) + 'px;top:' + ICON_TOP + 'px">' + wxIco(wxIconName(h.code), ICON_SIZE) + '</div>'
+        + '<div class="wxs-h-time" style="left:' + (i * COL) + 'px;top:' + TIME_TOP + 'px">' + esc(h.t) + '</div>';
+    }
+    svg = '<svg width="' + total + '" height="' + H + '" aria-hidden="true">' + guides
+      + '<polyline points="' + pts.join(' ') + '" fill="none" stroke="#C9DCEE" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>' + dots + '</svg>';
+    return { html: svg + items, total: total, unit: '' };
+  }
+  if (tab === 'precip'){
+    var BASE = 104, BAR_MAX = 70, BAR_W = 18;
+    var bars = '', plab = '';
+    var bline = '<line x1="0" y1="' + BASE + '" x2="' + total + '" y2="' + BASE + '" stroke="#EADFCB" stroke-width="1"/>';
+    for (i = 0; i < HRS.length; i++){
+      var hp = HRS[i]; cx = i * COL + COL / 2;
+      var p = (typeof hp.pop === 'number') ? hp.pop : 0;
+      var bh = Math.max(2, Math.round(Math.max(0, Math.min(100, p)) / 100 * BAR_MAX));
+      var by = BASE - bh;
+      bars += '<rect x="' + (cx - BAR_W / 2) + '" y="' + by + '" width="' + BAR_W + '" height="' + bh + '" rx="6" fill="' + (p >= 50 ? '#8FB7DD' : (p > 0 ? '#BFD9F2' : '#E9F3FD')) + '"/>';
+      plab += '<div class="wxs-h-temp wxs-h-blue" style="left:' + (i * COL) + 'px;top:' + Math.max(0, by - 20) + 'px">' + Math.round(p) + '%</div>';
+      var mm = (typeof hp.mm === 'number') ? hp.mm : 0;
+      items += '<div class="wxs-h-mm" style="left:' + (i * COL) + 'px;top:108px">' + (mm > 0 ? (Math.round(mm * 10) / 10).toFixed(1) : '0') + 'mm</div>'
+        + '<div class="wxs-h-time" style="left:' + (i * COL) + 'px;top:' + TIME_TOP + 'px">' + esc(hp.t) + '</div>';
+    }
+    svg = '<svg width="' + total + '" height="' + H + '" aria-hidden="true">' + bline + bars + '</svg>';
+    return { html: svg + plab + items, total: total, unit: 'mm' };
+  }
+  /* 바람 · 습도 — 꺾은선 */
+  var isWind = (tab === 'wind');
+  var vv = [];
+  HRS.forEach(function(x){ var v = isWind ? x.wind : x.hum; if (typeof v === 'number') vv.push(v); });
+  var vMax = vv.length ? Math.max.apply(null, vv) : 0;
+  var vMin = vv.length ? Math.min.apply(null, vv) : 0;
+  var TOP = 24, RANGE = 76, BASE2 = 112;
+  var lpts = [], lguides = '', ldots = '', areaPts = [];
+  for (i = 0; i < HRS.length; i++){
+    var hw = HRS[i]; cx = i * COL + COL / 2;
+    var val = isWind ? hw.wind : hw.hum;
+    if (typeof val !== 'number') val = vMin;
+    var y2 = (vMax === vMin) ? TOP + RANGE / 2 : TOP + (vMax - val) / (vMax - vMin) * RANGE;
+    lpts.push(cx + ',' + y2.toFixed(1)); areaPts.push(cx + ',' + y2.toFixed(1));
+    lguides += '<line x1="' + cx + '" y1="' + (y2 + 7).toFixed(1) + '" x2="' + cx + '" y2="' + BASE2 + '" stroke="#EADFCB" stroke-width="1"/>';
+    ldots += '<circle cx="' + cx + '" cy="' + y2.toFixed(1) + '" r="4" fill="#8FB7DD" stroke="#FFFDF9" stroke-width="1.8"/>';
+    var lab = isWind ? wxNum1(val) : (wxDeg(val) + '%');
+    items += '<div class="wxs-h-temp' + (isWind ? ' wxs-h-blue' : '') + '" style="left:' + (i * COL) + 'px;top:' + Math.max(0, y2 - 22).toFixed(1) + 'px">' + lab + '</div>'
+      + '<div class="wxs-h-time" style="left:' + (i * COL) + 'px;top:' + TIME_TOP + 'px">' + esc(hw.t) + '</div>';
+  }
+  var area = '<polygon points="0,' + BASE2 + ' ' + areaPts.join(' ') + ' ' + (total) + ',' + BASE2 + '" fill="rgba(143,183,221,.13)"/>';
+  svg = '<svg width="' + total + '" height="' + H + '" aria-hidden="true">' + area + lguides
+    + '<polyline points="' + lpts.join(' ') + '" fill="none" stroke="#C9DCEE" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>' + ldots + '</svg>';
+  return { html: svg + items, total: total, unit: isWind ? 'm/s' : '' };
+}
+function wxWeekHtml(j){
+  var d = j.daily || {}, hr = j.hourly || {};
+  var days = d.time || [];
+  var todayK = todayKey();
+  var tm = new Date(); tm.setDate(tm.getDate() + 1);
+  var tomK = ymd(tm);
+  var wd = ['일','월','화','수','목','금','토'];
+  var hasToday = days.indexOf(todayK) >= 0;
+  var rows = '';
+  for (var i = 0; i < days.length && i < 10; i++){
+    var ds = days[i];
+    var isToday = (ds === todayK) || (!hasToday && i === 0);
+    var isTom = (ds === tomK) || (!hasToday && i === 1);
+    var dow = new Date(ds + 'T00:00:00').getDay();
+    var nm = isToday ? '오늘' : (isTom ? '내일' : wd[dow]);
+    var md = parseInt(ds.slice(5, 7), 10) + '.' + parseInt(ds.slice(8, 10), 10) + '.';
+    var am = wxHalf(hr, ds, 6, 12), pm = wxHalf(hr, ds, 12, 21);
+    var tmin = wxDeg(d.temperature_2m_min ? d.temperature_2m_min[i] : null);
+    var tmax = wxDeg(d.temperature_2m_max ? d.temperature_2m_max[i] : null);
+    rows += '<div class="wxs-wk-row' + (isToday ? ' today' : '') + '">'
+      + '<div class="wxs-wk-day' + (dow === 0 ? ' red' : '') + '"><b>' + nm + '</b><span>' + md + '</span></div>'
+      + '<div class="wxs-wk-half"><div class="wxs-wk-col"><span class="wxs-lbl">' + (isToday ? '오전' : '') + '</span>'
+      +   '<div class="wxs-hp"><span class="wxs-pct">' + am.pop + '%</span>' + wxIco(wxIconName(am.code), 28) + '</div></div></div>'
+      + '<div class="wxs-wk-half"><div class="wxs-wk-col"><span class="wxs-lbl">' + (isToday ? '오후' : '') + '</span>'
+      +   '<div class="wxs-hp"><span class="wxs-pct">' + pm.pop + '%</span>' + wxIco(wxIconName(pm.code), 28) + '</div></div></div>'
+      + '<div class="wxs-tmin">' + tmin + '°</div>'
+      + '<div class="wxs-tmax">' + tmax + '°</div>'
+      + '</div>';
+  }
+  return rows;
+}
+function wxScrollState(){
+  var sc = $('#wxHScroll'); if (!sc) return;
+  var off = sc.scrollWidth <= sc.clientWidth + 1 || (sc.scrollLeft + sc.clientWidth >= sc.scrollWidth - 4);
+  var fd = $('#wxFade'), nx = $('#wxNext');
+  if (fd) fd.classList.toggle('off', off);
+  if (nx) nx.classList.toggle('off', off);
+}
+function wxScrollNext(){
+  var sc = $('#wxHScroll'); if (!sc) return;
+  try { sc.scrollBy({ left: 43 * 3, behavior: 'smooth' }); } catch(e){ sc.scrollLeft += 43 * 3; }
+  setTimeout(wxScrollState, 340);
+}
+function wxRender(){
+  var body = $('#wxBody'); if (!body) return;
+  var w = (typeof CFG !== 'undefined' && CFG && CFG.weather) || {};
+  var label = w.label || '우리 동네';
+  var head = '<div class="wxs-head"><h2><span class="em">🌤️</span>' + esc(label) + ' 날씨</h2>'
+    + '<button class="wxs-close" type="button" data-wx="close" aria-label="닫기">✕</button></div>';
+  if (!WX.data){
+    if (WX.err){
+      body.innerHTML = head + '<div class="wxs-msg">' + esc(WX.err)
+        + '<br><button type="button" data-wx="retry">다시 불러오기</button></div>';
+    } else {
+      body.innerHTML = head + '<div class="wxs-msg">날씨를 불러오는 중이에요…</div>';
+    }
+    return;
+  }
+  var j = WX.data.j, cur = j.current || {}, hr = j.hourly || {};
+  var wmo = WMO[cur.weather_code] || ['맑음', '☀️'];
+  var air = WX.data.air;
+  var g10 = pmGrade(air ? air.pm10 : null, false);
+  var g25 = pmGrade(air ? air.pm25 : null, true);
+  var parts = [];
+  if (typeof cur.temperature_2m === 'number') parts.push('<b>' + wxDeg(cur.temperature_2m) + '°</b> ' + esc(wmo[0]));
+  if (typeof cur.apparent_temperature === 'number') parts.push('체감 ' + wxDeg(cur.apparent_temperature) + '°');
+  if (g10) parts.push('미세먼지 <span class="air ' + g10.k + '">' + g10.t + '</span>');
+  if (g25) parts.push('초미세먼지 <span class="air ' + g25.k + '">' + g25.t + '</span>');
+  var summary = parts.join(' <span class="dot">·</span> ');
+  var tabsHtml = '<div class="wxs-tabs" role="tablist" aria-label="날씨 항목">' + WX_TABS.map(function(t){
+    var on = WX.tab === t[0];
+    return '<button type="button" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" class="wxs-tab' + (on ? ' on' : '')
+      + '" data-wx="tab" data-t="' + t[0] + '">' + t[1] + '</button>';
+  }).join('') + '</div>';
+  var times = hr.time || [];
+  var start = wxStartIndex(times, cur.time);
+  var HRS = [];
+  for (var i = start; i < Math.min(times.length, start + 24); i++){
+    HRS.push({
+      t: String(times[i]).slice(11, 13) + '시',
+      temp: hr.temperature_2m ? hr.temperature_2m[i] : null,
+      pop: hr.precipitation_probability ? hr.precipitation_probability[i] : null,
+      mm: hr.precipitation ? hr.precipitation[i] : null,
+      code: hr.weather_code ? hr.weather_code[i] : 0,
+      wind: hr.wind_speed_10m ? hr.wind_speed_10m[i] : null,
+      hum: hr.relative_humidity_2m ? hr.relative_humidity_2m[i] : null
+    });
+  }
+  var hb = wxHoursBuild(WX.tab, HRS);
+  body.innerHTML = head
+    + '<p class="wxs-summary">' + summary + '</p>'
+    + tabsHtml
+    + '<div class="wxs-hwrap">'
+    +   (hb.unit ? '<span class="wxs-unit">' + hb.unit + '</span>' : '')
+    +   '<div class="wxs-hscroll" id="wxHScroll"><div class="wxs-hours" id="wxHours" style="width:' + hb.total + 'px">' + hb.html + '</div></div>'
+    +   '<div class="wxs-h-fade" id="wxFade"></div>'
+    +   '<button class="wxs-h-next" id="wxNext" type="button" data-wx="next" aria-label="다음 시간대 보기">›</button>'
+    + '</div>'
+    + '<div class="wxs-wk-head"><h3>주간예보 <span class="info">i</span></h3><span class="basis">최저 · 최고 기준</span></div>'
+    + '<div class="wxs-week">' + wxWeekHtml(j) + '</div>'
+    + '<p class="wxs-foot">' + hhmm(new Date(WX.at)) + ' 업데이트 · ' + esc(wxRegionText(label)) + ' · 좌우로 넘겨 보세요</p>';
+  var sc = $('#wxHScroll');
+  if (sc) sc.addEventListener('scroll', wxScrollState, { passive: true });
+  wxScrollState();
+}
+async function wxFetch(force){
+  if (WX.loading) return;
+  if (!force && WX.data && (Date.now() - WX.at) < 5 * 60 * 1000){ wxRender(); return; }
+  if (!/^https?:$/.test(location.protocol)){
+    WX.err = '인터넷에 연결되면 실시간 날씨를 볼 수 있어요';
+    wxRender();
+    return;
+  }
+  WX.loading = true; WX.err = '';
+  var seq = ++WX.seq;
+  if (!WX.data) wxRender();
+  var u = wxBuildUrls();
+  try {
+    var r = await fetch(u.forecast, { cache: 'no-store' });
+    if (!r.ok) throw new Error('forecast ' + r.status);
+    var j = await r.json();
+    if (!j || !j.hourly || !j.daily || !j.current) throw new Error('forecast empty');
+    var air = null;
+    try {
+      var r2 = await fetch(u.air, { cache: 'no-store' });
+      var j2 = await r2.json();
+      if (j2 && j2.current && typeof j2.current.pm10 === 'number'){
+        air = { pm10: j2.current.pm10, pm25: j2.current.pm2_5 };
+      }
+    } catch(e){ air = null; }
+    if (seq !== WX.seq) return;
+    WX.data = { j: j, air: air };
+    WX.at = Date.now();
+    WX.loading = false; WX.err = '';
+    wxRender();
+  } catch(e){
+    if (seq !== WX.seq) return;
+    WX.loading = false;
+    if (!WX.data){ WX.err = '날씨를 불러오지 못했어요 · 잠시 뒤 다시 눌러 주세요'; wxRender(); }
+  }
+}
+function openWeatherSheet(){
+  var sh = $('#wxSheet'); if (!sh || !sh.hidden) return;
+  sh.hidden = false;
+  WX.open = true;
+  WX.tab = 'temp';
+  wxHistPush();
+  var card = $('#wxCard'); if (card) card.scrollTop = 0;
+  wxRender();
+  wxFetch(false);
+  if (typeof avTell === 'function') avTell();
+}
+function closeWeatherSheet(fromBack){
+  var sh = $('#wxSheet'); if (!sh || sh.hidden){ WX.open = false; return; }
+  sh.hidden = true;
+  WX.open = false;
+  if (fromBack){ WX.hist = 0; }
+  else if (WX.hist > 0){
+    WX.hist = 0; WX.guard++;
+    try { history.back(); } catch(e){ WX.guard = Math.max(0, WX.guard - 1); }
+  }
+  if (typeof avTell === 'function') avTell();
+}
+function wxSetTab(t){
+  var ok = false;
+  for (var i = 0; i < WX_TABS.length; i++) if (WX_TABS[i][0] === t) ok = true;
+  if (!ok || WX.tab === t) return;
+  WX.tab = t;
+  wxRender();
+  var sc = $('#wxHScroll'); if (sc) sc.scrollLeft = 0;
+  wxScrollState();
+}
+document.addEventListener('click', function(ev){
+  var t = ev.target && ev.target.closest ? ev.target.closest('[data-wx]') : null;
+  if (!t) return;
+  var a = t.getAttribute('data-wx');
+  if (a === 'open'){ ev.preventDefault(); openWeatherSheet(); }
+  else if (a === 'close'){ ev.preventDefault(); closeWeatherSheet(false); }
+  else if (a === 'tab'){ ev.preventDefault(); wxSetTab(t.getAttribute('data-t')); }
+  else if (a === 'next'){ ev.preventDefault(); wxScrollNext(); }
+  else if (a === 'retry'){ ev.preventDefault(); wxFetch(true); }
+});
 
 /* ============================================================
    25. 시작
@@ -11494,6 +11975,8 @@ async function loadWeather(){
     if (ev.key === 'Escape'){
       var pb = $('#ppin');
       if (pb && !pb.hidden){ ppinClose(); return; }
+      var wxs = $('#wxSheet');
+      if (wxs && !wxs.hidden){ closeWeatherSheet(false); return; }
       closeCommuteSheet();
     }
   });
@@ -11939,6 +12422,8 @@ function pkHistBack(){
 }
 window.addEventListener('popstate', function(){
   if (PK_HIST.guard > 0){ PK_HIST.guard--; return; }   /* X 로 직접 닫은 기록은 건너뛴다 */
+  if (WX.guard > 0){ WX.guard--; return; }             /* 날씨 시트 X 로 직접 닫은 기록 */
+  if (avVis('wxSheet')){ WX.hist = 0; closeWeatherSheet(true); return; }   /* 폰 뒤로가기 → 날씨 시트 닫기 */
   if (!pkModalOpen()) return;
   var card = document.getElementById('pkCard');
   if (card && !card.hidden){                            /* 카드 크게 보기 → 도감 */
@@ -12697,6 +13182,7 @@ function avLayers(){
   if (avVis('sheet')) L.push(closeCommuteSheet);
   if (avVis('swSheet')) L.push(swCloseEditor);
   if (avVis('wbSheet')) L.push(wbCloseSheet);
+  if (avVis('wxSheet')) L.push(function(){ closeWeatherSheet(false); });
   if (avVis('ppin')) L.push(ppinClose);
   if (avP3Box()) L.push(function(){ if (typeof p3Close === 'function') p3Close(); });
   if (avVis('pkReveal') || avVis('pkRip') || avVis('pkGift') || avVis('pkDex') || avVis('pkPack')) L.push(function(){
