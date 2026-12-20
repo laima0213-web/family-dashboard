@@ -101,6 +101,35 @@ button{font:inherit;color:inherit}
 .h2 small{margin-left:auto;font-size:var(--mini);font-weight:700;color:var(--sub);letter-spacing:0;white-space:nowrap}
 .h2 .tail{display:flex;align-items:center;gap:4px;margin-left:auto;font-size:var(--mini);font-weight:700;color:var(--sub)}
 
+/* ---------- 🎄 겨울방학 디데이 배너 (12-21) ---------- */
+.wd-banner{position:relative;overflow:hidden;border-radius:var(--r);padding:12px 14px 12px;
+  background:linear-gradient(125deg,#FFF0F4 0%,#FFF8EA 46%,#E8F3FF 100%);
+  border:1px solid #F1E1E3;box-shadow:var(--shadow)}
+.wd-banner[hidden]{display:none!important}
+.wd-banner::before{content:"";position:absolute;right:-26px;top:-44px;width:120px;height:120px;border-radius:50%;
+  background:rgba(255,255,255,.45);pointer-events:none}
+.wd-banner::after{content:"";position:absolute;left:-24px;bottom:-40px;width:90px;height:90px;border-radius:50%;
+  background:rgba(216,236,255,.45);pointer-events:none}
+.wd-in{position:relative;z-index:1}
+.wd-period{font-size:11.5px;font-weight:800;color:#7D7062;letter-spacing:-.2px;line-height:1.35}
+.wd-period b{color:#C0456A}
+.wd-main{display:flex;align-items:center;gap:9px;margin-top:4px}
+.wd-ico{flex:0 0 32px;font-size:28px;line-height:1;text-align:center}
+.wd-title{flex:1;min-width:0;font-size:17.5px;font-weight:900;color:#463C34;letter-spacing:-.6px;line-height:1.25;word-break:keep-all}
+.wd-badge{flex:0 0 auto;min-width:56px;padding:7px 12px;border-radius:999px;text-align:center;
+  background:linear-gradient(150deg,#CC4A72,#A62C56);color:#fff;font-size:16.5px;font-weight:900;
+  letter-spacing:-.3px;white-space:nowrap;box-shadow:0 4px 10px rgba(166,44,86,.26)}
+.wd-badge.long{font-size:14.5px}
+.wd-sub{margin-top:5px;font-size:11px;font-weight:700;color:#9A8C7D;line-height:1.4}
+.wd-sub b{color:#C0456A;font-weight:900}
+.wd-sub i{font-style:normal;color:#C5B8A8;margin:0 3px}
+@media (max-width:374px){
+  .wd-title{font-size:15.5px}
+  .wd-badge{font-size:15px;min-width:48px;padding:6px 9px}
+  .wd-badge.long{font-size:13.5px}
+  .wd-ico{flex-basis:26px;font-size:23px}
+}
+
 /* ---------- 아이 루틴 카드 ---------- */
 .kid{position:relative;overflow:hidden}
 .kid::after{content:"";position:absolute;right:-30px;top:-40px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.55);pointer-events:none}
@@ -3099,6 +3128,8 @@ body.pk-open{overflow:hidden}
   </header>
 
   <main class="grid">
+    <!-- 🎄 겨울방학 디데이 배너 (12-21) — 오늘 날짜 기준 자동, 2/12 지나면 숨김 · state·DB 안 건드림 -->
+    <section class="wd-banner" id="winterDday" aria-label="겨울방학 디데이" hidden></section>
     <div class="kids2" id="kidsWrap">
       <section class="card kid k1 prof" id="kidA" data-act="kid-pick" data-m="k1" role="button" tabindex="0" aria-label="첫째 프로필"></section>
       <section class="card kid k2 prof" id="kidB" data-act="kid-pick" data-m="k2" role="button" tabindex="0" aria-label="둘째 프로필"></section>
@@ -8435,6 +8466,78 @@ function prevMarkDone(key, kid, idx, itemId){
   });
   return { ok: true, allDone: allDone, text: txt };
 }
+/* ============================================================
+   14-b. 🎄 겨울방학 디데이 배너 (12-21) — 오늘 날짜 기준 자동
+   · 방학식 2026-12-24(목) · 개학식 2027-01-28(목) · 종업식 2027-02-12(금)
+   · 순수 화면 표시 — state·DB는 읽지도 쓰지도 않는다
+   ============================================================ */
+function wdDayNum(y, m, d){ return Math.round(Date.UTC(y, m - 1, d) / 86400000); }
+var WD_START = wdDayNum(2026, 12, 24);
+var WD_BACK  = wdDayNum(2027, 1, 28);
+var WD_END   = wdDayNum(2027, 2, 12);
+var WD_TOTAL = WD_BACK - WD_START;          /* 35일 */
+var WD_WEEKDAYS = (function(){
+  var n = 0;
+  for (var i = 0; i < WD_TOTAL; i++){
+    var wd = new Date((WD_START + i) * 86400000).getUTCDay();
+    if (wd >= 1 && wd <= 5) n++;               /* 25일 (토·일 제외) */
+  }
+  return n;
+})();
+function winterDdayInfo(t){
+  if (t > WD_END) return null;
+  if (t < WD_START){
+    var dd = WD_START - t;
+    return { icon: '❄️', badge: 'D-' + dd, long: false, hl: 'start',
+      title: '겨울방학 D-' + dd + ' · 12월 24일(목) 방학식!' };
+  }
+  if (t === WD_START){
+    return { icon: '❄️', badge: 'D-DAY', long: true, hl: 'back',
+      title: '오늘 방학식! 🎄 · 1월 28일(목) 개학식까지 ' + WD_TOTAL + '일' };
+  }
+  if (t < WD_BACK){
+    var n = t - WD_START, d2 = WD_BACK - t;
+    return { icon: '❄️', badge: 'D-' + d2, long: false, hl: 'back',
+      title: '겨울방학 ' + n + '일째 · 개학까지 D-' + d2 };
+  }
+  if (t === WD_BACK){
+    return { icon: '🎒', badge: '개학', long: true, hl: 'end',
+      title: '오늘 개학식! 🎒 · 종업식까지 D-' + (WD_END - WD_BACK) };
+  }
+  if (t < WD_END){
+    var d3 = WD_END - t;
+    return { icon: '🎒', badge: 'D-' + d3, long: false, hl: 'end',
+      title: '종업식 D-' + d3 + ' · 2월 12일(금)' };
+  }
+  return { icon: '🎓', badge: '종업', long: true, hl: 'end',
+    title: '오늘 종업식! 🎓 · 봄방학 시작' };
+}
+function renderWinterDday(){
+  var el = $('#winterDday'); if (!el) return;
+  var now = new Date();
+  var info = winterDdayInfo(wdDayNum(now.getFullYear(), now.getMonth() + 1, now.getDate()));
+  if (!info){ el.hidden = true; el.innerHTML = ''; return; }
+  var items = [
+    ['start', '12월 24일(목) 방학식'],
+    ['back',  '1월 28일(목) 개학식'],
+    ['end',   '2월 12일(금) 종업식']
+  ];
+  var sub = items.map(function(it){
+    return it[0] === info.hl ? '<b>' + it[1] + '</b>' : it[1];
+  }).join('<i>·</i>');
+  el.hidden = false;
+  el.innerHTML =
+      '<div class="wd-in">'
+    +   '<div class="wd-period">방학기간: <b>2026.12.24(목)</b> - <b>2027.01.27(수)</b> · 방학 ' + WD_TOTAL + '일 · 평일 ' + WD_WEEKDAYS + '일</div>'
+    +   '<div class="wd-main">'
+    +     '<span class="wd-ico" aria-hidden="true">' + info.icon + '</span>'
+    +     '<div class="wd-title">' + esc(info.title) + '</div>'
+    +     '<span class="wd-badge' + (info.long ? ' long' : '') + '">' + esc(info.badge) + '</span>'
+    +   '</div>'
+    +   '<div class="wd-sub">' + sub + '</div>'
+    + '</div>';
+}
+
 function renderPrevUnfin(){
   var el = $('#prev'); if (!el || !state) return;
   var kid = activeKid();
@@ -10076,7 +10179,7 @@ function renderAll(){
   if (!state) return;
   renderClock(); renderWeather(); setSync(syncKind);
   renderKids(); renderClean(); renderReward(); renderWeek(); renderBrush();
-  renderPrevUnfin(); renderWant(); renderStudy(); renderReading(); renderCal(); renderMeal();
+  renderWinterDday(); renderPrevUnfin(); renderWant(); renderStudy(); renderReading(); renderCal(); renderMeal();
   setText('#appTitle', CFG.appTitle);
   var fs = $('#footStore');
   if (fs) fs.textContent = DB.isRemote()
