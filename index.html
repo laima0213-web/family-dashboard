@@ -1302,6 +1302,10 @@ button.wx:active{transform:scale(.96)}
 .wxs-summary .air.ok{background:#E7F6E8;color:#4E9A66}
 .wxs-summary .air.bad{background:#FFE8E1;color:#C1604A}
 .wxs-summary .air.vbad{background:#FBE0DC;color:#A9442F}
+.wxs-vsy{display:inline-flex;align-items:center;gap:3px;margin-top:6px;font-size:11.5px;letter-spacing:-.3px;line-height:1.5;padding:2px 9px;border-radius:999px;background:#F4EEE4;color:#7A6D5C}
+.wxs-vsy .ar{font-size:10.5px;line-height:1}
+.wxs-vsy.cool{background:#E4F1FD;color:#3E7CB1}
+.wxs-vsy.warm{background:#FFE8E1;color:#C1604A}
 .wxs-tabs{display:flex;gap:6px;margin-top:11px}
 .wxs-tab{height:30px;padding:0 14px;border-radius:999px;font-size:12.5px;display:flex;align-items:center;background:#FFFDF9;border:1.2px solid #EFE5D5;color:#A0937F;cursor:pointer;white-space:nowrap}
 .wxs-tab.on{background:#fff;border:1.7px solid #5E4D3D;color:#3D3229;box-shadow:0 2px 6px rgba(140,120,90,.14)}
@@ -11762,7 +11766,7 @@ function wxBuildUrls(){
       + '&hourly=temperature_2m,precipitation_probability,precipitation,weather_code,wind_speed_10m,relative_humidity_2m'
       + '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max'
       + '&current=temperature_2m,apparent_temperature,weather_code'
-      + '&forecast_days=10&timezone=Asia%2FSeoul',
+      + '&forecast_days=10&past_days=1&timezone=Asia%2FSeoul',   /* past_days=1 → 어제 같은 시각 기온 비교용 */
     air: 'https://air-quality-api.open-meteo.com/v1/air-quality?' + q + '&current=pm10,pm2_5&timezone=Asia%2FSeoul'
   };
 }
@@ -11866,6 +11870,32 @@ function wxHoursBuild(tab, HRS){
     + '<polyline points="' + lpts.join(' ') + '" fill="none" stroke="#C9DCEE" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>' + ldots + '</svg>';
   return { html: svg + items, total: total, unit: isWind ? 'm/s' : '' };
 }
+function wxYesterdayDiff(j){
+  var cur = (j && j.current) || {}, hr = (j && j.hourly) || {};
+  var times = hr.time || [], temps = hr.temperature_2m || [];
+  if (typeof cur.temperature_2m !== 'number' || !times.length) return null;
+  var ct = String(cur.time || '').slice(0, 13);   /* YYYY-MM-DDTHH */
+  if (ct.length < 13) return null;
+  var d0 = new Date(ct.slice(0, 10) + 'T12:00:00');
+  if (isNaN(d0.getTime())) return null;
+  d0.setDate(d0.getDate() - 1);
+  var iy = times.indexOf(ymd(d0) + ct.slice(10, 13) + ':00');
+  if (iy < 0){
+    var ic = times.indexOf(ct + ':00');
+    if (ic >= 24) iy = ic - 24; else return null;
+  }
+  var yt = temps[iy];
+  if (typeof yt !== 'number' || isNaN(yt)) return null;
+  var d = Math.round(cur.temperature_2m) - Math.round(yt);
+  return { diff: d, y: yt, cur: cur.temperature_2m };
+}
+function wxVsHtml(j){
+  var v = wxYesterdayDiff(j);
+  if (!v) return '';
+  if (v.diff === 0) return '<p class="wxs-vsy same">어제와 기온이 같아요</p>';
+  var up = v.diff > 0;
+  return '<p class="wxs-vsy ' + (up ? 'warm' : 'cool') + '"><span class="ar">' + (up ? '▲' : '▼') + '</span>어제보다 ' + Math.abs(v.diff) + '° ' + (up ? '높아요' : '낮아요') + '</p>';
+}
 function wxWeekHtml(j){
   var d = j.daily || {}, hr = j.hourly || {};
   var days = d.time || [];
@@ -11875,7 +11905,11 @@ function wxWeekHtml(j){
   var wd = ['일','월','화','수','목','금','토'];
   var hasToday = days.indexOf(todayK) >= 0;
   var rows = '';
-  for (var i = 0; i < days.length && i < 10; i++){
+  var idxs = [];
+  for (var q = 0; q < days.length; q++){ if (String(days[q]) >= todayK) idxs.push(q); }
+  if (!idxs.length){ for (var q2 = 0; q2 < days.length; q2++) idxs.push(q2); }
+  for (var ii = 0; ii < idxs.length && ii < 10; ii++){
+    var i = idxs[ii];
     var ds = days[i];
     var isToday = (ds === todayK) || (!hasToday && i === 0);
     var isTom = (ds === tomK) || (!hasToday && i === 1);
@@ -11957,6 +11991,7 @@ function wxRender(){
   var hb = wxHoursBuild(WX.tab, HRS);
   body.innerHTML = head
     + '<p class="wxs-summary">' + summary + '</p>'
+    + wxVsHtml(j)
     + tabsHtml
     + '<div class="wxs-hwrap">'
     +   (hb.unit ? '<span class="wxs-unit">' + hb.unit + '</span>' : '')
