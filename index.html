@@ -3057,6 +3057,131 @@ body.pk-open{overflow:hidden}
 .pk-flash{z-index:6}
 .pk-revwrap{padding-bottom:26px}
 
+/* ============================================================
+   🎨 아이별 연한 파스텔 구분 테마 (2026-12-26)
+   · 윤(k1) = 연한 파스텔 민트 / 봄(k2) = 연한 파스텔 코랄피치
+   · body[data-kid] 와 카드·칩의 [data-kid] 로만 색이 바뀐다
+   · 부모·전체·기본 크림 톤(--bg·--paper)은 그대로 둔다
+   ============================================================ */
+[data-kid="k1"]{
+  --kb1:#EFF9F6; --kb2:#F4FBF9; --kline:#A8DFD0; --kline2:#D3EEE6;
+  --kpt:#1F8E73; --kptd:#16745E; --ksoft:#DFF3ED; --kdone:#DDF3EC; --kdoneline:#C2E8DD;
+  --kink:#1E6B59; --kring:rgba(31,142,115,.20);
+}
+[data-kid="k2"]{
+  --kb1:#FFF3EE; --kb2:#FFF7F3; --kline:#F8C5B4; --kline2:#FADDD1;
+  --kpt:#D86544; --kptd:#BA4E30; --ksoft:#FCE5DB; --kdone:#FCE3D9; --kdoneline:#F5CDBE;
+  --kink:#9E4429; --kring:rgba(216,101,68,.18);
+}
+/* ── 구분 칩 (.who.k1 / .who.k2) ── */
+.who.k1{background:#EFF9F6;color:#16745E}
+.who.k2{background:#FFF3EE;color:#BA4E30}
+/* ── 홈 프로필 카드 — 각자 자기 톤을 늘 살짝 ── */
+.kid.k1{background:linear-gradient(160deg,#EFF9F6,#F6FCFA);border-color:#D3EEE6}
+.kid.k2{background:linear-gradient(160deg,#FFF3EE,#FFF8F4);border-color:#FADDD1}
+.kid.k1 .prof-ava{background:linear-gradient(160deg,#E3F5EF,#F2FBF7);border-color:#B9E4D8}
+.kid.k2 .prof-ava{background:linear-gradient(160deg,#FDE7DD,#FFF4EE);border-color:#F6D2C3}
+.kid.k1 .prof-ava.none{background:linear-gradient(150deg,#EFF9F6,#E3F5EF);border-color:#A8DFD0}
+.kid.k2 .prof-ava.none{background:linear-gradient(150deg,#FFF3EE,#FCE5DB);border-color:#F8C5B4}
+.kid.k1 .kdot.done{background:#D7F1E9;color:#1F8E73}
+.kid.k2 .kdot.done{background:#FCE0D4;color:#C45534}
+.kid.k1 .pms.on{background:#DFF3ED;color:#16745E}
+.kid.k2 .pms.on{background:#FCE5DB;color:#BA4E30}
+.kid.k1.kid-hf:not(.on){box-shadow:0 0 0 2px #B9E4D8 inset,var(--shadow)}
+.kid.k2.kid-hf:not(.on){box-shadow:0 0 0 2px #F6D2C3 inset,var(--shadow)}
+.kid[data-kid].on{box-shadow:0 0 0 2px var(--kline) inset, 0 4px 14px var(--kring), var(--shadow)}
+.kid[data-kid] .pt-badge{color:var(--kptd);background:var(--ksoft);border-color:var(--kline)}
+.kid[data-kid] .prof-edit[data-act="pkmn-open"]{background:linear-gradient(150deg,#FFFFFF,var(--ksoft));border-color:var(--kline);color:var(--kptd)}
+.kid[data-kid] .prof-edit[data-act="pkmn-dex"]{background:#fff;border-color:var(--kline);color:var(--kptd)}
+/* ── 선택한 아이 '오늘의 기록' 카드 + 공부 체크리스트 ── */
+.kd[data-kid]{background:linear-gradient(160deg,var(--kb1),var(--kb2));border-color:var(--kline)}
+.kd[data-kid] .kd-title{color:var(--kptd)}
+.kd[data-kid] .kd-fold{background:#fff;border-color:var(--kline);color:var(--kptd)}
+.kd[data-kid] .st-badge{color:var(--kptd);background:var(--ksoft);border-color:var(--kline)}
+.kd[data-kid] .st-prog{background:var(--kline2)}
+.kd[data-kid] .st-prog i{background:linear-gradient(90deg,var(--kline),var(--kpt))}
+.kd[data-kid] .st-tab:not(.st-tab-stat){background:#fff;border-color:var(--kline2);color:var(--kptd)}
+.kd[data-kid] .st-tab.on{background:var(--kpt);border-color:var(--kpt);color:#fff}
+.kd[data-kid] .st-tab.on i{background:#fff;color:var(--kptd)}
+.kd[data-kid] .st-tab.st-tab-stat{background:linear-gradient(100deg,#EFE4FF,#E1F6EA);border-color:#D2BCF0;color:#6943A6}
+.kd[data-kid] .rt{background:#fff;border-color:var(--kline2)}
+.kd[data-kid] .rt.done{background:var(--kdone);border-color:var(--kdoneline)}
+.kd[data-kid] .rchk{border-color:var(--kline)}
+.kd[data-kid] .rt.done .rchk{background:var(--kpt);border-color:var(--kpt)}
+.kd[data-kid] .rt.done .rtt{color:#93A59F}
+.kd[data-kid] .rt-add input{border-color:var(--kline);background:#fff}
+.kd[data-kid] .rt-add .addb{background:var(--ksoft);border-color:var(--kline);color:var(--kptd)}
+.kd[data-kid] .st-empty{background:#fff;border-color:var(--kline2)}
+.kd[data-kid] .st-lock{background:#fff;border-color:var(--kline2);color:var(--kptd)}
+.kd[data-kid] .st-lock.on{background:var(--ksoft);border-color:var(--kline);color:var(--kptd)}
+.kd[data-kid] .remain-box{background:#fff;border-color:var(--kline2)}
+.kd[data-kid] .remain-box .rb-ico{border-color:var(--kline2)}
+.kd[data-kid] .remain-box .rb-txt b{color:var(--kptd)}
+.kd[data-kid] .remain-box .rb-txt small{color:var(--kpt)}
+.kd[data-kid] .remain-box.all{background:var(--kdone);border-color:var(--kline)}
+.kd[data-kid] .remain-box.all .rb-txt b{color:var(--kink)}
+.kd[data-kid] .remain-box.all .rb-txt small{color:var(--kpt)}
+/* ── 📌 전날 미완료 할 일 ── */
+#prev[data-kid] .pu-who{color:var(--kptd);background:var(--ksoft);border-color:var(--kline)}
+#prev[data-kid] .pu-cnt{background:var(--kpt)}
+#prev[data-kid] .pu-row{background:#fff;border-color:var(--kline2)}
+#prev[data-kid] .pu-chk{border-color:var(--kline)}
+#prev[data-kid] .pu-date{color:var(--kptd);background:var(--ksoft);border-color:var(--kline2)}
+#prev[data-kid] .pu-go{color:var(--kptd);background:var(--ksoft);border-color:var(--kline)}
+#prev[data-kid] .pu-empty{color:var(--kptd);background:var(--kb2);border-color:var(--kline2)}
+/* ── 📅 이번 주 밀림 체크 — 이름 칸 ── */
+.wk tbody tr[data-kid="k1"] td.name{color:#16745E}
+.wk tbody tr[data-kid="k2"] td.name{color:#BA4E30}
+/* ── 📚 이번 달의 독서리스트 ── */
+#reading[data-kid] .ktag.gtag{color:var(--kptd);background:var(--ksoft);border-color:var(--kline)}
+#reading[data-kid] .rd{border-color:var(--kline2)}
+#reading[data-kid] .rd-hint{color:var(--kpt);background:var(--kb1);border-color:var(--kline2)}
+#reading[data-kid] .rd-hint b{color:var(--kptd)}
+#reading[data-kid] .rd-add input{border-color:var(--kline);background:#fff}
+#reading[data-kid] .rd-add .addb{color:var(--kptd);border-color:var(--kline);background:var(--ksoft)}
+#reading[data-kid] .rd-empty{background:#fff;border-color:var(--kline2)}
+/* ── 🎁 한 달 보상 도장판 — 아이별 ★ 색 ── */
+.rwk[data-kid="k1"] .rwk-h b{color:#16745E}
+.rwk[data-kid="k2"] .rwk-h b{color:#BA4E30}
+.rwk[data-kid="k1"] .st.on{background:linear-gradient(160deg,#DDF3EC,#BFE8DC);border-color:#A8DFD0;color:#16745E}
+.rwk[data-kid="k2"] .st.on{background:linear-gradient(160deg,#FCE3D9,#F8CFBF);border-color:#F8C5B4;color:#BA4E30}
+.rwk[data-kid="k1"] .st.today{box-shadow:0 0 0 2px #A8DFD0;color:#16745E}
+.rwk[data-kid="k2"] .st.today{box-shadow:0 0 0 2px #F8C5B4;color:#BA4E30}
+/* ── 🏆 오늘도 치카 100원! ── */
+#brush[data-kid]{border-color:var(--kline)}
+#brush[data-kid] .br-tabs{background:var(--ksoft)}
+#brush[data-kid] .br-tab.on{background:var(--kpt);color:#fff;box-shadow:0 2px 6px var(--kring)}
+#brush[data-kid] .br-money{color:var(--kptd)}
+#brush[data-kid] .br-tot>div{background:linear-gradient(160deg,var(--kb1),var(--kb2));border-color:var(--kline2)}
+#brush[data-kid] .br-tot b{color:var(--kptd)}
+#brush[data-kid] .br-c.ok .br-coin{background:radial-gradient(circle at 34% 26%,var(--kline),var(--kpt) 68%,var(--kptd));
+  border-color:var(--kptd);box-shadow:0 2px 6px var(--kring)}
+#brush[data-kid] .br-c.today{border-color:var(--kline);box-shadow:0 0 0 2px var(--kring);background:var(--kb2)}
+#brush[data-kid] .br-c.today .br-d{color:var(--kptd)}
+/* ── 🐤 치즈집 청소 — 아이 버튼 ── */
+.cbtn[data-kid="k1"]:not(.on){border-color:#B9E4D8;color:#16745E;background:#F6FCFA}
+.cbtn[data-kid="k2"]:not(.on){border-color:#F6D2C3;color:#BA4E30;background:#FFF9F6}
+.cbtn[data-kid="k1"].on{background:#1F8E73;border-color:#1F8E73;box-shadow:0 4px 10px rgba(31,142,115,.28)}
+.cbtn[data-kid="k2"].on{background:#D86544;border-color:#D86544;box-shadow:0 4px 10px rgba(216,101,68,.26)}
+/* ── 🛒 이거 사주세요 — 아이 선택 칩 ── */
+.chip.on[data-kid="k1"]{background:#1F8E73;border-color:#1F8E73}
+.chip.on[data-kid="k2"]{background:#D86544;border-color:#D86544}
+/* ── 🏫 주간계획 아이 칩 ── */
+.sw-kid[data-m="k1"]:not(.on){border-color:#A8DFD0;color:#16745E;background:#F2FBF8}
+.sw-kid[data-m="k2"]:not(.on){border-color:#F8C5B4;color:#BA4E30;background:#FFF7F3}
+.sw-kid.on[data-m="k1"]{background:#1F8E73;border-color:#1F8E73}
+.sw-kid.on[data-m="k2"]{background:#D86544;border-color:#D86544}
+/* ── 📊 루틴 통계 모달 — 보고 있는 아이 ── */
+.sm-card[data-kid] .sm-kid.on{background:var(--kpt);border-color:var(--kpt);box-shadow:0 3px 9px var(--kring)}
+.sm-card[data-kid] .sm-d.today{box-shadow:inset 0 0 0 1.5px var(--kline)}
+.sm-card[data-kid] .sm-d.sel{background:var(--ksoft);border-color:var(--kline);color:var(--kptd);box-shadow:0 2px 8px var(--kring)}
+.sm-card[data-kid] .sm-cnt{color:var(--kptd);background:var(--ksoft)}
+.sm-card[data-kid] .sm-d.sel .sm-cnt{background:#fff}
+.sm-card[data-kid] .sm-detail{background:var(--kb2);border-color:var(--kline2)}
+.sm-card[data-kid] .sm-dh b{color:var(--kptd)}
+.sm-card[data-kid] .sm-dh span{color:var(--kpt)}
+.sm-card[data-kid] .sm-li.done .mk{background:var(--kpt);border-color:var(--kpt)}
+
 </style>
 </head>
 <body>
@@ -8194,6 +8319,8 @@ function kidProfileHtml(id){
 function renderKidDetail(){
   var el = $('#kidDetail'); if (!el || !state || !prefs) return;
   var id = activeKid(), fam = FAMILY[id] || {};
+  el.setAttribute('data-kid', id);                        /* 🎨 선택한 아이 파스텔 테마 */
+  document.body.setAttribute('data-kid', id);             /* 🎨 지금 고른 아이 */
   if (!prefs.kidOpen){ el.hidden = true; el.innerHTML = ''; return; }
   el.hidden = false;
   var hf = studyDone(id) ? '📘🙌' : '';
@@ -8219,6 +8346,7 @@ function renderKidDetail(){
 function renderKids(){
   KIDS.forEach(function(id, i){
     var el = $(i === 0 ? '#kidA' : '#kidB'); if (!el) return;
+    el.setAttribute('data-kid', id);   /* 🎨 아이별 파스텔 테마 — 윤(k1)=민트 / 봄(k2)=코랄피치 */
     el.innerHTML = kidProfileHtml(id);
     var on = (prefs.activeKid === id) && !!prefs.kidOpen;
     el.classList.toggle('on', on);
@@ -8267,7 +8395,7 @@ function renderClean(){
     + '<div class="clean-t">' + esc(hint) + '</div>'
     + '<div class="clean-btns">'
     +   KIDS.map(function(id){
-          return '<button class="cbtn' + (cleanOnDate(id, sel) ? ' on' : '') + '" type="button" data-act="clean" data-m="' + id + '">'
+          return '<button class="cbtn' + (cleanOnDate(id, sel) ? ' on' : '') + '" type="button" data-act="clean" data-m="' + id + '" data-kid="' + id + '">'
             + esc(FAMILY[id].name) + ' <span class="n">' + cleanCount(id, mon) + '</span></button>';
         }).join('')
     + '</div>'
@@ -8313,7 +8441,7 @@ function renderReward(){
         ? '<button class="' + cls + '" type="button" data-act="rew-cell" data-k="' + key + '" data-m="' + id + '" title="' + lbl + ' 수정">' + txt + '</button>'
         : '<span class="' + cls + '" title="' + lbl + '">' + txt + '</span>';
     }
-    return '<div class="rwk"><div class="rwk-h"><span class="ava xs">' + AVATAR[fam.av] + '</span><b>' + esc(fam.name) + '</b>'
+    return '<div class="rwk" data-kid="' + id + '"><div class="rwk-h"><span class="ava xs">' + AVATAR[fam.av] + '</span><b>' + esc(fam.name) + '</b>'
       + '<span class="rbadge">' + won(fam.reward) + '</span>'
       + '<span class="rwk-m">이번 달 ★' + md + '/' + lastDay + ' · 연속 ' + st + '일</span></div>'
       + '<div class="stamps">' + cells + '</div></div>';
@@ -8376,6 +8504,7 @@ function renderBrush(){
   var mk = brushMonth(), yr = Number(mk.slice(0,4)), monNum = Number(mk.slice(5,7));
   var isNow = (mk === monthKeyOf());
   var kid = brushKid(), map = brushMap(kid, mk), tk = todayKey();
+  el.setAttribute('data-kid', kid);   /* 🎨 치카 달력도 고른 아이(윤=민트·봄=코랄피치) 톤으로 */
   /* 1일이 무슨 요일인지 → 월요일 시작 칸 수 */
   var lead = (new Date(yr, monNum - 1, 1).getDay() + 6) % 7;
   var lastDay = new Date(yr, monNum, 0).getDate();
@@ -8542,6 +8671,7 @@ function renderWinterDday(){
 function renderPrevUnfin(){
   var el = $('#prev'); if (!el || !state) return;
   var kid = activeKid();
+  if (el) el.setAttribute('data-kid', kid);   /* 🎨 선택한 아이 파스텔 테마 */
   var p = prevUnfinished(kid);
   var md = cleanMd(p.key), n = p.items.length;
   var who = (FAMILY[kid] || {}).name || '';
@@ -8602,7 +8732,7 @@ function renderWeek(){
       }
       return '<td><span class="cell ' + cls + '">' + txt + '</span></td>';
     }).join('');
-    return '<tr><td class="name">' + esc(FAMILY[id].name) + '</td>' + tds + '</tr>';
+    return '<tr data-kid="' + id + '"><td class="name">' + esc(FAMILY[id].name) + '</td>' + tds + '</tr>';   /* 🎨 아이별 이름 색 */
   }).join('');
 
   var clean = KIDS.filter(function(id){ return lastWeekMiss(id) === 0; });
@@ -8630,7 +8760,7 @@ function renderWeek(){
 function renderWant(){
   var el = $('#want'); if (!el || !state || !prefs) return;
   var whoBtns = MEMBERS.map(function(id){
-    return '<button class="chip' + (prefs.wantWho === id ? ' on' : '') + '" type="button" data-act="want-who" data-w="' + id + '">' + esc(FAMILY[id].name) + '</button>';
+    return '<button class="chip' + (prefs.wantWho === id ? ' on' : '') + '" type="button" data-act="want-who" data-w="' + id + '" data-kid="' + id + '">' + esc(FAMILY[id].name) + '</button>';
   }).join('');
   var items = state.want.slice().sort(function(a,b){
     return ((a.done ? 1 : 0) - (b.done ? 1 : 0)) || (tsNum(b.ts) - tsNum(a.ts));
@@ -9138,6 +9268,7 @@ function renderStudyMonth(){
   var body = $('#smBody'); if (!body) return;
   var card = $('#smCard'), keepTop = card ? card.scrollTop : 0;
   var kid = smKidId();
+  if (card) card.setAttribute('data-kid', kid);   /* 🎨 루틴 통계 모달도 보고 있는 아이 톤으로 */
   if (card && card.classList) card.classList.toggle('wide', smTab === 'week');
   body.innerHTML = smHeadHtml(kid) + (smTab === 'month' ? smMonthHtml(kid) : smTab === 'wb' ? smWbHtml(kid) : smWeekHtml(kid));
   if (card) card.scrollTop = keepTop;
@@ -9879,6 +10010,7 @@ function readingShift(delta){
 function renderReading(){
   var el = $('#reading'); if (!el || !state || !prefs) return;
   var kid = readingKid(), list = readingBooks();
+  el.setAttribute('data-kid', kid);   /* 🎨 독서리스트도 고른 아이 파스텔 테마 */
   var mk = readingMonth(), monNum = Number(mk.slice(5,7)), isNow = (mk === monthKeyOf());
   var kidName = (FAMILY[kid] || {}).name || '';
   var head = isNow ? '📚 이번 달의 독서리스트' : '📚 ' + monNum + '월 독서리스트';
