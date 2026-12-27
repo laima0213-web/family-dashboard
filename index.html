@@ -3182,6 +3182,52 @@ body.pk-open{overflow:hidden}
 .sm-card[data-kid] .sm-dh span{color:var(--kpt)}
 .sm-card[data-kid] .sm-li.done .mk{background:var(--kpt);border-color:var(--kpt)}
 
+/* ============================================================
+   📚 시기별 교재 전환 (2026-12-27) — '오늘의 기록' 바로 아래 · '전날 미완료 할 일' 바로 위
+   · 아주 촘촘한 한 줄씩 쌓인 컴팩트 카드 (윤=k1 민트 / 봄=k2 코랄피치 테마 자동)
+   · 저장: 전용 잎 경로 textbook_roadmap_v1/{k1|k2}/{rowId} · state·기존 기록은 건드리지 않는다
+   ============================================================ */
+#tbRoad{padding:8px 10px;border-radius:12px;background:linear-gradient(160deg,var(--kb1,#FFFDFA),var(--kb2,#FFFDFA));border:1px solid var(--kline,#F0E7D7)}
+#tbRoad .tb-hd{display:flex;align-items:center;gap:5px;margin-bottom:1px;min-width:0}
+#tbRoad .tb-hd b{font-size:12.5px;font-weight:900;color:var(--kptd,#463C34);letter-spacing:-.4px;white-space:nowrap}
+#tbRoad .tb-sub{font-size:10px;font-weight:700;color:var(--kpt,#95897B);opacity:.82;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#tbRoad .tb-add{margin-left:auto;flex:0 0 auto;border:1px solid var(--kline,#EADFCB);background:#fff;color:var(--kptd,#6F6252);
+  border-radius:999px;font-size:10.5px;font-weight:800;padding:2px 8px 3px;line-height:1.2;cursor:pointer;white-space:nowrap}
+#tbRoad .tb-add:active{transform:scale(.95)}
+#tbRoad .tb-rows{display:flex;flex-direction:column}
+#tbRoad .tb-row{display:flex;align-items:center;gap:6px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--kline2,#EFE5D4);
+  padding:2.5px 0;min-height:0;line-height:1.25;font-size:11.5px;color:#463C34;cursor:pointer}
+#tbRoad .tb-row:first-child{border-top:0}
+#tbRoad .tb-row:active{opacity:.65}
+#tbRoad .tb-tag{flex:0 0 auto;min-width:36px;text-align:center;font-size:10px;font-weight:800;border-radius:6px;padding:1px 6px 2px;line-height:1.25;letter-spacing:-.2px;white-space:nowrap}
+#tbRoad .tb-txt{flex:1;min-width:0;font-size:11.5px;word-break:keep-all;overflow-wrap:anywhere}
+#tbRoad .tb-arw{display:inline-block;margin:0 2px;color:var(--kpt,#95897B);font-weight:800}
+#tbRoad .tb-empty{font-size:11.5px;font-weight:700;color:var(--kpt,#95897B);padding:2px 0 1px;line-height:1.3;word-break:keep-all}
+#tbRoad .tb-tag.c-en{background:#E1EEFD;color:#2F6BB8}
+#tbRoad .tb-tag.c-ma{background:#DFF4EA;color:#1F8A66}
+#tbRoad .tb-tag.c-ko{background:#FFF1CC;color:#97660F}
+#tbRoad .tb-tag.c-sc{background:#FDE3E9;color:#BC4A6A}
+#tbRoad .tb-tag.c-pu{background:#EDE5FC;color:#6A52B8}
+/* 교재 전환 추가·수정 시트 (wbSheet 과 같은 모양 · 비번 없이 바로 저장) */
+.sheet.tbsheet{z-index:97}
+.tbsheet .sheet-card{padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+.tbs-chips{display:flex;flex-wrap:wrap;gap:5px}
+.tbs-chip{font-size:11.5px;font-weight:800;padding:6px 10px;border-radius:999px;background:#fff;border:1.5px solid #E7DCCB;color:#8B7A63;cursor:pointer;white-space:nowrap}
+.tbs-chip.c-en.on{background:#E1EEFD;border-color:#B7D3F6;color:#2F6BB8}
+.tbs-chip.c-ma.on{background:#DFF4EA;border-color:#A8DFC7;color:#1F8A66}
+.tbs-chip.c-ko.on{background:#FFF1CC;border-color:#F0D79E;color:#97660F}
+.tbs-chip.c-sc.on{background:#FDE3E9;border-color:#F2BDCF;color:#BC4A6A}
+.tbs-chip.c-pu.on{background:#EDE5FC;border-color:#D5C8F2;color:#6A52B8}
+.tbsheet .tbs-in{width:100%;height:38px;border:1.5px solid #EADFCF;border-radius:11px;background:#FFFCF6;padding:0 10px;
+  font-size:14px;font-weight:700;color:#463C34}
+.tbsheet .tbs-in:focus{outline:none;border-color:var(--kpt,#5FA97A);background:#fff;box-shadow:0 0 0 2px var(--kring,rgba(95,169,122,.18))}
+.tbs-btns{display:flex;gap:6px;margin-top:13px}
+.tbs-btns button{height:42px;border-radius:13px;font-family:inherit;font-size:14px;font-weight:900;letter-spacing:-.3px;cursor:pointer}
+.tbs-btns button:active{transform:scale(.97)}
+.tbs-save{flex:1.6 1 0;min-width:0;border:0;background:var(--kpt,#5FA97A);color:#fff;box-shadow:0 3px 9px var(--kring,rgba(95,169,122,.28))}
+.tbs-del{flex:.8 1 0;min-width:0;border:1px solid #F3C9C9;background:#FFF4F4;color:#C46262}
+.tbs-cancel{flex:1 1 0;min-width:0;border:1px solid #E7DCCB;background:#FFF9EE;color:#8B7A63}
+
 </style>
 </head>
 <body>
@@ -3261,6 +3307,8 @@ body.pk-open{overflow:hidden}
       <section class="card kid k2 prof" id="kidB" data-act="kid-pick" data-m="k2" role="button" tabindex="0" aria-label="둘째 프로필"></section>
     </div>
     <section class="card kd" id="kidDetail" aria-label="선택한 아이 오늘 기록"></section>
+    <!-- 📚 시기별 교재 전환 (12-27) — 오늘의 기록 바로 아래 · 전날 미완료 바로 위 · 슬기로운 겨울방학과 실시간 연동 -->
+    <section class="card tb-road" id="tbRoad" aria-label="시기별 교재 전환"></section>
     <section class="card" id="prev" aria-label="전날 미완료 할 일"></section>
     <section class="card" id="week" aria-label="이번 주 밀림 체크"></section>
     <section class="card" id="reading" aria-label="이번 달의 독서리스트"></section>
@@ -3474,6 +3522,15 @@ body.pk-open{overflow:hidden}
   <div class="sheet-card" role="dialog" aria-modal="true" aria-label="문제집 진도 수정">
     <div class="sheet-h"><b id="wbSheetTitle">✏️ 교재 진행 수정</b><button type="button" data-act="wb-close" aria-label="닫기">✕</button></div>
     <div id="wbSheetBody"></div>
+  </div>
+</div>
+
+<!-- 📚 시기별 교재 전환 — 추가·수정 시트 (비번 없이 바로 저장 · 12-27) -->
+<div class="sheet tbsheet" id="tbSheet" hidden>
+  <div class="sheet-bd" data-act="tb-close"></div>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-label="시기별 교재 전환">
+    <div class="sheet-h"><b id="tbSheetTitle">📚 교재 전환 추가</b><button type="button" data-act="tb-close" aria-label="닫기">✕</button></div>
+    <div id="tbSheetBody"></div>
   </div>
 </div>
 
@@ -8356,6 +8413,7 @@ function renderKids(){
   });
   renderKidDetail();
   renderPrevUnfin();
+  renderTextbookRoadmap();
   renderChips();
 }
 
@@ -9967,6 +10025,202 @@ function wbDelete(){
 }
 
 /* ============================================================
+   12-3-b. 📚 시기별 교재 전환 (2026-12-27)
+   · 저장: 전용 잎 경로 textbook_roadmap_v1/{k1|k2}/{rowId}
+       = { subject, color:'en'|'ma'|'ko'|'sc'|'pu', text, order, updatedAt }
+   · state · reading · days · agit/yunbom_agit_v1 · vacation 은 절대 건드리지 않는다
+   · 윤봄패밀리 ↔ 슬기로운 겨울방학(비밀 아지트) 양방향 실시간 연동 (같은 잎 경로를 읽고 쓴다)
+   · 처음에는 비어 있다 — 아이별 0줄이면 안내 한 줄만 보여 준다
+   ============================================================ */
+var TB_PATH = CONFIG.DB_ROOT + '/textbook_roadmap_v1';
+var TB_CACHE = 'familyDash.tbRoad.v1';
+var TB_COLORS = [
+  { k: 'en', label: '파랑' },
+  { k: 'ma', label: '민트' },
+  { k: 'ko', label: '노랑' },
+  { k: 'sc', label: '코랄' },
+  { k: 'pu', label: '보라' }
+];
+var tbData = { k1: {}, k2: {} };
+var tbConnected = false;
+var tbSheetMode = '', tbSheetKid = '', tbSheetId = '', tbSheetColor = 'en';
+function tbValidColor(c){
+  for (var i = 0; i < TB_COLORS.length; i++) if (TB_COLORS[i].k === c) return c;
+  return '';
+}
+function tbRowsOf(kid){
+  var m = (tbData && tbData[kid] && typeof tbData[kid] === 'object') ? tbData[kid] : {};
+  var out = [];
+  Object.keys(m).forEach(function(id){
+    var r = m[id]; if (!r || typeof r !== 'object') return;
+    out.push({
+      id: id,
+      subject: String(r.subject == null ? '' : r.subject),
+      color: tbValidColor(r.color) || 'en',
+      text: String(r.text == null ? '' : r.text),
+      order: Number(r.order) || 0,
+      updatedAt: Number(r.updatedAt) || 0
+    });
+  });
+  out.sort(function(a, b){
+    return ((a.order || 0) - (b.order || 0)) || ((a.updatedAt || 0) - (b.updatedAt || 0));
+  });
+  return out;
+}
+function tbSaveCache(){ try { localStorage.setItem(TB_CACHE, JSON.stringify(tbData)); } catch(e){} }
+function tbLoadCache(){
+  try {
+    var v = JSON.parse(localStorage.getItem(TB_CACHE) || 'null');
+    if (v && typeof v === 'object') tbData = { k1: (v.k1 && typeof v.k1 === 'object') ? v.k1 : {}, k2: (v.k2 && typeof v.k2 === 'object') ? v.k2 : {} };
+  } catch(e){}
+}
+/* Firebase 실시간 리스너 (전용 잎 경로만) — 처음 켜질 때 한 번만 */
+function tbConnect(){
+  tbLoadCache();
+  renderTextbookRoadmap();
+  if (tbConnected) return;
+  if (!DB.isRemote() || typeof firebase === 'undefined') return;
+  try {
+    var ref = firebase.database().ref(TB_PATH);
+    tbConnected = true;
+    ref.on('value', function(snap){
+      var v = snap.val() || {};
+      tbData = {
+        k1: (v.k1 && typeof v.k1 === 'object') ? v.k1 : {},
+        k2: (v.k2 && typeof v.k2 === 'object') ? v.k2 : {}
+      };
+      tbSaveCache();
+      renderTextbookRoadmap();
+    }, function(){
+      tbConnected = false;
+    });
+  } catch(e){ tbConnected = false; }
+}
+function tbArrowHtml(text){
+  return String(text || '').split(/\s*(?:→|->)\s*/).map(function(p){ return esc(p); }).join('<span class="tb-arw">→</span>');
+}
+function renderTextbookRoadmap(){
+  var el = $('#tbRoad'); if (!el || !state) return;
+  var kid = activeKid();
+  el.setAttribute('data-kid', kid);
+  var rows = tbRowsOf(kid);
+  var html = '<div class="tb-hd"><b>📚 시기별 교재 전환</b><span class="tb-sub">방학·학기 흐름</span>'
+    + '<button class="tb-add" type="button" data-act="tb-add" data-kid="' + esc(kid) + '" aria-label="교재 전환 추가">+ 추가</button></div>';
+  if (!rows.length){
+    html += '<div class="tb-empty">아직 등록된 교재가 없어요 · + 추가를 눌러 적어 보세요!</div>';
+  } else {
+    html += '<div class="tb-rows">' + rows.map(function(r){
+      return '<button class="tb-row" type="button" data-act="tb-edit" data-id="' + esc(r.id) + '" title="눌러서 수정·삭제">'
+        + '<span class="tb-tag c-' + r.color + '">' + esc(r.subject || '교재') + '</span>'
+        + '<span class="tb-txt">' + tbArrowHtml(r.text) + '</span></button>';
+    }).join('') + '</div>';
+  }
+  el.innerHTML = html;
+}
+function tbSheetHtml(){
+  var kid = tbSheetKid || activeKid();
+  var isEdit = tbSheetMode === 'edit';
+  var cur = null;
+  if (isEdit){
+    tbRowsOf(kid).forEach(function(r){ if (r.id === tbSheetId) cur = r; });
+  }
+  var subject = cur ? cur.subject : '';
+  var text = cur ? cur.text : '';
+  var color = tbValidColor(cur ? cur.color : tbSheetColor) || 'en';
+  var chips = TB_COLORS.map(function(c){
+    return '<button type="button" class="tbs-chip c-' + c.k + (color === c.k ? ' on' : '') + '" data-act="tb-color" data-c="' + c.k + '" aria-pressed="' + (color === c.k ? 'true' : 'false') + '">' + c.label + '</button>';
+  }).join('');
+  return '<div class="wbs-lbl">과목</div>'
+    + '<input class="tbs-in" id="tbSubject" type="text" maxlength="12" autocomplete="off" placeholder="예: 영어" value="' + esc(subject) + '">'
+    + '<div class="wbs-lbl">색상</div>'
+    + '<div class="tbs-chips" id="tbColors">' + chips + '</div>'
+    + '<div class="wbs-lbl">교재 흐름</div>'
+    + '<input class="tbs-in" id="tbText" type="text" maxlength="160" autocomplete="off" placeholder="예: ~1/15 하루그래머 → 1/18~ EBS 영문법 → 2월 단어장" value="' + esc(text) + '">'
+    + '<div class="tbs-btns">'
+    + (isEdit
+        ? '<button type="button" class="tbs-save" data-act="tb-save">저장</button><button type="button" class="tbs-del" data-act="tb-del">삭제</button>'
+        : '<button type="button" class="tbs-save" data-act="tb-save">저장</button>')
+    + '<button type="button" class="tbs-cancel" data-act="tb-close">취소</button></div>';
+}
+function tbOpenSheet(mode, id){
+  if (!state) return;
+  var kid = activeKid();
+  tbSheetKid = kid;
+  tbSheetMode = (mode === 'edit') ? 'edit' : 'add';
+  tbSheetId = (mode === 'edit') ? String(id || '') : '';
+  var cur = null;
+  if (tbSheetMode === 'edit') tbRowsOf(kid).forEach(function(r){ if (r.id === tbSheetId) cur = r; });
+  if (tbSheetMode === 'edit' && !cur) return;
+  tbSheetColor = cur ? (tbValidColor(cur.color) || 'en') : 'en';
+  var sh = $('#tbSheet'); if (!sh) return;
+  var card = sh.querySelector('.sheet-card'); if (card) card.setAttribute('data-kid', kid);
+  var tt = $('#tbSheetTitle');
+  if (tt) tt.textContent = (tbSheetMode === 'edit' ? '✏️ 교재 전환 수정' : '📚 교재 전환 추가') + ' · ' + ((FAMILY[kid] || {}).name || '');
+  var body = $('#tbSheetBody'); if (body) body.innerHTML = tbSheetHtml();
+  sh.hidden = false;
+  avTell();
+  if (tbSheetMode === 'add') setTimeout(function(){ var s = $('#tbSubject'); if (s){ try { s.focus(); } catch(e){} } }, 80);
+}
+function tbCloseSheet(){
+  tbSheetMode = ''; tbSheetId = '';
+  var sh = $('#tbSheet'); if (sh) sh.hidden = true;
+  avTell();
+}
+/* 잎 경로 하나에만 쓴다: textbook_roadmap_v1/{kid}/{rowId} (row === null 이면 삭제) */
+function tbWrite(kid, id, row, done){
+  var applyLocal = function(){
+    if (row === null){ if (tbData[kid]) delete tbData[kid][id]; }
+    else { tbData[kid] = tbData[kid] || {}; tbData[kid][id] = row; }
+    tbSaveCache();
+    renderTextbookRoadmap();
+  };
+  if (DB.isRemote() && typeof firebase !== 'undefined'){
+    try {
+      var ref = firebase.database().ref(TB_PATH + '/' + kid + '/' + id);
+      var p = (row === null) ? ref.remove() : ref.set(row);
+      p.then(function(){ applyLocal(); if (done) done(true); })
+       .catch(function(){ toast('저장하지 못했어요 · 연결을 확인해 주세요', 2200); if (done) done(false); });
+    } catch(e){ toast('저장하지 못했어요 · 연결을 확인해 주세요', 2200); if (done) done(false); }
+  } else {
+    applyLocal(); if (done) done(true);
+  }
+}
+function tbSave(){
+  var kid = tbSheetKid || activeKid();
+  var subjEl = $('#tbSubject'), txtEl = $('#tbText');
+  var subject = subjEl ? String(subjEl.value || '').replace(/\s+/g, ' ').trim().slice(0, 12) : '';
+  var text = txtEl ? String(txtEl.value || '').replace(/\s+/g, ' ').trim().slice(0, 160) : '';
+  var color = tbValidColor(tbSheetColor) || 'en';
+  if (!subject){ toast('과목을 적어 주세요', 1500); if (subjEl) subjEl.focus(); return; }
+  if (!text){ toast('교재 흐름을 적어 주세요', 1500); if (txtEl) txtEl.focus(); return; }
+  var isEdit = (tbSheetMode === 'edit' && tbSheetId);
+  var rows = tbRowsOf(kid), order = 1, cur = null;
+  if (isEdit){ rows.forEach(function(r){ if (r.id === tbSheetId) cur = r; }); order = cur ? (Number(cur.order) || 0) : (rows.length + 1); }
+  else { rows.forEach(function(r){ order = Math.max(order, (Number(r.order) || 0) + 1); }); }
+  var id = isEdit ? tbSheetId : ('r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
+  var row = { subject: subject, color: color, text: text, order: order, updatedAt: Date.now() };
+  tbWrite(kid, id, row, function(ok){
+    if (!ok) return;
+    tbCloseSheet();
+    toast(isEdit ? '✏️ 저장했어요' : '📚 「' + subject + '」 추가했어요', 1800);
+  });
+}
+function tbDelete(){
+  if (tbSheetMode !== 'edit' || !tbSheetId) return;
+  var kid = tbSheetKid || activeKid();
+  var cur = null;
+  tbRowsOf(kid).forEach(function(r){ if (r.id === tbSheetId) cur = r; });
+  if (!cur) return;
+  if (typeof window.confirm === 'function' && !window.confirm('「' + (cur.subject || '교재') + '」 교재 전환을 삭제할까요?')) return;
+  var id = tbSheetId, nm = cur.subject || '교재';
+  tbWrite(kid, id, null, function(ok){
+    if (!ok) return;
+    tbCloseSheet();
+    toast('🗑 「' + nm + '」 삭제했어요', 1600);
+  });
+}
+
+/* ============================================================
    12-4. 이번 달의 독서리스트 — state.reading[YYYY-MM][아이] = [{id,title,author,date}]
    ============================================================ */
 var readingMon = '';        // 보고 있는 달 ('' = 이번 달)
@@ -11107,6 +11361,25 @@ document.addEventListener('click', function(ev){
   if (act === 'wb-create'){ wbCreate(); return; }
   if (act === 'wb-del'){ wbDelete(); return; }
 
+  /* 📚 시기별 교재 전환 — 부모 PIN 없이 누구나 · 추가/수정/삭제 (항상 textbook_roadmap_v1 잎 경로만) */
+  if (act === 'tb-add'){ tbOpenSheet('add'); return; }
+  if (act === 'tb-edit'){ tbOpenSheet('edit', el.dataset.id); return; }
+  if (act === 'tb-close'){ tbCloseSheet(); return; }
+  if (act === 'tb-color'){
+    tbSheetColor = tbValidColor(el.dataset.c) || 'en';
+    var tbWrap = $('#tbColors');
+    if (tbWrap){
+      Array.prototype.forEach.call(tbWrap.querySelectorAll('.tbs-chip'), function(b){
+        var on = b.getAttribute('data-c') === tbSheetColor;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+    return;
+  }
+  if (act === 'tb-save'){ tbSave(); return; }
+  if (act === 'tb-del'){ tbDelete(); return; }
+
   /* 요일별 자동 반복 — 열어 보는 건 누구나, 추가·수정·삭제는 엄빠 전용(PIN) */
   if (act === 'st-view'){
     var vw = el.dataset.v === 'week' ? 'week' : 'today';
@@ -11741,6 +12014,7 @@ async function unlockApp(afterPinSetup){
   setInterval(studyLockRefresh, 20000);   /* 3분 인증이 끝나면 공부 잠금 배지도 제자리로 */
   ensureWeather();
   DB.subscribe(onRemoteRoot);
+  tbConnect();                 /* 📚 시기별 교재 전환 — 전용 잎 경로 textbook_roadmap_v1 실시간 연동 */
 
   if (isNew){
     lastLocalWriteAt = Date.now();
@@ -13566,6 +13840,7 @@ function avLayers(){
   if (avVis('sheet')) L.push(closeCommuteSheet);
   if (avVis('swSheet')) L.push(swCloseEditor);
   if (avVis('wbSheet')) L.push(wbCloseSheet);
+  if (avVis('tbSheet')) L.push(tbCloseSheet);
   if (avVis('wxSheet')) L.push(function(){ closeWeatherSheet(false); });
   if (avVis('ppin')) L.push(ppinClose);
   if (avP3Box()) L.push(function(){ if (typeof p3Close === 'function') p3Close(); });
