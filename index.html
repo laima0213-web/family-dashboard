@@ -74,6 +74,7 @@ button{font:inherit;color:inherit}
   border-radius:16px;padding:6px 10px;box-shadow:var(--shadow);white-space:nowrap;overflow:hidden}
 .wx-ico{font-size:16px}
 .wx-temp{font-size:16px;font-weight:900;letter-spacing:-.5px}
+.wx-deg{--hp-keep:system-ui,-apple-system,'Noto Sans KR',sans-serif;font-family:system-ui,-apple-system,'Noto Sans KR',sans-serif;font-weight:700;font-style:normal;font-size:.95em;line-height:1;letter-spacing:0}
 .wx-desc{font-size:12px;color:var(--sub);font-weight:700}
 .wx-loc{font-size:11px;font-weight:800;color:#A2937F;background:#FFF8EE;border:1px solid #F3E6D6;border-radius:999px;padding:2px 7px}
 .wx-air{font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px}
@@ -111,16 +112,16 @@ button{font:inherit;color:inherit}
 .wd-banner::after{content:"";position:absolute;left:-24px;bottom:-40px;width:90px;height:90px;border-radius:50%;
   background:rgba(216,236,255,.45);pointer-events:none}
 .wd-in{position:relative;z-index:1}
-.wd-period{font-size:11.5px;font-weight:800;color:#7D7062;letter-spacing:-.2px;line-height:1.35}
+.wd-period{font-size:11.5px;font-weight:800;color:#7D7062;letter-spacing:-.2px;line-height:1.35;white-space:nowrap}
 .wd-period b{color:#C0456A}
 .wd-main{display:flex;align-items:center;gap:9px;margin-top:4px}
 .wd-ico{flex:0 0 32px;font-size:28px;line-height:1;text-align:center}
-.wd-title{flex:1;min-width:0;font-size:17.5px;font-weight:900;color:#463C34;letter-spacing:-.6px;line-height:1.25;word-break:keep-all}
+.wd-title{flex:1;min-width:0;font-size:17.5px;font-weight:900;color:#463C34;letter-spacing:-.6px;line-height:1.25;word-break:keep-all;white-space:nowrap}
 .wd-badge{flex:0 0 auto;min-width:56px;padding:7px 12px;border-radius:999px;text-align:center;
   background:linear-gradient(150deg,#CC4A72,#A62C56);color:#fff;font-size:16.5px;font-weight:900;
   letter-spacing:-.3px;white-space:nowrap;box-shadow:0 4px 10px rgba(166,44,86,.26)}
 .wd-badge.long{font-size:14.5px}
-.wd-sub{margin-top:5px;font-size:11px;font-weight:700;color:#9A8C7D;line-height:1.4}
+.wd-sub{margin-top:5px;font-size:11px;font-weight:700;color:#9A8C7D;line-height:1.4;white-space:nowrap}
 .wd-sub b{color:#C0456A;font-weight:900}
 .wd-sub i{font-style:normal;color:#C5B8A8;margin:0 3px}
 @media (max-width:374px){
@@ -5342,7 +5343,11 @@ function renderClock(){
   setText('#dateLine', (t.getMonth()+1) + '월 ' + t.getDate() + '일 ' + ['일','월','화','수','목','금','토'][t.getDay()] + '요일');
   var moods = ['우리 가족 좋은 하루','오늘도 화이팅','따뜻한 하루 보내요','웃는 하루 되세요'];
   setText('#moodLine', moods[t.getDay() % moods.length]);
+  var dk = ymd(t);
+  if (attLastDay && dk !== attLastDay){ attLastDay = dk; if (state){ renderChips(); renderWinterDday(); } }
+  else if (!attLastDay) attLastDay = dk;
 }
+var attLastDay = '';
 var syncKind = 'local';
 function setSync(kind, note){
   syncKind = kind;
@@ -5377,11 +5382,12 @@ function pmGrade(v, isPm25){
   if (v <= lim[2]) return { k:'bad',  t:'나쁨' };
   return { k:'vbad', t:'매우나쁨' };
 }
+var WX_DEG = '<span class="wx-deg" data-hp-keep>°</span>';
 function renderWeather(){
   var el = $('#weather'); if (!el || !prefs) return;
   var w = prefs.weather || {};
   if (w.temp === null || w.temp === undefined){
-    el.innerHTML = '<span class="wx-ico">🌤️</span><span class="wx-temp">—°</span>'
+    el.innerHTML = '<span class="wx-ico">🌤️</span><span class="wx-temp">—' + WX_DEG + '</span>'
       + '<span class="wx-desc">날씨 불러오는 중</span><span class="wx-loc">' + esc(CFG.weather.label) + '</span>';
     el.title = '눌러서 시간대별·주간 날씨 보기 · 날씨를 불러오는 중이에요';
     return;
@@ -5389,7 +5395,7 @@ function renderWeather(){
   var g = pmGrade(w.pm10, false);
   el.title = (w.live ? '실시간 · ' + w.at + ' 기준' : '예시 값 · 인터넷 연결 시 실시간으로 바뀜') + ' · ' + CFG.weather.label + ' · 눌러서 자세히 보기';
   el.innerHTML = '<span class="wx-ico">' + (w.icon || '🌤️') + '</span>'
-    + '<span class="wx-temp">' + Math.round(w.temp) + '°</span>'
+    + '<span class="wx-temp">' + Math.round(w.temp) + WX_DEG + '</span>'
     + '<span class="wx-desc">' + esc(w.label || '') + '</span>'
     + (g ? '<span class="wx-air g-' + g.k + '">미세먼지 ' + g.t + '</span>' : '')
     + '<span class="wx-loc">' + esc(CFG.weather.label) + '</span>';
@@ -5398,16 +5404,70 @@ function renderWeather(){
 /* ============================================================
    11. 렌더링 — 헤더 바로가기 칩
    ============================================================ */
+/* ============================================================
+   🗓️ 명성님 근무표 연동 — 상단 퇴근 알약 (읽기 전용 · 2026-12-29)
+   · haping-office 와 같은 Firebase 경로를 구독 스냅샷(root)에서 읽기만 한다:
+       homes/6013b071e038aa90/office_attendance/{YYYY-MM}/{YYYY-MM-DD}  →  { c: '조' | '만' | ... }
+   · Firebase에 그 날 값이 있으면 그것을, 없으면 haping-office 기본 근무표(2026-12~2027-01)를 쓴다
+   · 어디에도 쓰지 않는다 (DB.patch 대상 아님)
+   · 조 → 퇴근 5시 · 만 → 퇴근 10시 · 휴/주휴/연/경조/의무휴업·기타 쉬는 날 → 쉬는날
+   ============================================================ */
+var OFFICE_ATT_DEFAULT = {
+  '2026-12-01':'조','2026-12-02':'만','2026-12-03':'조','2026-12-04':'조',
+  '2026-12-05':'연','2026-12-06':'중','2026-12-07':'조','2026-12-08':'주휴',
+  '2026-12-09':'휴','2026-12-10':'만','2026-12-11':'조','2026-12-12':'만',
+  '2026-12-13':'의무휴업','2026-12-14':'만','2026-12-15':'조','2026-12-16':'만',
+  '2026-12-17':'조','2026-12-18':'휴','2026-12-19':'만','2026-12-20':'조',
+  '2026-12-21':'조','2026-12-22':'주휴','2026-12-23':'만','2026-12-24':'조',
+  '2026-12-25':'조','2026-12-26':'연','2026-12-27':'의무휴업','2026-12-28':'조',
+  '2026-12-29':'조','2026-12-30':'연','2026-12-31':'연',
+  '2027-01-01':'만','2027-01-02':'조','2027-01-03':'조','2027-01-04':'조',
+  '2027-01-05':'만','2027-01-06':'조','2027-01-07':'주휴','2027-01-08':'만',
+  '2027-01-09':'조','2027-01-10':'의무휴업','2027-01-11':'휴','2027-01-12':'만',
+  '2027-01-13':'만','2027-01-14':'조','2027-01-15':'휴','2027-01-16':'만',
+  '2027-01-17':'조','2027-01-18':'주휴','2027-01-19':'만','2027-01-20':'조',
+  '2027-01-21':'만','2027-01-22':'조','2027-01-23':'연','2027-01-24':'의무휴업',
+  '2027-01-25':'조','2027-01-26':'조','2027-01-27':'연','2027-01-28':'만',
+  '2027-01-29':'조','2027-01-30':'조','2027-01-31':'주휴'
+};
+var OFFICE_ATT_OFF = { '휴':1, '주휴':1, '연':1, '경조':1, '의무휴업':1 };
+var officeAtt = null;          /* root.office_attendance 원본 (읽기만) */
+
+function officeAttDayCode(key){
+  var mm = officeAtt && officeAtt[key.slice(0, 7)];
+  if (mm && typeof mm === 'object' && Object.prototype.hasOwnProperty.call(mm, key)){
+    var v = mm[key];
+    /* 그 날을 사용자가 비운 날('')은 기본 근무표로 되돌리지 않고 '근무표 없음'으로 둔다 */
+    if (v && typeof v === 'object') return String(v.c == null ? '' : v.c).trim();
+    return String(v == null ? '' : v).trim();
+  }
+  return OFFICE_ATT_DEFAULT[key] || '';
+}
+function officeAttChip(){
+  var code = officeAttDayCode(todayKey());
+  if (!code) return null;
+  var who = ((FAMILY[(CFG.adults && CFG.adults[0]) || 'dad'] || {}).name) || '명성';
+  if (code === '조')  return { icon:'🕒', text: who + ' 퇴근 5시' };
+  if (code === '만')  return { icon:'🕒', text: who + ' 퇴근 10시' };
+  if (OFFICE_ATT_OFF[code]) return { icon:'🏠', text: who + ' 쉬는날' };
+  if (code === '중')  return { icon:'🕒', text: who + ' 중근무' };
+  if (code === '조출') return { icon:'🕒', text: who + ' 조출' };
+  return null;   /* 모르는 코드는 기존 알약 표시에 맡긴다 */
+}
+
 function renderChips(){
   var el = $('#quickChips'); if (!el || !state) return;
   var allStudy = KIDS.length > 0 && KIDS.every(function(id){ return studyDone(id); });
+  var ac = officeAttChip();          /* 🗓️ 오늘 근무표(조→5시·만→10시·쉬는 날) 우선 */
   var c = state.commute;
   var commuteWho = FAMILY[(CFG.adults && CFG.adults[0]) || 'dad'];
-  var commuteTxt = c ? (c.k === 'now' ? (c.text || '🚗 지금 퇴근 출발!') : (c.icon || '🕐') + ' ' + esc((commuteWho && commuteWho.name) || '') + ' 퇴근 ' + esc(c.label || '')) : '';
+  var commuteTxt = ac ? (ac.icon + ' ' + esc(ac.text))
+    : (c ? (c.k === 'now' ? (c.text || '🚗 지금 퇴근 출발!') : (c.icon || '🕐') + ' ' + esc((commuteWho && commuteWho.name) || '') + ' 퇴근 ' + esc(c.label || '')) : '');
   el.innerHTML =
       '<button class="cchip cchip-stat" type="button" data-act="st-stats" aria-label="주간 흐름·루틴 통계 열기">📊 주간·루틴 통계</button>'
     + '<button class="cchip" type="button" data-act="goto" data-t="want">🛒 이거 사주세요 <b>(' + pendingWants() + ')</b></button>'
-    + (commuteTxt ? '<button class="cchip" type="button" data-act="status-open">' + commuteTxt + '</button>' : '')
+    + (commuteTxt ? '<button class="cchip' + (ac ? ' cchip-att' : '') + '" type="button" data-act="status-open"'
+        + (ac ? ' title="' + esc(((commuteWho && commuteWho.name) || '명성') + '님 근무표에서 오늘 근무를 자동으로 불러왔어요 · 눌러서 퇴근 시간 알리기') + '"' : '') + '>' + commuteTxt + '</button>' : '')
     + (allStudy ? '<span class="cchip hf">🙌 온 가족 오늘 공부 완료!</span>' : '');
 }
 
@@ -8724,6 +8784,38 @@ function renderWinterDday(){
     +   '</div>'
     +   '<div class="wd-sub">' + sub + '</div>'
     + '</div>';
+  wdFitHooks();
+  requestAnimationFrame(fitWdBanner);
+}
+/* 📏 배너 3줄이 글씨체·글씨 크기(90~120%)·화면 폭 어디서나 한 줄에 딱 들어가게 —
+   줄이 넘치면 그 줄만 글씨를 살짝 줄인다. 정보는 하나도 빼지 않는다. */
+function fitWdLine(el, minRatio){
+  if (!el) return;
+  el.style.fontSize = '';
+  if (!el.clientWidth || el.scrollWidth <= el.clientWidth + 0.5) return;
+  var base = parseFloat(getComputedStyle(el).fontSize) || 12;
+  var floor = Math.round(base * (minRatio || 0.72) * 10) / 10;
+  for (var i = 0; i < 2; i++){
+    var cur = parseFloat(el.style.fontSize) || base;
+    var next = Math.floor(cur * el.clientWidth / el.scrollWidth * 0.97 * 10) / 10;
+    if (next < floor) next = floor;
+    el.style.fontSize = next + 'px';
+    if (el.scrollWidth <= el.clientWidth + 0.5) break;
+    if (next <= floor) break;
+  }
+}
+function fitWdBanner(){
+  var el = $('#winterDday'); if (!el || el.hidden) return;
+  fitWdLine(el.querySelector('.wd-period'), 0.78);
+  fitWdLine(el.querySelector('.wd-title'), 0.72);
+  fitWdLine(el.querySelector('.wd-sub'), 0.78);
+}
+function wdFitHooks(){
+  if (window.__wdFitHook) return;
+  window.__wdFitHook = true;
+  try { if (window.HapingFont && HapingFont.onChange) HapingFont.onChange(function(){ fitWdBanner(); }); } catch(e){}
+  try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ fitWdBanner(); }); } catch(e){}
+  window.addEventListener('resize', function(){ fitWdBanner(); });
 }
 
 function renderPrevUnfin(){
@@ -11970,6 +12062,7 @@ function applySeed(text){
    ============================================================ */
 async function unlockApp(afterPinSetup){
   var root = lastRoot || {};
+  officeAtt = root.office_attendance || null;      /* 🗓️ 근무표: 읽기만 */
   var lk = $('#lock'); if (lk) lk.hidden = true;
   var app = $('#app'); if (app) app.hidden = false;
   unlocked = true;
@@ -12121,6 +12214,9 @@ function onRemoteRoot(root){
     applyConfig(root.config);
     if (JSON.stringify(CFG) !== beforeCfg) same = false;
   }
+  var attBefore = JSON.stringify(officeAttChip());
+  officeAtt = root.office_attendance || null;      /* 🗓️ 근무표: 읽기만 · 바뀌면 알약만 다시 */
+  if (JSON.stringify(officeAttChip()) !== attBefore) renderChips();
   if (same) return;
   if (remote) state = remote;
   if (ensureDay()) { /* 날짜가 바뀌었으면 여기서 정리됨 */ }
@@ -12329,7 +12425,7 @@ function wxHoursBuild(tab, HRS){
       pts.push(cx + ',' + y.toFixed(1));
       guides += '<line x1="' + cx + '" y1="' + (y + 7).toFixed(1) + '" x2="' + cx + '" y2="' + (ICON_TOP - 2) + '" stroke="#EADFCB" stroke-width="1"/>';
       dots += '<circle cx="' + cx + '" cy="' + y.toFixed(1) + '" r="4" fill="#8FB7DD" stroke="#FFFDF9" stroke-width="1.8"/>';
-      items += '<div class="wxs-h-temp" style="left:' + (i * COL) + 'px;top:' + (y - 22).toFixed(1) + 'px">' + wxDeg(h.temp) + '°</div>'
+      items += '<div class="wxs-h-temp" style="left:' + (i * COL) + 'px;top:' + (y - 22).toFixed(1) + 'px">' + wxDeg(h.temp) + WX_DEG + '</div>'
         + '<div class="wxs-h-ico" style="left:' + (i * COL) + 'px;top:' + ICON_TOP + 'px">' + wxIco(wxIconName(h.code), ICON_SIZE) + '</div>'
         + '<div class="wxs-h-time" style="left:' + (i * COL) + 'px;top:' + TIME_TOP + 'px">' + esc(h.t) + '</div>';
     }
@@ -12404,7 +12500,7 @@ function wxVsHtml(j){
   if (!v) return '';
   if (v.diff === 0) return '<p class="wxs-vsy same">어제와 기온이 같아요</p>';
   var up = v.diff > 0;
-  return '<p class="wxs-vsy ' + (up ? 'warm' : 'cool') + '"><span class="ar">' + (up ? '▲' : '▼') + '</span>어제보다 ' + Math.abs(v.diff) + '° ' + (up ? '높아요' : '낮아요') + '</p>';
+  return '<p class="wxs-vsy ' + (up ? 'warm' : 'cool') + '"><span class="ar">' + (up ? '▲' : '▼') + '</span>어제보다 ' + Math.abs(v.diff) + WX_DEG + ' ' + (up ? '높아요' : '낮아요') + '</p>';
 }
 function wxWeekHtml(j){
   var d = j.daily || {}, hr = j.hourly || {};
@@ -12435,8 +12531,8 @@ function wxWeekHtml(j){
       +   '<div class="wxs-hp"><span class="wxs-pct">' + am.pop + '%</span>' + wxIco(wxIconName(am.code), 28) + '</div></div></div>'
       + '<div class="wxs-wk-half"><div class="wxs-wk-col"><span class="wxs-lbl">' + (isToday ? '오후' : '') + '</span>'
       +   '<div class="wxs-hp"><span class="wxs-pct">' + pm.pop + '%</span>' + wxIco(wxIconName(pm.code), 28) + '</div></div></div>'
-      + '<div class="wxs-tmin">' + tmin + '°</div>'
-      + '<div class="wxs-tmax">' + tmax + '°</div>'
+      + '<div class="wxs-tmin">' + tmin + WX_DEG + '</div>'
+      + '<div class="wxs-tmax">' + tmax + WX_DEG + '</div>'
       + '</div>';
   }
   return rows;
@@ -12474,8 +12570,8 @@ function wxRender(){
   var g10 = pmGrade(air ? air.pm10 : null, false);
   var g25 = pmGrade(air ? air.pm25 : null, true);
   var parts = [];
-  if (typeof cur.temperature_2m === 'number') parts.push('<b>' + wxDeg(cur.temperature_2m) + '°</b> ' + esc(wmo[0]));
-  if (typeof cur.apparent_temperature === 'number') parts.push('체감 ' + wxDeg(cur.apparent_temperature) + '°');
+  if (typeof cur.temperature_2m === 'number') parts.push('<b>' + wxDeg(cur.temperature_2m) + WX_DEG + '</b> ' + esc(wmo[0]));
+  if (typeof cur.apparent_temperature === 'number') parts.push('체감 ' + wxDeg(cur.apparent_temperature) + WX_DEG);
   if (g10) parts.push('미세먼지 <span class="air ' + g10.k + '">' + g10.t + '</span>');
   if (g25) parts.push('초미세먼지 <span class="air ' + g25.k + '">' + g25.t + '</span>');
   var summary = parts.join(' <span class="dot">·</span> ');
