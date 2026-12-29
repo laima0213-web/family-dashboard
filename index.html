@@ -74,7 +74,6 @@ button{font:inherit;color:inherit}
   border-radius:16px;padding:6px 10px;box-shadow:var(--shadow);white-space:nowrap;overflow:hidden}
 .wx-ico{font-size:16px}
 .wx-temp{font-size:16px;font-weight:900;letter-spacing:-.5px}
-.wx-deg{--hp-keep:system-ui,-apple-system,'Noto Sans KR',sans-serif;font-family:system-ui,-apple-system,'Noto Sans KR',sans-serif;font-weight:700;font-style:normal;font-size:.95em;line-height:1;letter-spacing:0}
 .wx-desc{font-size:12px;color:var(--sub);font-weight:700}
 .wx-loc{font-size:11px;font-weight:800;color:#A2937F;background:#FFF8EE;border:1px solid #F3E6D6;border-radius:999px;padding:2px 7px}
 .wx-air{font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px}
@@ -5382,12 +5381,11 @@ function pmGrade(v, isPm25){
   if (v <= lim[2]) return { k:'bad',  t:'나쁨' };
   return { k:'vbad', t:'매우나쁨' };
 }
-var WX_DEG = '<span class="wx-deg" data-hp-keep>°</span>';
 function renderWeather(){
   var el = $('#weather'); if (!el || !prefs) return;
   var w = prefs.weather || {};
   if (w.temp === null || w.temp === undefined){
-    el.innerHTML = '<span class="wx-ico">🌤️</span><span class="wx-temp">—' + WX_DEG + '</span>'
+    el.innerHTML = '<span class="wx-ico">🌤️</span><span class="wx-temp">—°</span>'
       + '<span class="wx-desc">날씨 불러오는 중</span><span class="wx-loc">' + esc(CFG.weather.label) + '</span>';
     el.title = '눌러서 시간대별·주간 날씨 보기 · 날씨를 불러오는 중이에요';
     return;
@@ -5395,7 +5393,7 @@ function renderWeather(){
   var g = pmGrade(w.pm10, false);
   el.title = (w.live ? '실시간 · ' + w.at + ' 기준' : '예시 값 · 인터넷 연결 시 실시간으로 바뀜') + ' · ' + CFG.weather.label + ' · 눌러서 자세히 보기';
   el.innerHTML = '<span class="wx-ico">' + (w.icon || '🌤️') + '</span>'
-    + '<span class="wx-temp">' + Math.round(w.temp) + WX_DEG + '</span>'
+    + '<span class="wx-temp">' + Math.round(w.temp) + '°</span>'
     + '<span class="wx-desc">' + esc(w.label || '') + '</span>'
     + (g ? '<span class="wx-air g-' + g.k + '">미세먼지 ' + g.t + '</span>' : '')
     + '<span class="wx-loc">' + esc(CFG.weather.label) + '</span>';
@@ -12425,7 +12423,7 @@ function wxHoursBuild(tab, HRS){
       pts.push(cx + ',' + y.toFixed(1));
       guides += '<line x1="' + cx + '" y1="' + (y + 7).toFixed(1) + '" x2="' + cx + '" y2="' + (ICON_TOP - 2) + '" stroke="#EADFCB" stroke-width="1"/>';
       dots += '<circle cx="' + cx + '" cy="' + y.toFixed(1) + '" r="4" fill="#8FB7DD" stroke="#FFFDF9" stroke-width="1.8"/>';
-      items += '<div class="wxs-h-temp" style="left:' + (i * COL) + 'px;top:' + (y - 22).toFixed(1) + 'px">' + wxDeg(h.temp) + WX_DEG + '</div>'
+      items += '<div class="wxs-h-temp" style="left:' + (i * COL) + 'px;top:' + (y - 22).toFixed(1) + 'px">' + wxDeg(h.temp) + '°</div>'
         + '<div class="wxs-h-ico" style="left:' + (i * COL) + 'px;top:' + ICON_TOP + 'px">' + wxIco(wxIconName(h.code), ICON_SIZE) + '</div>'
         + '<div class="wxs-h-time" style="left:' + (i * COL) + 'px;top:' + TIME_TOP + 'px">' + esc(h.t) + '</div>';
     }
@@ -12500,7 +12498,7 @@ function wxVsHtml(j){
   if (!v) return '';
   if (v.diff === 0) return '<p class="wxs-vsy same">어제와 기온이 같아요</p>';
   var up = v.diff > 0;
-  return '<p class="wxs-vsy ' + (up ? 'warm' : 'cool') + '"><span class="ar">' + (up ? '▲' : '▼') + '</span>어제보다 ' + Math.abs(v.diff) + WX_DEG + ' ' + (up ? '높아요' : '낮아요') + '</p>';
+  return '<p class="wxs-vsy ' + (up ? 'warm' : 'cool') + '"><span class="ar">' + (up ? '▲' : '▼') + '</span>어제보다 ' + Math.abs(v.diff) + '° ' + (up ? '높아요' : '낮아요') + '</p>';
 }
 function wxWeekHtml(j){
   var d = j.daily || {}, hr = j.hourly || {};
@@ -12531,8 +12529,8 @@ function wxWeekHtml(j){
       +   '<div class="wxs-hp"><span class="wxs-pct">' + am.pop + '%</span>' + wxIco(wxIconName(am.code), 28) + '</div></div></div>'
       + '<div class="wxs-wk-half"><div class="wxs-wk-col"><span class="wxs-lbl">' + (isToday ? '오후' : '') + '</span>'
       +   '<div class="wxs-hp"><span class="wxs-pct">' + pm.pop + '%</span>' + wxIco(wxIconName(pm.code), 28) + '</div></div></div>'
-      + '<div class="wxs-tmin">' + tmin + WX_DEG + '</div>'
-      + '<div class="wxs-tmax">' + tmax + WX_DEG + '</div>'
+      + '<div class="wxs-tmin">' + tmin + '°</div>'
+      + '<div class="wxs-tmax">' + tmax + '°</div>'
       + '</div>';
   }
   return rows;
@@ -12570,8 +12568,8 @@ function wxRender(){
   var g10 = pmGrade(air ? air.pm10 : null, false);
   var g25 = pmGrade(air ? air.pm25 : null, true);
   var parts = [];
-  if (typeof cur.temperature_2m === 'number') parts.push('<b>' + wxDeg(cur.temperature_2m) + WX_DEG + '</b> ' + esc(wmo[0]));
-  if (typeof cur.apparent_temperature === 'number') parts.push('체감 ' + wxDeg(cur.apparent_temperature) + WX_DEG);
+  if (typeof cur.temperature_2m === 'number') parts.push('<b>' + wxDeg(cur.temperature_2m) + '°</b> ' + esc(wmo[0]));
+  if (typeof cur.apparent_temperature === 'number') parts.push('체감 ' + wxDeg(cur.apparent_temperature) + '°');
   if (g10) parts.push('미세먼지 <span class="air ' + g10.k + '">' + g10.t + '</span>');
   if (g25) parts.push('초미세먼지 <span class="air ' + g25.k + '">' + g25.t + '</span>');
   var summary = parts.join(' <span class="dot">·</span> ');
