@@ -364,15 +364,26 @@ button{font:inherit;color:inherit}
 .rd{display:flex;align-items:center;gap:5px;min-height:var(--rt-h);background:#FFFDF6;
   border:1px solid #F1E7D6;border-radius:11px;padding:3px 7px}
 .rd-ico{flex:0 0 auto;font-size:11.5px;line-height:1}
-.rd-ico.rc{width:22px;height:30px;display:grid;place-items:center;overflow:hidden}
-.rd-cv{width:22px;height:30px;object-fit:cover;border-radius:4px;border:1px solid #EADFCC;
+.rd-ico.rc{width:18px;height:24px;display:grid;place-items:center;overflow:hidden}
+.rd-cv{width:18px;height:24px;object-fit:cover;border-radius:3px;border:1px solid #EADFCC;
   box-shadow:0 1px 2px rgba(120,100,70,.14);display:block;background:#FFF9EF}
 .rd-title{flex:0 1 auto;max-width:52%;font-size:12.5px;font-weight:800;letter-spacing:-.3px;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rd-author{flex:1 1 auto;min-width:0;font-size:11px;font-weight:700;color:#A99A86;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rd-date{flex:0 0 auto;margin-left:auto;font-size:10px;font-weight:800;color:#C2B4A2;font-variant-numeric:tabular-nums}
+.rd-date{flex:0 0 auto;margin-left:0;font-size:10px;font-weight:800;color:#C2B4A2;font-variant-numeric:tabular-nums}
 .rd .rtx{margin-left:0}
+/* 📕 미니 실제 책표지 버튼 + 💬 한 줄 감상평 말풍선 (2027-01-02) — 줄 높이·글씨·패딩은 그대로 */
+button.rd-ico{border:0;background:transparent;padding:0;margin:0;cursor:pointer;color:inherit;font-family:inherit}
+button.rd-ico:active{transform:scale(.94)}
+.rd-title[data-act]{cursor:pointer}
+.rd-bub{flex:0 0 auto;width:17px;height:22px;display:grid;place-items:center;border:0;padding:0;
+  margin:0;background:transparent;cursor:pointer;color:#D5C7B6}
+.rd-tail{flex:0 0 auto;margin-left:auto;display:inline-flex;align-items:center;gap:5px}
+.rd-bub svg{display:block;width:12.5px;height:12.5px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.rd-bub.on{color:var(--kpt,#E8886A)}
+.rd-bub.on svg{fill:currentColor}
+.rd-bub:active{transform:scale(.92)}
 .rd-empty{font-size:12px;font-weight:800;color:var(--faint);text-align:center;padding:9px 6px;
   background:#FFFCF6;border:1px dashed #EFE3D2;border-radius:12px}
 .rd-hint{margin:6px 0 0;font-size:10.5px;font-weight:800;color:#9178BD;background:#F8F3FF;
@@ -3227,6 +3238,36 @@ body.pk-open{overflow:hidden}
 .tbs-save{flex:1.6 1 0;min-width:0;border:0;background:var(--kpt,#5FA97A);color:#fff;box-shadow:0 3px 9px var(--kring,rgba(95,169,122,.28))}
 .tbs-del{flex:.8 1 0;min-width:0;border:1px solid #F3C9C9;background:#FFF4F4;color:#C46262}
 .tbs-cancel{flex:1 1 0;min-width:0;border:1px solid #E7DCCB;background:#FFF9EE;color:#8B7A63}
+/* ── 💬 독서리스트 한 줄 감상평 시트 (2027-01-02) ── */
+.sheet.rdsheet{z-index:98}
+.rds-card{max-height:88vh;padding:8px 16px calc(16px + env(safe-area-inset-bottom,0px));border-radius:24px 24px 0 0;
+  animation:wxsUp .24s ease-out}
+.rds-grab{display:block;width:38px;height:4px;border-radius:999px;background:#E7DBC9;margin:2px auto 12px}
+.rds-top{display:flex;align-items:center;gap:11px}
+.rds-covbox{flex:0 0 auto;width:88px;height:124px;border-radius:9px;overflow:hidden;background:#FFF7E8;
+  border:1px solid #EFE2CC;box-shadow:0 5px 14px rgba(120,100,70,.22);display:grid;place-items:center;font-size:30px}
+.rds-cov{width:100%;height:100%;object-fit:cover;display:block}
+.rds-meta{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:4px}
+.rds-title{font-size:16px;font-weight:900;letter-spacing:-.4px;color:#463C34;line-height:1.25;
+  overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.rds-author{font-size:12.5px;font-weight:800;color:#A99A86;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rds-date{font-size:11.5px;font-weight:800;color:#C2B4A2;font-variant-numeric:tabular-nums}
+.rds-edit{flex:0 0 auto;align-self:flex-start;border:0;background:transparent;color:#BFAE99;
+  font-size:15px;line-height:1;padding:4px 2px;cursor:pointer}
+.rds-edit:active{transform:scale(.92)}
+.rds-lab{display:block;margin:14px 2px 6px;font-size:12.5px;font-weight:900;color:#8B7A63}
+.rds-ta{display:block;width:100%;min-height:74px;border:1.5px solid #F0E0B4;border-radius:14px;
+  background:#FFF7DC;padding:10px 12px;font-family:inherit;font-size:14px;font-weight:700;
+  line-height:1.45;color:#4A3F36;resize:none;outline:none}
+.rds-ta::placeholder{color:#C9B68C;font-weight:700}
+.rds-ta:focus{border-color:#EBD188;background:#FFF9E4;box-shadow:0 0 0 2px rgba(235,209,136,.30)}
+.rds-btns{display:flex;gap:8px;margin-top:12px}
+.rds-btns button{height:44px;border-radius:14px;font-family:inherit;font-size:14.5px;font-weight:900;
+  letter-spacing:-.3px;cursor:pointer}
+.rds-btns button:active{transform:scale(.97)}
+.rds-close{flex:1 1 0;min-width:0;border:1px solid #E7DCCB;background:#FFF9EE;color:#8B7A63}
+.rds-save{flex:1.5 1 0;min-width:0;border:0;background:var(--kpt,#E8886A);color:#fff;
+  box-shadow:0 3px 9px var(--kring,rgba(232,136,106,.28))}
 
 </style>
 </head>
@@ -3531,6 +3572,15 @@ body.pk-open{overflow:hidden}
   <div class="sheet-card" role="dialog" aria-modal="true" aria-label="시기별 교재 전환">
     <div class="sheet-h"><b id="tbSheetTitle">📚 교재 전환 추가</b><button type="button" data-act="tb-close" aria-label="닫기">✕</button></div>
     <div id="tbSheetBody"></div>
+  </div>
+</div>
+
+<!-- 💬 독서리스트 — 한 줄 감상평 시트 (책표지·제목·말풍선을 누르면 아래에서 올라옴 · 2027-01-02) -->
+<div class="sheet rdsheet" id="rdSheet" hidden>
+  <div class="sheet-bd" data-act="read-rv-close"></div>
+  <div class="sheet-card rds-card" id="rdSheetCard" role="dialog" aria-modal="true" aria-label="한 줄 감상평">
+    <span class="rds-grab"></span>
+    <div id="rdSheetBody"></div>
   </div>
 </div>
 
@@ -4579,6 +4629,7 @@ function normalizeReading(raw){
       out[mk][kid] = arr.filter(function(b){ return b && typeof b === 'object'; }).map(function(b){
         var o = { id: b.id || uid('rd'), title: String(b.title || ''), author: String(b.author || ''), date: String(b.date || '') };
         if (typeof b.cover === 'string' && b.cover.trim()) o.cover = b.cover.trim();   /* 📚 책 표지 썸네일 URL */
+        if (typeof b.review === 'string' && b.review.trim()) o.review = b.review.trim();   /* 💬 한 줄 감상평 (2027-01-02) */
         return o;
       });
     });
@@ -10337,6 +10388,16 @@ function readingMd(date){
   if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return Number(s.slice(5,7)) + '/' + Number(s.slice(8,10));
   return '';
 }
+function readingReview(v){
+  return String(v == null ? '' : v).replace(/\s+/g, ' ').trim();
+}
+function readingFind(id){
+  var list = readingBooks();
+  for (var i = 0; i < list.length; i++) if (String(list[i].id) === String(id)) return { b: list[i], idx: i };
+  return null;
+}
+/* 💬 말풍선 모양 (꼭지가 왼쪽 아래) — CSS 가 채움/빈 모양을 바꾼다 */
+var RD_BUB_SVG = '<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6.4 3.2h7.2a3.8 3.8 0 0 1 3.8 3.8v4.1a3.8 3.8 0 0 1-3.8 3.8H9.7l-3.2 2.4c-.4.3-.9 0-.9-.5v-2.1A3.8 3.8 0 0 1 2.6 11V7a3.8 3.8 0 0 1 3.8-3.8z"/></svg>';
 function readingEnsure(s){
   var mk = readingMonth(), kid = readingKid();
   if (!s.reading || typeof s.reading !== 'object') s.reading = {};
@@ -10367,14 +10428,19 @@ function renderReading(){
         + '<button class="sx-no" type="button" data-act="read-cancel" aria-label="취소">✕</button>'
         + '</div>';
     }
-    var cv = readingCover(b.cover);
+    var cv = readingCover(b.cover), rv = readingReview(b.review);
     return '<div class="rd">'
-      + (cv
-        ? '<span class="rd-ico rc"><img class="rd-cv" src="' + esc(cv) + '" alt="" loading="lazy" onerror="this.onerror=null;this.parentNode.textContent=&#39;📖&#39;"></span>'
-        : '<span class="rd-ico">📖</span>')
-      + '<span class="rd-title">' + esc(b.title) + '</span>'
+      + '<button class="rd-ico' + (cv ? ' rc' : '') + '" type="button" data-act="read-open" data-id="' + esc(b.id) + '" aria-label="책 표지 · 한 줄 감상평">'
+      +   (cv
+            ? '<img class="rd-cv" src="' + esc(cv) + '" alt="" loading="lazy" onerror="this.onerror=null;this.parentNode.textContent=&#39;📖&#39;;this.parentNode.classList.remove(&#39;rc&#39;)">'
+            : '📖')
+      + '</button>'
+      + '<span class="rd-title" data-act="read-open" data-id="' + esc(b.id) + '" role="button" tabindex="0">' + esc(b.title) + '</span>'
       + (b.author ? '<span class="rd-author">' + esc(b.author) + '</span>' : '')
-      + '<span class="rd-date">' + esc(readingMd(b.date)) + '</span>'
+      + '<span class="rd-tail">'
+      +   '<button class="rd-bub' + (rv ? ' on' : '') + '" type="button" data-act="read-open" data-id="' + esc(b.id) + '" aria-label="' + (rv ? '한 줄 감상평 있음' : '한 줄 감상평 적기') + '" aria-pressed="' + (rv ? 'true' : 'false') + '">' + RD_BUB_SVG + '</button>'
+      +   '<span class="rd-date">' + esc(readingMd(b.date)) + '</span>'
+      + '</span>'
       + '<button class="rtx ed" type="button" data-act="read-edit" data-id="' + esc(b.id) + '" aria-label="수정">✎</button>'
       + '<button class="rtx" type="button" data-act="read-del" data-id="' + esc(b.id) + '" data-n="' + esc(b.title) + '" aria-label="삭제" title="엄마·아빠 PIN으로만 삭제할 수 있어요">✕</button>'
       + '</div>';
@@ -10445,6 +10511,83 @@ function readingDel(id, name){
   readingEditId = null;
   renderReading();
   toast('🗑 ' + (name || '책') + ' 지웠어요', 1600);
+  return true;
+}
+/* ============================================================
+   💬 한 줄 감상평 시트 (2027-01-02)
+   · 책표지·제목·말풍선을 누르면 아래에서 올라오는 팝업
+   · 저장은 오직 잎 경로 하나에만: state/reading/{월}/{아이}/{순번}/review
+     (책 항목을 통째로 다시 쓰지 않는다 — reward 등 기존 값을 그대로 둔다)
+   ============================================================ */
+var rdSheetId = '';
+var RD = { hist: 0, guard: 0 };
+function rdHistPush(){
+  if (typeof AV_IFRAME !== 'undefined' && AV_IFRAME) return;   /* 비서실 안에서는 av_back 이 닫는다 */
+  if (RD.hist > 0) return;
+  try { history.pushState({ rdSheet: 1 }, ''); RD.hist = 1; } catch(e){}
+}
+function rdSheetHtml(b, kid, cv, rv){
+  var who = (FAMILY[kid] || {}).name || '';
+  var md = readingMd(b.date);
+  return '<div class="rds-top">'
+    +   (cv
+          ? '<span class="rds-covbox"><img class="rds-cov" src="' + esc(cv) + '" alt="' + esc(b.title) + ' 책 표지" onerror="this.onerror=null;this.parentNode.textContent=&#39;📖&#39;"></span>'
+          : '<span class="rds-covbox">📖</span>')
+    +   '<div class="rds-meta">'
+    +     '<div class="rds-title">' + esc(b.title) + '</div>'
+    +     (b.author ? '<div class="rds-author">' + esc(b.author) + '</div>' : '')
+    +     '<div class="rds-date">' + (md ? esc(md) + ' · ' : '') + esc(who || '우리') + '</div>'
+    +   '</div>'
+    +   '<button class="rds-edit" type="button" data-act="read-rv-edit" data-id="' + esc(b.id) + '" aria-label="책 정보 수정">✎</button>'
+    + '</div>'
+    + '<label class="rds-lab" for="rdReview">한 줄 감상평</label>'
+    + '<textarea id="rdReview" class="rds-ta" rows="2" maxlength="120" placeholder="한 줄 감상평을 적어 보세요!" autocomplete="off">' + esc(rv) + '</textarea>'
+    + '<div class="rds-btns">'
+    +   '<button class="rds-close" type="button" data-act="read-rv-close">닫기</button>'
+    +   '<button class="rds-save" type="button" data-act="read-rv-save">저장</button>'
+    + '</div>';
+}
+function readingOpenSheet(id){
+  if (!state) return;
+  var f = readingFind(id); if (!f) return;
+  var b = f.b, kid = readingKid();
+  var sh = document.getElementById('rdSheet'); if (!sh) return;
+  rdSheetId = String(b.id);
+  var card = document.getElementById('rdSheetCard') || sh.querySelector('.sheet-card');
+  if (card) card.setAttribute('data-kid', kid);
+  var body = document.getElementById('rdSheetBody');
+  if (body) body.innerHTML = rdSheetHtml(b, kid, readingCover(b.cover), (typeof b.review === 'string') ? b.review : '');
+  sh.hidden = false;
+  rdHistPush();
+  if (typeof avTell === 'function') avTell();
+}
+function rdCloseSheet(fromBack){
+  var sh = document.getElementById('rdSheet'); if (!sh || sh.hidden){ rdSheetId = ''; return; }
+  sh.hidden = true;
+  rdSheetId = '';
+  if (fromBack){ RD.hist = 0; }
+  else if (RD.hist > 0){
+    RD.hist = 0; RD.guard++;
+    try { history.back(); } catch(e){ RD.guard = Math.max(0, RD.guard - 1); }
+  }
+  if (typeof avTell === 'function') avTell();
+}
+/* 저장: 감상평 잎 경로 하나만 쓴다 (비우면 null → 그 필드만 사라짐) */
+function readingSaveReview(){
+  var sh = document.getElementById('rdSheet'); if (!sh || sh.hidden) return false;
+  var f = readingFind(rdSheetId); if (!f) return false;
+  var ta = document.getElementById('rdReview');
+  var text = readingReview(ta ? ta.value : '').slice(0, 120);
+  var prev = readingReview(f.b.review);
+  var mk = readingMonth(), kid = readingKid(), idx = f.idx;
+  if (text === prev){ rdCloseSheet(false); return true; }
+  var path = 'state/reading/' + mk + '/' + kid + '/' + idx + '/review';
+  var paths = {}; paths[path] = text ? text : null;
+  if (text) f.b.review = text; else delete f.b.review;   /* 이 기기 화면에 바로 반영 */
+  queueWrite(paths);
+  renderReading();
+  rdCloseSheet(false);
+  toast(text ? '💬 한 줄 감상평을 저장했어요' : '💬 한 줄 감상평을 지웠어요', 1600);
   return true;
 }
 function studyRenameSave(){
@@ -11008,6 +11151,14 @@ document.addEventListener('click', function(ev){
   if (act === 'read-prev'){ readingShift(-1); return; }
   if (act === 'read-next'){ readingShift(1); return; }
   if (act === 'read-now'){ readingMon = ''; readingEditId = null; renderReading(); return; }
+  /* 💬 한 줄 감상평 시트 (2027-01-02) */
+  if (act === 'read-open'){ readingOpenSheet(el.dataset.id); return; }
+  if (act === 'read-rv-close'){ rdCloseSheet(false); return; }
+  if (act === 'read-rv-save'){ readingSaveReview(); return; }
+  if (act === 'read-rv-edit'){
+    var rvId = el.dataset.id; rdCloseSheet(false);
+    readingEditId = rvId; renderReading(); focusEditInput('.rd.editing [data-rdin="t"]'); return;
+  }
   if (act === 'av-pick'){
     if (avatarDraft){
       avatarDraft.av[el.dataset.k] = el.dataset.v;
@@ -13176,6 +13327,8 @@ window.addEventListener('popstate', function(){
   if (PK_HIST.guard > 0){ PK_HIST.guard--; return; }   /* X 로 직접 닫은 기록은 건너뛴다 */
   if (WX.guard > 0){ WX.guard--; return; }             /* 날씨 시트 X 로 직접 닫은 기록 */
   if (avVis('wxSheet')){ WX.hist = 0; closeWeatherSheet(true); return; }   /* 폰 뒤로가기 → 날씨 시트 닫기 */
+  if (RD.guard > 0){ RD.guard--; return; }             /* 한 줄 감상평 시트를 닫기 버튼으로 직접 닫은 기록 */
+  if (avVis('rdSheet')){ RD.hist = 0; rdCloseSheet(true); return; }        /* 폰 뒤로가기 → 한 줄 감상평 시트 닫기 */
   if (!pkModalOpen()) return;
   var card = document.getElementById('pkCard');
   if (card && !card.hidden){                            /* 카드 크게 보기 → 도감 */
@@ -13936,6 +14089,7 @@ function avLayers(){
   if (avVis('wbSheet')) L.push(wbCloseSheet);
   if (avVis('tbSheet')) L.push(tbCloseSheet);
   if (avVis('wxSheet')) L.push(function(){ closeWeatherSheet(false); });
+  if (avVis('rdSheet')) L.push(function(){ rdCloseSheet(false); });
   if (avVis('ppin')) L.push(ppinClose);
   if (avP3Box()) L.push(function(){ if (typeof p3Close === 'function') p3Close(); });
   if (avVis('pkReveal') || avVis('pkRip') || avVis('pkGift') || avVis('pkDex') || avVis('pkPack')) L.push(function(){
